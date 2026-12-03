@@ -15,7 +15,7 @@ const keys = {
   smoke: 'mistera-escena-v6-smoke-visibility',
   snow: 'mistera-escena-v9-snow-density',
   celebration: 'mistera-escena-v11-celebrated',
-  vouchers: 'mistera-escena-v12-vouchers-demo'
+  vouchers: 'mistera-escena-v12-vouchers-demo'+(MISTERA_TEST_MODE?'-test':'')
 };
 let opened = new Set(), finalOpened = false, selectedDay = null, dialogKind = 'house', toastTimer;
 let finalCelebrationQueued = false;
@@ -25,8 +25,26 @@ try {
   if(Array.isArray(value))vouchers=value.filter(v=>Number.isInteger(v.day)&&v.day>=1&&v.day<=24).slice(0,24);
 } catch(_){}
 
+// TEST's regular and simulated URLs previously used different opened keys.
+// Reconcile ONLY the two already-published houses, without promoting simulated
+// future-day progress or sharing anything with PRD's separate origin and D1.
+function readOpenedDays() {
+  const read = key => {
+    try {
+      const days = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(days) ? days.filter(d => Number.isInteger(d) && d >= 1 && d <= 24) : [];
+    } catch (_) { return []; }
+  };
+  const days = new Set(read(keys.opened));
+  if (root.classList.contains('mistera-test') && !root.classList.contains('mistera-prd')) {
+    for (const key of ['mistera-escena-v5-opened','mistera-escena-v5-opened-test']) {
+      for (const day of read(key)) if (day===1 || day===2) days.add(day);
+    }
+  }
+  return days;
+}
 try {
-  opened = new Set(JSON.parse(localStorage.getItem(keys.opened) || '[]').filter(d => Number.isInteger(d) && d >= 1 && d <= 24));
+  opened = readOpenedDays();
   finalOpened = localStorage.getItem(keys.final) === 'yes';
 } catch (e) { opened = new Set(); finalOpened = false; }
 const giftNow = () => window.__misteraDemoNow ?? Date.now();
@@ -73,6 +91,32 @@ function svgEl(tag,attributes) {
   const node = document.createElementNS(NS,tag);
   for(const [k,v] of Object.entries(attributes))node.setAttribute(k,String(v));
   return node;
+}
+// A decoded same-origin image probe repairs stale/failed SVG image loads (e.g.
+// after the Worker PIN has just been verified). No house artwork is altered.
+const litHouseProbes = new Set();
+function verifyLitHouseArt(day, sprite) {
+  if (litHouseProbes.has(day) || !opened.has(day)) return;
+  const path = LAYERS.houses[String(day)]?.src;
+  if (!path || typeof Image !== 'function') return;
+  litHouseProbes.add(day);
+  const attemptLoad = attempt => {
+    const image = new Image();
+    const source = attempt ? `${path}?mistera-light-v44=${attempt}` : path;
+    image.onload = () => {
+      if (!sprite.isConnected || !opened.has(day)) return;
+      // Rebind after successful decode so SVG paints the lit crop even if an
+      // earlier image request was interrupted or cached during authentication.
+      sprite.setAttribute('href', source);
+      sprite.classList.add('is-visible');
+    };
+    image.onerror = () => {
+      if (attempt < 2) setTimeout(() => attemptLoad(attempt + 1), 450 * (attempt + 1));
+      else { litHouseProbes.delete(day); console.warn('[MISTERA] No se pudo cargar la luz de casa',day); }
+    };
+    image.src = source;
+  };
+  attemptLoad(0);
 }
 function createHouseArtwork() {
   const holder = $('house-art-layers');
@@ -267,8 +311,23 @@ function syncEditorialVouchers(){
     const cfg=S.get(day);if(!cfg)continue;
     for(const block of cfg.blocks){
       if(block.type!=='voucher'||(block.requires&&!S.isCompleted(day,block.requires)))continue;
-      if(vouchers.some(v=>v.day===day&&v.blockId===block.id))continue;
-      vouchers.push({day,blockId:block.id,title:block.title||'Vale especial',details:block.body||'',conditions:block.conditions||''});modified=true;
+      // Day 03: voucher only exists after the combo is completed. Keep the
+      // chosen burger on the saved voucher without permitting silent changes.
+      let details=block.body||'';
+      if(day===3 && block.id==='d03-vale'){
+        const burger=S.getProgress(day)['d03-combo']?.burger;
+        if(!Array.isArray(cfg.combo?.burgers)||!cfg.combo.burgers.includes(burger))continue;
+        details='Hamburguesa '+burger+' + Papas + Inca Kola';
+      }
+      const title=block.title||'Vale especial',conditions=block.conditions||'';
+      const existing=vouchers.find(v=>v.day===day&&v.blockId===block.id);
+      if(existing){
+        if(existing.title!==title||existing.details!==details||existing.conditions!==conditions){
+          Object.assign(existing,{title,details,conditions});modified=true;
+        }
+      }else{
+        vouchers.push({day,blockId:block.id,title,details,conditions});modified=true;
+      }
     }
   }
   if(modified)store(keys.vouchers,JSON.stringify(vouchers));
@@ -520,7 +579,11 @@ function render() {
     active?`Casa ${active} disponible para descubrir.`:'Todavía no hay una sorpresa disponible. Elige una casa para consultar la cuenta regresiva.';
   $('open-next').textContent=unlockedTree()?(finalOpened?'Volver a ver el regalo final':'Abrir sorpresa del árbol'):`Abrir casa ${active??nextUnopenedDay()}`;
   $('open-next').onclick=()=>unlockedTree()?openFinal():openHouse(active??nextUnopenedDay());
-  document.querySelectorAll('.lit-house-art').forEach(el=>el.classList.toggle('is-visible',opened.has(Number(el.dataset.house))));
+  document.querySelectorAll('.lit-house-art').forEach(el=>{
+    const day=Number(el.dataset.house),isLit=opened.has(day);
+    el.classList.toggle('is-visible',isLit);
+    if(isLit)verifyLitHouseArt(day,el);
+  });
   document.querySelectorAll('.hotspot').forEach(el=>{
     const day=Number(el.dataset.day);const selected=houseIsUnlocked(day)&&!opened.has(day);
     el.classList.toggle('active',selected);el.classList.toggle('opened',opened.has(day));
@@ -551,7 +614,11 @@ function openHouse(day){
   if(!Number.isInteger(day)||day<1||day>24)return;
   if(!houseIsUnlocked(day)){openDockBecauseLocked();return;}
   const record=window.MisteraSurprises?.get(day);
-  if(!MISTERA_TEST_MODE&&!opened.has(day)&&record?.publicationStatus!=='PUBLICADO'){
+  // Day 03 is testable without a special URL ONLY inside the explicitly
+  // authorized TEST-with-drafts bundle. PRD must always honor publicationStatus.
+  const privateDrafts=root.classList.contains('mistera-test-drafts');
+  const privateDay03=privateDrafts && day===3 && record?.specialExperience==='combo-bembos-v43';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');
@@ -921,6 +988,7 @@ function init() {
   window.__chimneySmoke=new window.MisteraChimneySmoke({canvas:$('smoke-canvas'),frame:$('scene-frame'),houses:HOUSES,positions:getChimneyPoints()});
   initializeAdventDock();initializeControls();render();syncCanvas();
   window.addEventListener('mistera:surprise-progress',()=>{syncEditorialVouchers();});
+  window.addEventListener('mistera:progress-merged',()=>{syncEditorialVouchers();});
   window.addEventListener('mistera:surprises-saved',()=>{render();syncEditorialVouchers();});
   window.addEventListener('mistera:published-content-refreshed',()=>{render();syncEditorialVouchers();});
   window.addEventListener('storage',e=>{if(e.key===window.MisteraSurprises?.configKey){location.reload();}});
@@ -935,10 +1003,10 @@ function init() {
 window.MisteraRefreshFromCloud=()=>{
   if(MISTERA_TEST_MODE)return;
   try {
-    const days=JSON.parse(localStorage.getItem(keys.opened)||'[]');
-    opened=new Set(days.filter(d=>Number.isInteger(d)&&d>=1&&d<=24));
+    opened=readOpenedDays();
     finalOpened=localStorage.getItem(keys.final)==='yes';
     render();
+    syncEditorialVouchers();
   } catch(error){console.warn('[MISTERA] Sincronización en pantalla:',error);}
 };
 try {

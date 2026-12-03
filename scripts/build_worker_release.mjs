@@ -140,9 +140,17 @@ if (!privateTest) {
 }
 const page = path.join(target, 'index.html');
 let html = read(page);
+// An unpublished game cannot be enumerated through authenticated PRD assets.
+if (!privateTest && !approved.has(3)) {
+  for (const filename of ['mistera-day03.js','mistera-day03.css']) {
+    fs.rmSync(path.join(target, filename), { force:true });
+  }
+  html = html.replace(/^\s*<script src="mistera-day03\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm, '\n');
+  html = html.replace(/^\s*<link rel="stylesheet" href="mistera-day03\.css(?:\?v=\d+)?" \/>\s*\n/gm, '\n');
+}
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
-  html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test">');
+  html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');
 } else {
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-public">');
   html = html.replace(/^\s*<script\s+src="surprise-drafts\.js"\s+defer><\/script>\s*\n/gm, '\n');

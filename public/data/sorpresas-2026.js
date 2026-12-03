@@ -170,38 +170,50 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 3,
       "date": "2026-12-03",
       "unlockAt": "2026-12-03T00:00:00-05:00",
-      "title": "Una Navidad para recordar",
-      "description": "Notita romántica con una fotografía de la Navidad anterior en el reverso.",
+      "title": "Misión: el combo de mi pollita",
+      "description": "Una hamburguesita Bembos a elegir, con papitas e Inca Kola para nuestra cita.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "CARTA_REVERSO",
-      "minigameType": "none",
+      "experienceType": "COMBO_BEMBOS",
+      "minigameType": "choice",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "cartita",
-        "foto Navidad anterior"
-      ],
+      "editorNotes": "Aprobado para PRD por el usuario el 03/12/2026; carrusel y vale V45.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "flip-letter",
-          "title": "Dale la vuelta a esta notita",
+          "id": "d03-combo",
+          "type": "combo",
+          "title": "Arma tu combo",
           "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "backText": "",
-          "mediaLabel": "Foto real de la Navidad anterior pendiente",
-          "id": "d03-01"
+          "requires": ""
+        },
+        {
+          "id": "d03-vale",
+          "type": "voucher",
+          "title": "Una hamburguesita para mi pollita 🍔❤️",
+          "body": "Hamburguesa a elección + Papas + Inca Kola",
+          "requires": "d03-combo"
         }
-      ]
+      ],
+      "specialExperience": "combo-bembos-v43",
+      "combo": {
+        "intro": "Una pollita preciosa tiene un antojito. ¿Me ayudas a preparar su sorpresa? ❤️",
+        "burgers": [
+          "Clásica",
+          "Royal",
+          "Parrillera"
+        ],
+        "extras": [
+          "Papas",
+          "Inca Kola"
+        ],
+        "voucherTitle": "Una hamburguesita para mi pollita 🍔❤️",
+        "voucherMessage": "Hoy toca cita de hamburguesitas con sus papitas y su Inca Kolita, ponte muy linda para nuestra salida de hoy 💖🐣🐥💝\nTe amo mucho ✨🥰",
+        "issuer": "Tu pollito"
+      }
     },
     {
       "day": 4,

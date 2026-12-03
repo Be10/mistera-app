@@ -17,6 +17,14 @@
     }
   ],
   "vars": {
-    "MISTERA_AUTH_REQUIRED": "0"
+    "MISTERA_AUTH_REQUIRED": "1"
+  },
+  "preview_urls": false,
+  "secrets": {
+    "required": [
+      "MISTERA_ACCESS_CODE",
+      "MISTERA_SESSION_KEY",
+      "MISTERA_PROGRESS_KEY"
+    ]
   }
 }

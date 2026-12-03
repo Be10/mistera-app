@@ -104,11 +104,17 @@ if (auditOnly) process.exit(0);
 
 let privateTest = false;
 if (environment === 'test' && drafts) {
-  const accessMarker = path.join(ROOT, 'scripts', 'TEST_ACCESS_CONFIRMED');
-  privateTest = (exists(accessMarker) && read(accessMarker).trim() === 'ACCESO_TEST_CONFIGURADO') ||
-    process.env.MISTERA_ACCESS_VERIFIED === 'ACCESO_TEST_CONFIGURADO';
-  if (!privateTest) fail('Antes de publicar borradores, protege TEST con Cloudflare Access y verifica su bloqueo en incognito.');
+  const cfg = json(path.join(ROOT, 'wrangler.test.jsonc'));
+  const required = ['MISTERA_ACCESS_CODE', 'MISTERA_SESSION_KEY', 'MISTERA_PROGRESS_KEY'];
+  const protectedWorker = cfg.name === 'mistera-staging' &&
+    cfg.vars?.MISTERA_AUTH_REQUIRED === '1' && cfg.assets?.run_worker_first === true &&
+    cfg.d1_databases?.length === 1 && cfg.d1_databases[0]?.database_name === 'mistera-test-progress' &&
+    cfg.d1_databases[0]?.database_id === '4dc0b767-144a-4499-ad12-a79ec3d7c468' &&
+    required.every((key) => cfg.secrets?.required?.includes(key));
+  privateTest = protectedWorker && process.env.MISTERA_TEST_PIN_VERIFIED === 'PIN_TEST_VERIFICADO';
+  if (!privateTest) fail('TEST: antes de incluir borradores, configurar tres Secret, activar el PIN, y verificar que las rutas privadas devuelven 401 sin sesion.');
 }
+
 fs.mkdirSync(OUT, { recursive: true });
 const target = path.join(OUT, environment);
 copyTo(target, privateTest);
@@ -135,7 +141,7 @@ if (!privateTest) {
 const page = path.join(target, 'index.html');
 let html = read(page);
 if (privateTest) {
-  // Unsanitized TEST permitted only with Cloudflare Access already active.
+  // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test">');
 } else {
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-public">');

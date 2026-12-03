@@ -34,7 +34,7 @@
     const heading=document.createElement('strong');heading.textContent='MISTERA no pudo cargar todos sus componentes';
     const detail=document.createElement('p');detail.style.margin='7px 0 0';
     const cause=missing.length?missing.join(', '):Array.from(failed).join(', ');
-    detail.textContent='Faltan o fallaron: '+(cause||'un componente requerido')+'. Descarga y extrae el ZIP completo y abre la demo mediante Iniciar_Mistera_V23.bat. Si ya lo hiciste, prueba a recargar sin caché.';
+    detail.textContent='Faltan o fallaron: '+(cause||'un componente requerido')+'. Comprueba tu conexión y vuelve a abrir MISTERA. Si el problema continúa, avisa al creador de la sorpresa.';
     banner.append(heading,detail);document.body.appendChild(banner);
   }
   window.addEventListener('error', e=>{

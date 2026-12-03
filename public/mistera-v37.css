@@ -20,7 +20,7 @@
   -webkit-overflow-scrolling:touch;
 }
 #mistera-loader .m37-letter:focus-visible{outline:2px solid #eacb98;outline-offset:-2px;border-radius:9px;}
-#mistera-loader .m37-message{display:flex;flex-direction:column;align-items:center;gap:clamp(13px,2.4dvh,23px);}
+#mistera-loader .m37-message{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.8dvh,18px);}
 #mistera-loader .m37-line{
   margin:0;color:#f9e5c3;font:400 clamp(15px,3.7vw,19px)/1.65 Georgia,serif;
   text-wrap:pretty;white-space:pre-line;text-shadow:0 3px 18px rgba(0,0,0,.22);
@@ -43,7 +43,7 @@
 @keyframes m37-line-appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes m37-close-appear{from{opacity:0;filter:brightness(.9)}to{opacity:1;filter:brightness(1)}}
 @keyframes m37-gold-pulse{0%,100%{box-shadow:0 0 0 5px #f1c7800d,0 0 14px #f2c58424}50%{box-shadow:0 0 0 8px #f1c7801b,0 0 28px #f2c58470}}
-@media(max-height:550px){#mistera-loader .m37-welcome{gap:9px;padding-top:calc(17px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}#mistera-loader .m37-message{gap:10px;}}
+@media(max-height:550px){#mistera-loader .m37-welcome{gap:9px;padding-top:calc(17px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}#mistera-loader .m37-message{gap:9px;}}
 @media(prefers-reduced-motion:reduce){#mistera-loader .m37-line,#mistera-loader .m37-close{animation:none!important;}}
 /* Keep generous breathing room between the small day kicker and any experience. */
 #surprise-dialog .dialog-kicker{display:block;line-height:1.65!important;margin:0 auto 17px!important;padding-bottom:2px;}

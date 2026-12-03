@@ -104,11 +104,17 @@ if (auditOnly) process.exit(0);
 
 let privateTest = false;
 if (environment === 'test' && drafts) {
-  const accessMarker = path.join(ROOT, 'scripts', 'TEST_ACCESS_CONFIRMED');
-  privateTest = (exists(accessMarker) && read(accessMarker).trim() === 'ACCESO_TEST_CONFIGURADO') ||
-    process.env.MISTERA_ACCESS_VERIFIED === 'ACCESO_TEST_CONFIGURADO';
-  if (!privateTest) fail('Antes de publicar borradores, protege TEST con Cloudflare Access y verifica su bloqueo en incognito.');
+  const cfg = json(path.join(ROOT, 'wrangler.test.jsonc'));
+  const required = ['MISTERA_ACCESS_CODE', 'MISTERA_SESSION_KEY', 'MISTERA_PROGRESS_KEY'];
+  const protectedWorker = cfg.name === 'mistera-staging' &&
+    cfg.vars?.MISTERA_AUTH_REQUIRED === '1' && cfg.assets?.run_worker_first === true &&
+    cfg.d1_databases?.length === 1 && cfg.d1_databases[0]?.database_name === 'mistera-test-progress' &&
+    cfg.d1_databases[0]?.database_id === '4dc0b767-144a-4499-ad12-a79ec3d7c468' &&
+    required.every((key) => cfg.secrets?.required?.includes(key));
+  privateTest = protectedWorker && process.env.MISTERA_TEST_PIN_VERIFIED === 'PIN_TEST_VERIFICADO';
+  if (!privateTest) fail('TEST: antes de incluir borradores, configurar tres Secret, activar el PIN, y verificar que las rutas privadas devuelven 401 sin sesion.');
 }
+
 fs.mkdirSync(OUT, { recursive: true });
 const target = path.join(OUT, environment);
 copyTo(target, privateTest);
@@ -134,9 +140,17 @@ if (!privateTest) {
 }
 const page = path.join(target, 'index.html');
 let html = read(page);
+// An unpublished game cannot be enumerated through authenticated PRD assets.
+if (!privateTest && !approved.has(3)) {
+  for (const filename of ['mistera-day03.js','mistera-day03.css']) {
+    fs.rmSync(path.join(target, filename), { force:true });
+  }
+  html = html.replace(/^\s*<script src="mistera-day03\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm, '\n');
+  html = html.replace(/^\s*<link rel="stylesheet" href="mistera-day03\.css(?:\?v=\d+)?" \/>\s*\n/gm, '\n');
+}
 if (privateTest) {
-  // Unsanitized TEST permitted only with Cloudflare Access already active.
-  html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test">');
+  // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
+  html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');
 } else {
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-public">');
   html = html.replace(/^\s*<script\s+src="surprise-drafts\.js"\s+defer><\/script>\s*\n/gm, '\n');

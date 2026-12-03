@@ -6,9 +6,12 @@ import crypto from 'node:crypto';
 const read=p=>fs.readFileSync(p,'utf8');
 const config=JSON.parse(read('public/content/mensaje-bienvenida.json'));
 assert.equal(config.enabled,true,'la bienvenida editorial debe estar habilitada');
-assert.equal(crypto.createHash('sha256').update(config.message,'utf8').digest('hex'),'c80f0fd96c93efa9e378a78be074b769aa8b34797757076009e2e7caba194179',
+assert.equal(crypto.createHash('sha256').update(config.message,'utf8').digest('hex'),'98816c8817bb395a44b0443fcfa203825587a4e315925d95af0ba82087b42b8c',
   'el mensaje editorial no se debe cambiar ni parcialmente');
 assert.equal(config.message.split(/\n\s*\n/).length,9);
+assert.ok(config.message.startsWith('**Para mi pollita hermosa**'),'titulo definitivo sin emojis');
+assert.ok(config.message.endsWith('Te amo muchísimo mi pollita. 💝🐣'),'despedida definitiva');
+assert.match(read('public/mistera-v37.css'),/gap:clamp\(12px,1\.8dvh,18px\)/,'separacion vertical moderada');
 assert.equal((config.message.match(/\*\*/g)||[]).length,4,'dos secciones en negrita');
 const html=read('public/index.html');
 const loader=read('public/mistera-loader.js');

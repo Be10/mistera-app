@@ -1,5 +1,7 @@
 /* MISTERA private invitation. No PIN, signing key or identity is shipped to browsers.
- * Only enabled when MISTERA_AUTH_REQUIRED=1. TEST retains Cloudflare Access.
+ * Enabled independently in TEST and PRD when MISTERA_AUTH_REQUIRED=1.
+ * The same six-digit PIN may be configured via separate secrets; never copy
+ * session keys or progress keys between environments.
  * All protected assets must pass through worker/index.js (run_worker_first=true).
  */
 const enc = new TextEncoder();

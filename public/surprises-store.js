@@ -19,6 +19,34 @@
     for(const i of [0,1])content.days[i]=clone(seed.days[i]);
     putJSON(CONFIG_KEY,content);putJSON(MIGRATION_KEY,{at:Date.now(),version:33});
   }
+  // V44: a prior editor draft in localStorage could replace the current D03
+  // seed, particularly when ?mistera-pruebas=1 skips cloud refresh. Migrate
+  // the old D03 once, without modifying later V43 edits or any other day.
+  const DAY03_MIGRATION='mistera-day03-v44-migrated';
+  if(document.documentElement.classList.contains('mistera-test-drafts') &&
+     seed.days[2]?.specialExperience==='combo-bembos-v43' && !getJSON(DAY03_MIGRATION)){
+    if(content.days[2]?.specialExperience!=='combo-bembos-v43'){
+      content.days[2]=clone(seed.days[2]);
+      putJSON(CONFIG_KEY,content);
+    }
+    putJSON(DAY03_MIGRATION,{version:44,at:Date.now()});
+  }
+  // V45: update only Day 03's approved romantic wording in existing TEST
+  // drafts. Keep any completed orders and every other day's progress intact.
+  const DAY03_V45_MIGRATION='mistera-day03-v45-migrated';
+  if (document.documentElement.classList.contains('mistera-test-drafts') &&
+      seed.days[2]?.specialExperience==='combo-bembos-v43' && !getJSON(DAY03_V45_MIGRATION)) {
+    const day03=content.days[2];
+    if (day03?.specialExperience==='combo-bembos-v43' && day03.combo) {
+      day03.combo.voucherMessage=seed.days[2].combo.voucherMessage;
+      day03.combo.extras=clone(seed.days[2].combo.extras);
+      delete day03.combo.disclaimer;
+      const voucher=day03.blocks?.find(b=>b.id==='d03-vale');
+      if(voucher) voucher.body=seed.days[2].blocks.find(b=>b.id==='d03-vale').body;
+      putJSON(CONFIG_KEY,content);
+    }
+    putJSON(DAY03_V45_MIGRATION,{version:45,at:Date.now()});
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

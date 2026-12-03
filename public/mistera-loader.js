@@ -1,4 +1,4 @@
-/* MISTERA V28 — genuine initial-asset readiness and intentional audio entrance.
+/* MISTERA V42 — resilient core-only initial readiness and intentional audio entrance.
    Prepares the 24-house scene but NEVER downloads media for future gifts.
    V33: only the lightweight instrumental MP3 (14.9 MB) is cached fully for
    reliable random seeking. Future-day videos and personal media remain lazy.
@@ -87,7 +87,6 @@
     }
     const value=Math.min(100,Math.round(done/Math.max(1,total)*100));
     fill.style.width=value+'%';percent.textContent=value+' %';track.setAttribute('aria-valuenow',String(value));
-    if(done===total && !ready)finishLoading();
   }
   function deadline(task,ms){
     return new Promise((resolve,reject)=>{
@@ -224,13 +223,13 @@
       ()=>item.kind==='image'?imageReady(item.url):dayMediaReady(item.url,item.kind),false,18000));
     const audio=window.__misteraAudio;
     const sounds=[
-      readyTask('Entrada navideña',()=>shortAudioReady('assets/audio/Load_Screen_Button.mp3'),true,20000),
-      readyTask('Estrella de casa',()=>shortAudioReady('assets/audio/Star_Shinning.mp3'),true,20000),
-      readyTask('Música instrumental',()=>musicReady(audio),true,24000),
-      readyTask('Fogata',()=>shortAudioReady('assets/audio/fireplace_5m.mp3').then(()=>mediaReady(audio?.fireplace?.element)),true,20000),
+      readyTask('Entrada navideña',()=>shortAudioReady('assets/audio/Load_Screen_Button.mp3'),false,20000),
+      readyTask('Estrella de casa',()=>shortAudioReady('assets/audio/Star_Shinning.mp3'),false,20000),
+      readyTask('Música instrumental',()=>musicReady(audio),false,24000),
+      readyTask('Fogata',()=>mediaReady(audio?.fireplace?.element),false,12000),
       ...['Dock_sound.mp3','Door-open.wav','Door-close.wav','Christmas_tree_1s_v34.wav','bells-locked.mp3',
           'wind-snow.mp3','lanzamiento-siseo-v20.mp3','fuegos-explosion-v18.mp3']
-        .map(name=>readyTask(name,()=>shortAudioReady('assets/audio/'+name),true,20000)),
+        .map(name=>readyTask(name,()=>shortAudioReady('assets/audio/'+name),false,20000)),
       readyTask('Escena interactiva',appReady,true,18000),
       readyTask('Tipografía',()=>document.fonts?.ready||Promise.resolve(),false,12000),
       readyTask('Contenido actualizado',()=>window.MisteraCloud?.ready||Promise.resolve(),false,10000)
@@ -243,9 +242,9 @@
     window.__misteraLoaderDiagnostics={items:total,completed:done,failed:failures,criticalFailed:essentialFailures,entered:false};
     if(essentialFailures.length){
       phaseMessage('Revisando unos cascabelitos…');
-      buttonText.textContent='Reintentar carga';
+      buttonText.textContent='Volver a intentar';
       foot.hidden=false;
-      foot.textContent='No se completó la preparación de recursos. Pulsa para volver a intentarlo.';
+      foot.textContent='No pudimos preparar nuestra villa. Comprueba la conexión y vuelve a intentarlo.';
     }else{
       // V34: no 100%, progress bar or finished message after all resources are ready.
       progressBox.hidden=true;
@@ -260,19 +259,49 @@
     // Load the animation library opportunistically: it is not a prerequisite.
     animeTicker=setInterval(()=>{tryAnime();if(animeStarted||++animeAttempt>25)clearInterval(animeTicker);},240);
     tryAnime();
-    const {images,audio}=planTasks();total=images.length+audio.length;
-    const pool=images.slice();
-    const workers=Array.from({length:5},async()=>{
-      while(pool.length){
-        const task=pool.shift();
-        try{await deadline(task.load,task.timeout);recordProgress(task,true);}catch(e){recordProgress(task,false,e);}
+    // Only the village painting, tree and initialized interactions can prevent
+    // entry. Music, effects, decoration and future-day media are enhancements:
+    // a slow mobile network must NEVER convert them into a blocking retry.
+    const {images,audio}=planTasks();
+    const essential=[...images,...audio].filter(task=>task.required);
+    const optionalImages=images.filter(task=>!task.required);
+    const optionalAudio=audio.filter(task=>!task.required);
+    total=essential.length;
+    const started=Date.now();
+    await Promise.all(essential.map(async task=>{
+      let error;
+      // A single transient image error gets one bounded second chance.
+      const attempts=task.name.startsWith('assets/')?2:1;
+      for(let attempt=0;attempt<attempts;attempt++){
+        try{
+          await deadline(task.load,attempt===0?task.timeout:12000);
+          recordProgress(task,true);return;
+        }catch(e){error=e;}
+        if(attempt+1<attempts)await new Promise(resolve=>setTimeout(resolve,450));
       }
-    });
-    const other=audio.map(async task=>{
-      try{await deadline(task.load,task.timeout);recordProgress(task,true);}catch(e){recordProgress(task,false,e);}
-    });
-    await Promise.all([...workers,...other]);
+      recordProgress(task,false,error);
+    }));
+    // Keep the entrance deliberate, yet do not wait for multi-megabyte audio.
+    const elapsed=Date.now()-started;
+    if(elapsed<750)await new Promise(resolve=>setTimeout(resolve,750-elapsed));
     finishLoading();
+    if(essentialFailures.length)return;
+    // Optional media warms quietly AFTER the button is available. No optional
+    // failure or timeout may change the ready state, button or welcome receipt.
+    const warm=async task=>{
+      try{await deadline(task.load,task.timeout);}
+      catch(error){
+        failures.push({name:task.name,reason:String(error?.message||error||'no disponible')});
+      }
+    };
+    setTimeout(()=>{
+      const queue=optionalImages.slice();
+      const imageWorkers=Array.from({length:3},async()=>{
+        while(queue.length)await warm(queue.shift());
+      });
+      // No unhandled rejection: tasks themselves absorb optional errors.
+      void Promise.all([...imageWorkers,...optionalAudio.map(warm)]);
+    },0);
   }
   const welcome=document.getElementById('mistera-welcome');
   const welcomeText=document.getElementById('mistera-welcome-message');

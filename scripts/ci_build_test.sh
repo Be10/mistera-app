@@ -2,11 +2,19 @@
 # Cloudflare Workers Builds: rama test -> mistera-staging (solo Node.js).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Every deployment must preserve the server-side PIN barrier.
+node scripts/qa_test_auth_v41.mjs
+node scripts/qa_v39_pin.mjs
+node scripts/qa_v44_regression.mjs
+node scripts/qa_v45_day03.mjs
 if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
-  if [[ "${MISTERA_ACCESS_VERIFIED:-}" != 'ACCESO_TEST_CONFIGURADO' ]]; then
-    echo 'STOP: TEST requires verified Cloudflare Access before publishing drafts.' >&2
+  if [[ "${MISTERA_TEST_PIN_VERIFIED:-}" != 'PIN_TEST_VERIFICADO' ]]; then
+    echo 'STOP: TEST drafts require verified PIN protection, not Cloudflare Access.' >&2
     exit 2
   fi
+  # This probe must run against the *live* Worker after Access is removed.
+  # No PIN is sent; every anonymous personal resource must be denied.
+  node scripts/qa_test_private_gate_v41.mjs
   node scripts/build_worker_release.mjs test --drafts
 else
   node scripts/build_worker_release.mjs test
@@ -15,7 +23,8 @@ node --input-type=module <<'JS'
 import fs from 'node:fs';
 const c = JSON.parse(fs.readFileSync('wrangler.test.jsonc', 'utf8'));
 const db = c.d1_databases?.[0];
-if (c.assets?.run_worker_first !== true) throw new Error('TEST: Worker debe validar cada ruta antes de servir assets.');
+if (c.assets?.run_worker_first !== true || c.vars?.MISTERA_AUTH_REQUIRED !== '1' || c.preview_urls !== false) throw new Error('TEST: falta PIN obligatorio, Worker-first o proteccion de previews.');
+for (const k of ['MISTERA_ACCESS_CODE','MISTERA_SESSION_KEY','MISTERA_PROGRESS_KEY']) if(!c.secrets?.required?.includes(k)) throw new Error('TEST: Secret obligatorio ausente: '+k);
 if (c.d1_databases?.some((b) => b.database_id === 'ec5b19c8-4b50-4c5a-b9ed-e878d9338473') || c.d1_databases?.length !== 1) throw new Error('TEST: D1 de PRD detectada.');
 if (c.name !== 'mistera-staging' || c.assets?.directory !== './.deploy/test' || db?.binding !== 'MISTERA_DB' || db?.database_name !== 'mistera-test-progress' || db?.database_id !== '4dc0b767-144a-4499-ad12-a79ec3d7c468') throw new Error('TEST: destino o base D1 inesperados.');
 const p = '.deploy/test';

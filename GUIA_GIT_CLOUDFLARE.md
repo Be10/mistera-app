@@ -1,5 +1,17 @@
 # MISTERA — Publicación automática TEST y PRD, sin ZIP
 
+## Regla obligatoria desde V46 (03/12/2026): PRD + GitHub juntos
+
+**Cada pase a PRD incluye la sincronización de GitHub en la misma operación.** No se considera cerrado al terminar Wrangler: debe quedar registrado el mismo código aprobado en `test` y promovido a `main`, con la validación de PRD posterior al merge.
+
+1. Ejecutar QA de la versión aprobada, desplegar PRD y verificar las 11 rutas privadas. Nunca tocar, resetear ni inicializar D1 como parte de este paso.
+2. Desde la carpeta **`MISTERA_Codigo`**, revisar `git status -sb`, `git diff --check` y los cambios; comprobar que `scripts/published-history.json` incluya todos los días ya publicados y que no haya secretos o archivos privados añadidos. No usar `git add .` ni `git add -A` sin revisión.
+3. Confirmar un commit en `test` con solo archivos aprobados y `git push origin test`.
+4. Crear/revisar PR **base `main`, compare `test`**. Comprobar que la compilación PRD incluya solo días `PUBLICADO` y excluya editor/borradores, revisar el diff y hacer merge. Un merge puede activar otro despliegue automático en Cloudflare; verificarlo antes de cerrar.
+5. Ejecutar de nuevo `node scripts/qa_prd_private_gate_v38.mjs` y confirmar que `origin/main` contenga el commit aprobado de `test`. Si el build de Cloudflare falla, no dar el pase por cerrado.
+
+**Nunca** hacer `push --force`, `reset --hard`, `clean`, `git init`, borrar cookies/progreso o manipular secretos de PRD para resolver la sincronización. La rama `main` no debe promover cambios de TEST aún no aprobados.
+
 ## Estado confirmado
 
 - Cuenta Cloudflare autorizada localmente con Wrangler.

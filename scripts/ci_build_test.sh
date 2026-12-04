@@ -7,6 +7,7 @@ node scripts/qa_test_auth_v41.mjs
 node scripts/qa_v39_pin.mjs
 node scripts/qa_v44_regression.mjs
 node scripts/qa_v45_day03.mjs
+node scripts/qa_v47_day04.mjs
 if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   if [[ "${MISTERA_TEST_PIN_VERIFIED:-}" != 'PIN_TEST_VERIFICADO' ]]; then
     echo 'STOP: TEST drafts require verified PIN protection, not Cloudflare Access.' >&2

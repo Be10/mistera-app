@@ -221,14 +221,14 @@
       "title": "Un secreto para mi pollita",
       "description": "Carta misteriosa, busqueda de un regalo fisico, tres pistas opcionales y nota final sin revelar su identidad.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
       "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "hints",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "TEST exclusivamente. No publicar en PRD sin aprobacion expresa. Cancion anterior reservada para otra sorpresa sin asignar.",
+      "editorNotes": "Dia 04 aprobado para PRD el 04/12/2026. Cancion anterior reservada para otra sorpresa sin asignar.",
       "mediaPending": [],
       "blocks": [
         {

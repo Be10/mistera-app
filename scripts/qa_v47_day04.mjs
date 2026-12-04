@@ -18,8 +18,8 @@ assert.deepEqual(config.days,seed.days);
 for (let n=1;n<=25;n++) if(n!==4) {
   assert.equal(hash(config.days[n-1]),originalDayHashes[n],`Previously approved Day ${n} was modified`);
 }
-assert.deepEqual(config.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),[1,2,3]);
-assert.equal(day4.publicationStatus,'BORRADOR','Day04 must remain TEST-only');
+assert.deepEqual(config.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),[1,2,3,4]);
+assert.equal(day4.publicationStatus,'PUBLICADO','Day04 is explicitly approved for PRD');
 assert.equal(day4.specialExperience,'secret-day04-v47');
 assert.equal(day4.audioBehavior,'inherit');
 assert.deepEqual(day4.mediaPending,[]);
@@ -168,6 +168,6 @@ const simulateOpen=(isDrafts,day)=>{
 };
 for(const n of [1,2,3])for(const test of [true,false])assert.deepEqual(simulateOpen(test,n).opened,[n],`Day${n} changed`);
 assert.deepEqual(simulateOpen(true,4).opened,[4],'TEST Day04 must open without special query');
-assert.deepEqual(simulateOpen(false,4).opened,[],'PRD must keep Day04 closed');
+assert.deepEqual(simulateOpen(false,4).opened,[4],'Approved Day04 must open in PRD');
 assert.deepEqual(simulateOpen(true,5).opened,[],'Future private day must stay closed');
-console.log('PASS V47: exact Day04 content, 3-second reveal, 3 optional cumulative hints, D1-compatible persistence, instant found, reopened final, Day02 unchanged, PRD guarded.');
+console.log('PASS V47: exact Day04 content, 3-second reveal, 3 optional cumulative hints, D1-compatible persistence, instant found, reopened final, Day02 unchanged, Day04 approved for PRD.');

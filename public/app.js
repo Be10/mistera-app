@@ -618,7 +618,8 @@ function openHouse(day){
   // authorized TEST-with-drafts bundle. PRD must always honor publicationStatus.
   const privateDrafts=root.classList.contains('mistera-test-drafts');
   const privateDay03=privateDrafts && day===3 && record?.specialExperience==='combo-bembos-v43';
-  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !(privateDrafts && MISTERA_TEST_MODE)){
+  const privateDay04=privateDrafts && day===4 && record?.specialExperience==='secret-day04-v47';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');

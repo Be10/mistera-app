@@ -14,7 +14,8 @@ if (db?.binding !== 'MISTERA_DB' || db?.database_name !== 'mistera-prd') throw n
 if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(db.database_id || '') || db.database_id !== 'ec5b19c8-4b50-4c5a-b9ed-e878d9338473' || db.database_id === '4dc0b767-144a-4499-ad12-a79ec3d7c468') throw new Error('PRD: falta configurar UUID real de D1 exclusiva.');
 JS
 node scripts/build_worker_release.mjs prd
-node scripts/qa_v46_prd_day03.mjs
+node scripts/qa_v47_day04.mjs
+node scripts/qa_v48_prd_day04.mjs
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const p = '.deploy/prd';

@@ -47,6 +47,16 @@
     }
     putJSON(DAY03_V45_MIGRATION,{version:45,at:Date.now()});
   }
+  // V47: only replace a stale TEST Day04 local draft once. Preserve all other days and progress.
+  const DAY04_V47_MIGRATION='mistera-day04-v47-migrated';
+  if(document.documentElement.classList.contains('mistera-test-drafts') &&
+     seed.days[3]?.specialExperience==='secret-day04-v47' && !getJSON(DAY04_V47_MIGRATION)){
+    if(content.days[3]?.specialExperience!=='secret-day04-v47'){
+      content.days[3]=clone(seed.days[3]);
+      putJSON(CONFIG_KEY,content);
+    }
+    putJSON(DAY04_V47_MIGRATION,{version:47,at:Date.now()});
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

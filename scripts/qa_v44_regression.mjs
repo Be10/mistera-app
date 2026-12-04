@@ -65,7 +65,7 @@ assert.deepEqual(simulateOpen(true,3).opened,[3],'D03 private TEST must open wit
 assert(simulateOpen(true,3).events.includes('show3'));
 assert.deepEqual(simulateOpen(false,3).opened,[3],'Published D03 must open in PRD');
 assert(simulateOpen(false,3).events.includes('show3'));
-assert.deepEqual(simulateOpen(false,4).opened,[],'Day 04 remains unpublished in PRD');
+assert.deepEqual(simulateOpen(false,4).opened,[4],'Approved Day 04 must open in PRD');
 for(const n of [1,2])for(const privateTest of [false,true])
   assert.deepEqual(simulateOpen(privateTest,n).opened,[n]);
 
@@ -128,4 +128,4 @@ for(const n of [1,2]){
   assert(layer,'Missing lit layer '+n);
   assert.deepEqual(size(layer.src),Array.from(layer.rect).slice(2,4),'Layer dimensions changed: '+n);
 }
-console.log('PASS V44: casas 01/02, iluminación/reintento, TEST sin parámetro, D03 interactivo, migración, PRD 03 aprobado y 04-25 privados.');
+console.log('PASS V44: casas 01/02, iluminación/reintento, TEST sin parámetro, D03 interactivo, migración, PRD 03/04 aprobados y 05-25 privados.');

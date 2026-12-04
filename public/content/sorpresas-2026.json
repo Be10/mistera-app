@@ -218,39 +218,55 @@
       "day": 4,
       "date": "2026-12-04",
       "unlockAt": "2026-12-04T00:00:00-05:00",
-      "title": "Si nos dejan",
-      "description": "Dedicatoria especial con la canción Si nos dejan, de José Alfredo Jiménez. El audio debe aportarse con los derechos correspondientes.",
+      "title": "Un secreto para mi pollita",
+      "description": "Carta misteriosa, busqueda de un regalo fisico, tres pistas opcionales y nota final sin revelar su identidad.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "DEDICATORIA_MUSICAL",
-      "minigameType": "none",
+      "experienceType": "BUSQUEDA_REGALO",
+      "minigameType": "hints",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "dedicatoria personal",
-        "audio autorizado"
-      ],
+      "editorNotes": "Dia 04 aprobado para PRD el 04/12/2026. Cancion anterior reservada para otra sorpresa sin asignar.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "music",
-          "title": "Una canción para nosotros",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "songTitle": "Si nos dejan",
-          "artist": "José Alfredo Jiménez",
-          "mediaLabel": "Grabación autorizada pendiente",
-          "id": "d04-01"
+          "id": "d04-intro",
+          "type": "letter",
+          "body": "Hoy preparé un pequeño secreto pensando en ti. No te diré qué es… pero me hace muchísima ilusión que lo descubras. 🥹❤️\n\n¿Lista para una pequeña sorpresa? ✨",
+          "requires": ""
+        },
+        {
+          "id": "d04-search",
+          "type": "letter",
+          "body": "Ve a nuestra habitación y busca tu regalo por allí... 💖🤭.",
+          "requires": "d04-intro"
+        },
+        {
+          "id": "d04-final",
+          "type": "letter",
+          "body": "Mi pollita, este pequeño detalle lo hice con muchísimo cariño para ti, espero que te saque una sonrisa tan bonita como las que me regalas cada día. 💝✨🥰\n\nTe amo mi pollita hermosa ❤️🐣",
+          "requires": "d04-found"
         }
-      ]
+      ],
+      "specialExperience": "secret-day04-v47",
+      "day04": {
+        "intro": "Hoy preparé un pequeño secreto pensando en ti. No te diré qué es… pero me hace muchísima ilusión que lo descubras. 🥹❤️",
+        "question": "¿Lista para una pequeña sorpresa? ✨",
+        "search": "Ve a nuestra habitación y busca tu regalo por allí... 💖🤭.",
+        "hints": [
+          "Cerca de la ventana, pero no tanto... 🪟✨",
+          "Gira a la izquierda para acercarte un poquito más 🫣💕",
+          "Nuestra cómoda tiene cositas 💝👀"
+        ],
+        "foundNote": "Mi pollita, este pequeño detalle lo hice con muchísimo cariño para ti, espero que te saque una sonrisa tan bonita como las que me regalas cada día. 💝✨🥰\n\nTe amo mi pollita hermosa ❤️🐣",
+        "labels": {
+          "reveal": "Descubrir sorpresa",
+          "hint": "Ver pista",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 5,

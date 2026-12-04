@@ -184,7 +184,9 @@
     current={day,host,preview:!!options.preview,previewProgress:options.previewProgress||{},step:Math.max(0,Number(options.step)||0),urls:[],savedAmbient:undefined,storyActive:false};
     const privateDay03Test = day===3 && d.specialExperience==='combo-bembos-v43' &&
       document.documentElement.classList.contains('mistera-test-drafts');
-    if(!current.preview && d.publicationStatus!=='PUBLICADO' && !privateDay03Test){
+    const privateDay04Test = day===4 && d.specialExperience==='secret-day04-v47' &&
+      document.documentElement.classList.contains('mistera-test-drafts');
+    if(!current.preview && d.publicationStatus!=='PUBLICADO' && !privateDay03Test && !privateDay04Test){
       host.replaceChildren();host.hidden=false;
       host.append($('p','mx-private-wait','Esta casita todavía guarda su secreto. ✨'));
       return;
@@ -200,6 +202,12 @@
         (current.preview || d.publicationStatus==='PUBLICADO' || privateDay03Test)){
       host.append(wrap);
       window.MisteraDay03.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});
+      return;
+    }
+    if(day===4 && d.specialExperience==='secret-day04-v47' && window.MisteraDay04 &&
+        (current.preview || d.publicationStatus==='PUBLICADO' || privateDay04Test)){
+      host.append(wrap);
+      window.MisteraDay04.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});
       return;
     }
     if(!d.blocks.length&&current.preview)wrap.append($('p','mx-hint','Esta sorpresa aún no está configurada.'));
@@ -225,7 +233,7 @@
     if(current.preview&&d.mediaPending?.length)wrap.append($('p','mx-pending','Pendiente: '+d.mediaPending.join(' · ')));
     host.append(wrap);
   }
-  function stop(event){window.MisteraSpecialDays?.stop?.();window.MisteraDay03?.stop?.();stopStory(event);if(current){for(const url of current.urls)URL.revokeObjectURL(url);current.host.replaceChildren();current.host.hidden=true;current=null;}renderId++;}
+  function stop(event){window.MisteraSpecialDays?.stop?.();window.MisteraDay03?.stop?.();window.MisteraDay04?.stop?.();stopStory(event);if(current){for(const url of current.urls)URL.revokeObjectURL(url);current.host.replaceChildren();current.host.hidden=true;current=null;}renderId++;}
   const show=(day)=>{
     const host=document.getElementById('surprise-draft-content');mount(day,host,{preview:false});
     const d=S.get(day),title=document.getElementById('dialog-title'),intro=document.getElementById('dialog-copy');

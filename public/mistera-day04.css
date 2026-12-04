@@ -1,0 +1,19 @@
+/* V47: only Day 04. Existing Day 01-03 classes and rules are untouched. */
+#surprise-dialog .m04-view {width:100%;}
+#surprise-dialog .m04-paper {animation:m04-unfold .52s cubic-bezier(.17,.8,.25,1) both;}
+#surprise-dialog .m04-intro-paper {padding:25px clamp(15px,4vw,26px) 17px;}
+#surprise-dialog .m04-intro-copy {opacity:0;visibility:hidden;transition:opacity .16s ease-out;}
+#surprise-dialog .m04-intro-copy.m04-text-visible {opacity:1;visibility:visible;}
+#surprise-dialog .m04-intro-paragraph,
+#surprise-dialog .m04-intro-question {color:#614934!important;text-align:center;font:16px/1.65 Georgia,serif!important;margin:0!important;white-space:pre-line;text-wrap:pretty;}
+#surprise-dialog .m04-intro-question {font-weight:700!important;margin-top:19px!important;}
+#surprise-dialog .m04-button-slot {display:flex;justify-content:center;align-items:center;min-height:61px;margin-top:15px;}
+#surprise-dialog .m04-reveal-button {opacity:0;transform:translateY(9px);transition:opacity .42s ease,transform .42s ease;}
+#surprise-dialog .m04-reveal-button.m04-reveal-visible {opacity:1;transform:translateY(0);}
+#surprise-dialog .m04-reveal-button[hidden],#surprise-dialog .m04-hint-button[hidden] {display:none!important;}
+#surprise-dialog .m04-search-text {white-space:pre-line;}
+#surprise-dialog .m04-search-actions {align-items:center;}
+#surprise-dialog .m04-final-letter {animation:m04-unfold .52s cubic-bezier(.17,.8,.25,1) both;}
+@keyframes m04-unfold {from {opacity:.38;transform:perspective(680px) rotateX(9deg) translateY(9px) scale(.97);}to {opacity:1;transform:perspective(680px) rotateX(0) translateY(0) scale(1);}}
+@media(max-width:380px){#surprise-dialog .m04-intro-paragraph,#surprise-dialog .m04-intro-question {font-size:14px!important;}#surprise-dialog .m04-button-slot{min-height:59px;}#surprise-dialog .m04-search-paper{padding:17px 12px;}}
+@media(prefers-reduced-motion:reduce){#surprise-dialog .m04-paper,#surprise-dialog .m04-final-letter{animation:none!important;}#surprise-dialog .m04-reveal-button{transition:none!important;}}

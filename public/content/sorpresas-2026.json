@@ -272,68 +272,53 @@
       "day": 5,
       "date": "2026-12-05",
       "unlockAt": "2026-12-05T00:00:00-05:00",
-      "title": "Nuestro mes de espositos ❤️",
-      "description": "Acertijo romántico que revela un cupón de almuerzo en Manos Piuranas y una notita adicional.",
+      "title": "Nuestro mesesito de espositos ❤️",
+      "description": "Video de aniversario, fotografía de boda y carta reversible; sorpresa final privada.",
       "planningStatus": "DEFINIDO",
       "publicationStatus": "BORRADOR",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "ACERTIJO_VALE",
-      "minigameType": "riddle",
+      "experienceType": "ANIVERSARIO_VIDEO_CARTA",
+      "minigameType": "flip",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "acertijo y respuesta",
-        "nota romántica"
-      ],
+      "editorNotes": "Día 05: experiencia aprobada solo para TEST, no publicar en PRD.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "riddle",
-          "title": "Una pista para nuestro mes",
-          "body": "Acertijo pendiente de personalizar.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "question": "",
-          "answer": "",
-          "hint": "",
-          "id": "d05-01"
-        },
-        {
-          "type": "voucher",
-          "title": "Un almuerzo juntos",
-          "body": "Manos Piuranas · Súper Trío Marino, Causa de Pulpo al Olivo e Inca Kola.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "d05-01",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "place": "Manos Piuranas",
-          "conditions": "Canjear cuando acordemos la fecha.",
-          "redeemable": true,
-          "id": "d05-02"
-        },
-        {
-          "type": "letter",
-          "title": "Una notita para hoy",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "d05-01",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "id": "d05-03"
+          "id": "d05-aniversario",
+          "type": "anniversary",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "anniversary-day05-v49",
+      "anniversary": {
+        "video": "assets/sorpresas/dia-05/intro.mp4",
+        "photo": "assets/sorpresas/dia-05/foto-boda.webp",
+        "cat": "assets/sorpresas/dia-05/gatito.webp",
+        "foods": {
+          "trio": "assets/sorpresas/dia-05/trio-marino.webp",
+          "causa": "assets/sorpresas/dia-05/causa-pulpo.webp",
+          "incaKola": "assets/sorpresas/dia-05/inca-kola.webp"
+        },
+        "letter": [
+          "Feliz mesesito, mi pollita preciosa💝🐣",
+          "Hoy cumplimos un mes más juntos, ya son 19 meses de espositos. 🥹💍",
+          "Y aunque el tiempo pasa, hay algo que nunca cambia: lo feliz que me hace tenerte a mi lado. 💖",
+          "Gracias por cada abrazo, cada besito, cada sonrisa y cada momento bonito que compartimos. No sabes lo mucho que amo construir nuestro futuro juntos. 💖🐣🐥💝",
+          "Te amo muchísimo mi pollita. ✨💞🐣"
+        ],
+        "surpriseMessage": [
+          "Hay una sorpresita más para ti... 💕",
+          "Pero esta vez no tendrás que resolver acertijos ni buscar pistas.",
+          "Solo quiero que disfrutes de este pequeño momento que preparé pensando en ti. 🥰",
+          "Más tardecito tendrás tu sorpresa. ❤️"
+        ],
+        "labels": {
+          "continue": "Continuar",
+          "reveal": "Descubrir sorpresa"
+        }
+      }
     },
     {
       "day": 6,

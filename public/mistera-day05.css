@@ -1,0 +1,51 @@
+/* Día 05 únicamente: ninguna regla de los días 01–04 se modifica. */
+#surprise-dialog .m05-root {width:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:17px;margin:0 auto;padding:2px 0 10px;}
+#surprise-dialog .m05-root[hidden],#surprise-dialog .m05-play-button[hidden] {display:none!important;}
+#surprise-dialog:has(.m05-root) .mx-experience {margin-top:0;display:block;}
+#surprise-dialog:has(.m05-root) #dialog-title {margin:0;}
+#surprise-dialog .m05-intro {animation:m05-arrive .46s ease both;}
+#surprise-dialog .m05-video-frame {width:min(100%,350px,38dvh);aspect-ratio:9 / 16;position:relative;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:#081329;box-shadow:0 18px 38px #0007;border:1px solid #d7b88977;}
+#surprise-dialog .m05-intro-video {width:100%;height:100%;display:block;object-fit:contain;object-position:center;}
+#surprise-dialog .m05-play-button {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:2;}
+#surprise-dialog .m05-continue {min-width:158px;margin:0 auto;}
+#surprise-dialog .m05-card-view {padding-top:4px;}
+#surprise-dialog .m05-card-stage {position:relative;perspective:1000px;width:min(100%,358px);margin:0 auto;isolation:isolate;}
+#surprise-dialog .m05-card-stage::before {content:"";position:absolute;inset:-8px;border-radius:20px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#eac59033,transparent 75%);}
+/* Igual rotación, tiempo y curva del Día 01, aislados de su CSS. */
+#surprise-dialog .m05-card-rotor {display:grid;width:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.8,.17,1);border-radius:13px;box-shadow:0 18px 44px #0008;}
+#surprise-dialog .m05-card-stage.is-flipped .m05-card-rotor {transform:rotateY(180deg);}
+#surprise-dialog .m05-card-front,#surprise-dialog .m05-card-back {grid-area:1/1;min-width:0;min-height:0;border:1px solid rgba(222,186,125,.83);border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;}
+#surprise-dialog .m05-card-front {position:relative;min-height:405px;display:grid;place-items:center;background:#0a1930;cursor:pointer;}
+#surprise-dialog .m05-wedding-photo {position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;background:#0a1930;}
+#surprise-dialog .m05-card-back {transform:rotateY(180deg);background:radial-gradient(circle at 20% 0%,#ffffff99,transparent 48%),linear-gradient(141deg,#fff7e5,#ecd6b6 90%);color:#543b2e;cursor:pointer;}
+#surprise-dialog .m05-letter-paper {min-height:100%;display:flex;flex-direction:column;align-items:center;padding:14px clamp(13px,4vw,23px) 23px;gap:10px;}
+#surprise-dialog .m05-cat-spot {width:100%;height:87px;display:flex;align-items:flex-start;justify-content:flex-end;pointer-events:none;}
+#surprise-dialog .m05-cat {width:min(92px,30%);height:83px;object-fit:contain;animation:m05-cat-float 5.4s ease-in-out infinite;transform-origin:center bottom;}
+#surprise-dialog .m05-letter {width:100%;display:grid;gap:14px;text-align:center;}
+#surprise-dialog .m05-letter-paragraph {font:clamp(14px,3.7vw,16px)/1.62 Georgia,'Times New Roman',serif!important;color:#583e30!important;margin:0!important;overflow-wrap:break-word;text-wrap:pretty;}
+#surprise-dialog .m05-letter-paragraph strong {font-weight:700;}
+#surprise-dialog .m05-reveal-button {margin:12px auto 0;max-width:100%;flex-shrink:0;}
+#surprise-dialog .m05-card-front:focus-visible,#surprise-dialog .m05-card-back:focus-visible,#surprise-dialog .m05-reveal-button:focus-visible {outline:3px solid #e7bd82;outline-offset:3px;}
+#surprise-dialog .m05-surprise {display:flex;flex-direction:column;align-items:center;width:100%;gap:20px;padding:19px 4px 10px;animation:m05-arrive .6s ease both;scroll-margin-top:18px;}
+#surprise-dialog .m05-reveal-letter {width:100%;display:grid;gap:14px;text-align:center;border:1px solid #dfba8b;border-radius:13px;padding:23px clamp(13px,4vw,22px);background:linear-gradient(150deg,#fff7e6,#edddc3);box-shadow:0 11px 25px #0005;}
+#surprise-dialog .m05-reveal-paragraph {margin:0!important;color:#5c4536!important;font:clamp(14px,3.8vw,16px)/1.65 Georgia,'Times New Roman',serif!important;text-wrap:pretty;}
+#surprise-dialog .m05-reveal-paragraph strong {font-weight:700;}
+#surprise-dialog .m05-food-composition {width:100%;height:clamp(245px,72vw,344px);position:relative;isolation:isolate;overflow:visible;}
+#surprise-dialog .m05-food-composition img {position:absolute;display:block;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 10px #0006);}
+#surprise-dialog .m05-food-bottle {z-index:1;left:39%;top:-10%;width:25%;height:88%;object-position:center top;}
+#surprise-dialog .m05-food-trio {z-index:2;left:0;bottom:0;width:62%;height:55%;object-position:left bottom;}
+#surprise-dialog .m05-food-causa {z-index:3;right:0;bottom:0;width:57%;height:57%;object-position:right bottom;}
+@keyframes m05-arrive {from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes m05-cat-float {0%,100%{transform:translateY(1px)}50%{transform:translateY(-5px)}}
+@media(max-width:360px) {
+ #surprise-dialog .m05-card-stage {width:100%;}
+ #surprise-dialog .m05-cat-spot {height:72px;}
+ #surprise-dialog .m05-cat {height:69px;width:73px;}
+ #surprise-dialog .m05-letter {gap:12px;}
+ #surprise-dialog .m05-letter-paper {padding:12px 12px 20px;}
+ #surprise-dialog .m05-food-composition {height:245px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ #surprise-dialog .m05-intro,#surprise-dialog .m05-surprise,#surprise-dialog .m05-cat {animation:none!important;}
+ #surprise-dialog .m05-card-rotor {transition:none!important;}
+}

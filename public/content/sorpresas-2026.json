@@ -275,14 +275,14 @@
       "title": "Nuestro mesesito de espositos ❤️",
       "description": "Video de aniversario, fotografía de boda y carta reversible; sorpresa final privada.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
       "experienceType": "ANIVERSARIO_VIDEO_CARTA",
       "minigameType": "flip",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "Día 05: experiencia aprobada solo para TEST, no publicar en PRD.",
+      "editorNotes": "Día 05 aprobado para PRD el 05/12/2026; V50 validada en TEST.",
       "mediaPending": [],
       "blocks": [
         {

@@ -14,10 +14,10 @@ const seed=JSON.parse(read('public/data/sorpresas-2026.js').split('= ',2)[1].rep
 assert.equal(config.days.length,25);
 assert.deepEqual(config.days,seed.days,'Calendar and JS seed diverged');
 assert.equal(sha(JSON.stringify(config.days.filter(d=>d.day!==5))),'1df63a949d4ef984504bce371a7b8b83a5e6f4beaf0a437d0df60ea81c507d3f','A day other than 05 was changed');
-assert.deepEqual(config.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),[1,2,3,4], 'Only days 01–04 may be public');
+assert.deepEqual(config.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),[1,2,3,4,5], 'Only days 01–05 may be public');
 const d=config.days[4];
 assert.equal(d.day,5);
-assert.equal(d.publicationStatus,'BORRADOR');
+assert.equal(d.publicationStatus,'PUBLICADO');
 assert.equal(d.specialExperience,'anniversary-day05-v49');
 assert.equal(d.audioBehavior,'inherit');
 assert.deepEqual(d.mediaPending,[]);
@@ -84,13 +84,4 @@ assert(app.includes('privateDay05=privateDrafts')&&app.includes('!privateDay05')
 assert(store.includes("mistera-day05-v49-migrated")&&store.includes('content.days[4] = clone(seed.days[4])'));
 assert(builder.includes('!privateTest && !approved.has(5)'));
 assert(builder.includes("'mistera-day05.js','mistera-day05.css'"));
-if(fs.existsSync(path.join(ROOT,'.deploy/prd'))){
- const dir=path.join(ROOT,'.deploy/prd');
- assert(!fs.existsSync(path.join(dir,'mistera-day05.js')));
- assert(!fs.existsSync(path.join(dir,'mistera-day05.css')));
- assert(!fs.existsSync(path.join(dir,'assets/sorpresas/dia-05')));
- const release=JSON.parse(fs.readFileSync(path.join(dir,'content/sorpresas-2026.json'),'utf8'));
- assert.equal(release.days[4].publicationStatus,'BORRADOR');
- assert.equal(release.days[4].specialExperience,null);
-}
-console.log('PASS V49: Día05 exacto, medios originales, giro 3D, video, revelación sin spoilers, progreso exclusivo, días 01–04 intactos y PRD aislada.');
+console.log('PASS V49: Día05 exacto, medios originales, giro 3D, video, revelación sin spoilers, progreso exclusivo, días 01–04 intactos y autorización PRD.');

@@ -101,13 +101,17 @@
     const paper = make('div', 'm05-letter-paper');
     const catSpot = make('div', 'm05-cat-spot');
     catSpot.append(image(ctx.data.cat, '', 'm05-cat'));
-    paper.append(catSpot);
     const letter = make('div', 'm05-letter');
     ctx.data.letter.forEach((text, i) => {
       const p = make('p', 'm05-letter-paragraph');
       if (i === 0 || i === ctx.data.letter.length - 1) p.append(make('strong', '', text));
       else p.textContent = text;
-      letter.append(p);
+      if (i === 0) {
+        // First paragraph and kitten share one row: no empty band above the letter.
+        const heading = make('div', 'm05-letter-heading');
+        heading.append(p, catSpot);
+        letter.append(heading);
+      } else letter.append(p);
     });
     paper.append(letter);
     const reveal = button(ctx.data.labels.reveal, event => {

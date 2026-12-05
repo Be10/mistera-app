@@ -74,7 +74,7 @@ const originals={
 };
 for(const [file,hash] of Object.entries(originals)) assert.equal(sha(fs.readFileSync(path.join(ROOT,'public',file))),hash,`Approved ${file} was modified`);
 const html=read('public/index.html');
-for(const tag of ['mistera-day05.js?v=49','mistera-day05.css?v=49','day04=47&amp;day05=49']) assert(html.includes(tag),'HTML missing '+tag);
+for(const tag of ['mistera-day05.js?v=50','mistera-day05.css?v=50','day04=47&amp;day05=49']) assert(html.includes(tag),'HTML missing '+tag);
 const tagOrder=['data/sorpresas-2026.js','surprises-store.js','mistera-day05.js','surprises-experience.js','app.js'];
 let previous=-1;
 for(const tag of tagOrder){const pos=html.indexOf('src="'+tag); assert(pos>previous,'Invalid script order: '+tag);previous=pos;}

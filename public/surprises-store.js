@@ -57,6 +57,16 @@
     }
     putJSON(DAY04_V47_MIGRATION,{version:47,at:Date.now()});
   }
+  // V49: only refresh the old Day05 local draft in PIN-protected TEST.
+  // Existing states and all other days are untouched.
+  const DAY05_V49_MIGRATION = 'mistera-day05-v49-migrated';
+  if (document.documentElement.classList.contains('mistera-test-drafts') &&
+      seed.days[4]?.specialExperience === 'anniversary-day05-v49' &&
+      !getJSON(DAY05_V49_MIGRATION)) {
+    content.days[4] = clone(seed.days[4]);
+    putJSON(CONFIG_KEY, content);
+    putJSON(DAY05_V49_MIGRATION, {version:49, at:Date.now()});
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

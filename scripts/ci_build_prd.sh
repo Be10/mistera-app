@@ -16,6 +16,10 @@ JS
 node scripts/build_worker_release.mjs prd
 node scripts/qa_v47_day04.mjs
 node scripts/qa_v48_prd_day04.mjs
+node scripts/qa_v49_day05.mjs
+node scripts/qa_v49_interactions.mjs
+node scripts/qa_v50_day05_layout.mjs
+node scripts/qa_v51_prd_day05.mjs
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const p = '.deploy/prd';

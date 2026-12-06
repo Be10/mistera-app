@@ -11,6 +11,8 @@ node scripts/qa_v47_day04.mjs
 node scripts/qa_v49_day05.mjs
 node scripts/qa_v49_interactions.mjs
 node scripts/qa_v50_day05_layout.mjs
+# The original heart image must be present before TEST can be deployed.
+node scripts/qa_v52_day06.mjs
 if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   if [[ "${MISTERA_TEST_PIN_VERIFIED:-}" != 'PIN_TEST_VERIFICADO' ]]; then
     echo 'STOP: TEST drafts require verified PIN protection, not Cloudflare Access.' >&2

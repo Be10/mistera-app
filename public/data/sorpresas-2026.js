@@ -1,7 +1,7 @@
 /* MISTERA V33 — 25 experiencias editables; dias 01/02 aprobados. */
 window.MISTERA_SURPRISES_SEED = {
   "schemaVersion": 1,
-  "revision": "V23",
+  "revision": "V33",
   "calendarYear": 2026,
   "timezone": "America/Lima",
   "environment": "BORRADOR_LOCAL",
@@ -325,52 +325,50 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 6,
       "date": "2026-12-06",
       "unlockAt": "2026-12-06T00:00:00-05:00",
-      "title": "Nuestra pequeña familia",
-      "description": "Rompecabezas con una ilustración de mi pollita, nuestra gatita Nessa y yo al estilo Studio Ghibli. Al completarlo, se revela una notita al reverso.",
-      "planningStatus": "PROPUESTA",
-      "publicationStatus": "BORRADOR",
+      "title": "Tres cositas que adoro de ti",
+      "description": "Tres corazones navidenos reversibles con mensajes romanticos y un detalle fisico sin revelar.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "ROMPECABEZAS",
-      "minigameType": "puzzle",
-      "animation": "soft-reveal",
+      "experienceType": "TRES_CORAZONES",
+      "minigameType": "flip",
+      "animation": "soft-float",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "ilustración familiar",
-        "notita"
-      ],
+      "editorNotes": "Dia 06 aprobado expresamente para PRD el 06/12/2026. V52 validada en TEST.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "puzzle",
-          "title": "Completa nuestra imagen",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "pieces": 9,
-          "mediaLabel": "Ilustración familiar autorizada pendiente",
-          "id": "d06-01"
-        },
-        {
-          "type": "flip-letter",
-          "title": "Juntos somos hogar",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "d06-01",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "mediaLabel": "Dedicatoria pendiente",
-          "id": "d06-02"
+          "id": "d06-hearts",
+          "type": "three-hearts",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "three-hearts-day06-v52",
+      "day06": {
+        "heart": "assets/sorpresas/dia-06/corazon-navideno.webp",
+        "intro": [
+          "Mi hermosa pollita 💝🐣",
+          "Hoy quiero verte sonreír. 🤭💕",
+          "Toca los corazoncitos y descubre lo que adoro de ti."
+        ],
+        "hearts": [
+          "Adoro cómo tu sonrisita enchina tus ojitos al reír 💖🤭",
+          "Adoro verte dormir y despertar conmigo cada día 💞🤗",
+          "Adoro compartir nuestros sueños e imaginarnos un futuro juntos 💝🥹"
+        ],
+        "surprise": [
+          "¡Una cosita más! 🤭❤️",
+          "Hoy también tengo un detallito para ti, porque me encanta consentirte.",
+          "Descubre tu sorpresita al ver nuestro arbolito 🎄 y ven por un abrazo de tu pollito. 🥰💕"
+        ],
+        "confirmLabel": "Ya abrí mi regalito ❤️",
+        "final": [
+          "Espero que te guste y sea útil para ti, mi pollita. 💝🐣",
+          "Más sorpresas están en camino, solo ten un poquito más de paciencia. 🤭",
+          "Te amo muchísimo 💝✨"
+        ]
+      }
     },
     {
       "day": 7,

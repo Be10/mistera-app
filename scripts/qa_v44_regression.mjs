@@ -128,4 +128,4 @@ for(const n of [1,2]){
   assert(layer,'Missing lit layer '+n);
   assert.deepEqual(size(layer.src),Array.from(layer.rect).slice(2,4),'Layer dimensions changed: '+n);
 }
-console.log('PASS V44: casas 01/02, iluminación/reintento, TEST sin parámetro, D03 interactivo, migración, PRD 03/04/05 aprobados y 06-25 privados.');
+console.log('PASS V44: casas 01/02, iluminación/reintento, TEST sin parámetro, D03 interactivo, migración, PRD 03/04/05/06 aprobados y 07-25 privados.');

@@ -12,7 +12,7 @@ const file=p=>path.join(ROOT,p);
 const read=p=>fs.readFileSync(file(p),'utf8');
 const json=p=>JSON.parse(read(p));
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
-const approved=[1,2,3,4,5];
+const approved=[1,2,3,4,5,6];
 const source=json('public/content/sorpresas-2026.json');
 const seed=JSON.parse(read('public/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
 const release=json('.deploy/prd/content/sorpresas-2026.json');
@@ -22,7 +22,7 @@ const history=json('scripts/published-history.json');
 const cfg=json('wrangler.prd.jsonc');
 
 const published=x=>x.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day);
-assert.deepEqual(published(source),approved,'Only approved Days 01-05 may be published');
+assert.deepEqual(published(source),approved,'Only approved Days 01-06 may be published');
 assert.deepEqual(published(seed),approved);
 assert.deepEqual(published(release),approved);
 assert.deepEqual(seed.days,source.days,'Source JSON and JS must match, including Day05');
@@ -33,8 +33,8 @@ assert((history.days||[]).every(n=>approved.includes(n)),'A past publication is 
 assert([1,2,3,4].every(n=>(history.days||[]).includes(n)),'Prior release history missing');
 
 // Fixed fingerprint of every day other than Day05, as approved before V51.
-assert.equal(hash(JSON.stringify(source.days.filter(d=>d.day!==5))),
- '1df63a949d4ef984504bce371a7b8b83a5e6f4beaf0a437d0df60ea81c507d3f',
+assert.equal(hash(JSON.stringify(source.days.filter(d=>d.day!==5 && d.day!==6))),
+ 'f9f9415694ccb9a80dfe720234650371827ffe9e53b4161cc845aa84705683b2',
  'An earlier day or future draft was modified');
 const d=structuredClone(source.days[4]);
 assert.equal(d.specialExperience,'anniversary-day05-v49');
@@ -83,7 +83,7 @@ for(const [filename,expected] of [
  assert.equal((html.match(new RegExp(filename.replaceAll('.','\\.')+'\\?v=50','g'))||[]).length,1,
    'Missing or repeated Day05 reference: '+filename);
 }
-for(let i=5;i<25;i++){
+for(let i=6;i<25;i++){
  const d=release.days[i];
  assert.equal(d.publicationStatus,'BORRADOR','A future Day escaped: '+d.day);
  assert.equal(d.specialExperience,null,'Future story escaped: '+d.day);
@@ -128,4 +128,4 @@ assert.equal(win.MisteraSurprises.get(5).publicationStatus,'PUBLICADO','Day05 fa
 assert.deepEqual(win.MisteraSurprises.getProgress(2),progress['2']);
 assert.deepEqual(win.MisteraSurprises.getProgress(4),progress['4']);
 
-console.log('PASS PRD V51: Days 01-05; Day05 exact V50 assets and functionality; 06-25 hidden; D1/PIN stable; existing user progress intact.');
+console.log('PASS PRD V51: Days 01-06; Day05 exact V50 assets and functionality; 07-25 hidden; D1/PIN stable; existing user progress intact.');

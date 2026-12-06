@@ -1,0 +1,109 @@
+/* V52: all Day06 selectors are scoped to the existing surprise dialog. */
+#surprise-dialog:has(.m06-root) {max-width:min(525px,calc(100vw - 16px));max-height:calc(100dvh - 18px);overflow-y:auto;}
+#surprise-dialog:has(.m06-root) .dialog-inner {padding:39px 15px 21px;}
+#surprise-dialog:has(.m06-root) #surprise-draft-content {
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  padding:0!important;margin:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m06-root) .mx-experience {
+  margin-top:0;display:block;background:transparent!important;border:0!important;
+  box-shadow:none!important;padding:0!important;overflow:visible!important;
+}
+#surprise-dialog .m06-root {
+  width:100%;max-width:440px;min-width:0;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;gap:22px;
+  padding:3px 0 12px;
+}
+#surprise-dialog .m06-paper {
+  width:100%;min-width:0;padding:22px clamp(16px,5vw,26px);
+  display:flex;flex-direction:column;gap:15px;align-items:center;
+  border:1px solid #dfba8b;border-radius:17px;
+  background:linear-gradient(150deg,#fff8e9,#edddc3);
+  box-shadow:0 12px 28px #0005;
+  text-align:center;
+}
+#surprise-dialog .m06-paragraph {
+  width:100%;margin:0!important;color:#583e30!important;
+  font:clamp(15px,3.8vw,17px)/1.65 Georgia,'Times New Roman',serif!important;
+  text-wrap:pretty;overflow-wrap:anywhere;
+}
+#surprise-dialog .m06-paragraph strong {font-weight:700;}
+#surprise-dialog .m06-welcome {animation:m06-arrive .55s ease both;}
+#surprise-dialog .m06-hearts {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:27px;width:100%;
+}
+#surprise-dialog .m06-heart-float {
+  display:block;width:min(100%,238px);flex:none;
+  animation:m06-float 5.8s ease-in-out infinite;
+}
+#surprise-dialog .m06-heart-float:nth-child(2) {animation-delay:-1.6s;animation-duration:6.3s;}
+#surprise-dialog .m06-heart-float:nth-child(3) {animation-delay:-3.2s;animation-duration:5.5s;}
+#surprise-dialog .m06-heart-stage {
+  position:relative;perspective:1000px;width:100%;aspect-ratio:1 / 1;
+  isolation:isolate;
+}
+#surprise-dialog .m06-heart-rotor {
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.2,.8,.17,1);
+}
+#surprise-dialog .m06-heart-stage.is-flipped .m06-heart-rotor {transform:rotateY(180deg);}
+#surprise-dialog .m06-heart-face {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:0;cursor:pointer;touch-action:manipulation;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+#surprise-dialog .m06-heart-front {background:transparent;}
+#surprise-dialog .m06-heart-image {
+  display:block;width:100%;height:100%;object-fit:contain;
+  object-position:center;max-width:100%;max-height:100%;
+  background:transparent;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 9px 11px rgba(0,0,0,.26));
+}
+#surprise-dialog .m06-heart-back {
+  transform:rotateY(180deg);
+  padding:20px 17px;border:1px solid #dfba8b;border-radius:33px;
+  background:radial-gradient(circle at 20% 0%,#fff9f2,#fff2d9 55%,#ecd7b8 100%);
+  box-shadow:0 14px 30px rgba(0,0,0,.29);
+  color:#593d34;
+}
+#surprise-dialog .m06-heart-message {
+  color:#593d34;display:block;max-width:100%;text-align:center;
+  font:clamp(15px,3.6vw,17px)/1.48 Georgia,'Times New Roman',serif;
+  text-wrap:pretty;overflow-wrap:anywhere;
+}
+#surprise-dialog .m06-heart-face:focus-visible,
+#surprise-dialog .m06-confirm:focus-visible {
+  outline:3px solid #e8c78b;outline-offset:4px;
+}
+#surprise-dialog .m06-surprise-section {
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;
+  animation:m06-arrive .62s ease both;
+}
+#surprise-dialog .m06-confirm {min-height:44px;max-width:100%;}
+#surprise-dialog .m06-final {animation:m06-arrive .6s ease both;}
+@keyframes m06-float {
+  0%,100% {transform:translateY(2px);}
+  50% {transform:translateY(-6px);}
+}
+@keyframes m06-arrive {
+  from {opacity:0;transform:translateY(9px);}
+  to {opacity:1;transform:translateY(0);}
+}
+@media(max-width:360px) {
+  #surprise-dialog .m06-root {gap:19px;}
+  #surprise-dialog .m06-hearts {gap:24px;}
+  #surprise-dialog .m06-heart-float {width:min(100%,220px);}
+  #surprise-dialog .m06-heart-back {padding:16px 13px;}
+  #surprise-dialog .m06-paper {padding:19px 14px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #surprise-dialog .m06-heart-float,
+  #surprise-dialog .m06-welcome,
+  #surprise-dialog .m06-surprise-section,
+  #surprise-dialog .m06-final {animation:none!important;}
+  #surprise-dialog .m06-heart-rotor {transition:none!important;}
+}

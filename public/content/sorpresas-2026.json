@@ -373,37 +373,45 @@
       "day": 7,
       "date": "2026-12-07",
       "unlockAt": "2026-12-07T00:00:00-05:00",
-      "title": "Un detalle inspirado en Claude Monet",
-      "description": "Regalo todavía no elegido. No se confirma producto.",
-      "planningStatus": "PROPUESTA",
-      "publicationStatus": "BORRADOR",
+      "title": "Una sorpresita para mi pollita",
+      "description": "Una carta, una pequeña búsqueda y una notita romántica después de encontrar el regalo.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "FISICO_PENDIENTE",
+      "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "regalo por elegir"
-      ],
+      "editorNotes": "Dia 07 aprobado expresamente para PRD el 06/12/2026. V54 validada en TEST.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d07-discovery",
           "type": "physical",
-          "title": "Una inspiración impresionista",
-          "body": "Regalo físico o digital pendiente de elegir.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "",
-          "mediaLabel": "Sin producto elegido",
-          "id": "d07-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day07-v54",
+      "day07": {
+        "intro": [
+          "Mi pollita 💝🐣",
+          "Hoy también preparé una sorpresita para ti, espero que te anime un poquito y te haga sentir más navideñita. 🤭💕",
+          "¿Vamos por tu sorpresita? 💖"
+        ],
+        "search": [
+          "Hay algo esperándote en tu rinconcito, donde te sientas a trabajar algunas veces. 💖🥹",
+          "¡Ve a tu mesita, mi pollita! 🥰"
+        ],
+        "final": [
+          "Lo escogí pensando en ti con muchísimo amor, sé que este aroma te va a encantar 💖🥹.",
+          "Te amo mucho mi pollita hermosa. 💝🐣✨"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔍🐣",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 8,

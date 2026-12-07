@@ -1,0 +1,47 @@
+/* MISTERA V54: estilos limitados exclusivamente a las tres escenas del Día 07. */
+#surprise-dialog:has(.m07-root) {
+  max-width:min(515px,calc(100vw - 18px));
+  max-height:calc(100dvh - 18px);
+  overflow-y:auto;
+}
+#surprise-dialog:has(.m07-root) .dialog-inner {padding:39px 16px 21px;}
+#surprise-dialog:has(.m07-root) #surprise-draft-content {
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  padding:0!important;margin:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m07-root) .mx-experience {
+  margin-top:0;display:block;background:transparent!important;border:0!important;
+  box-shadow:none!important;padding:0!important;overflow:visible!important;
+}
+#surprise-dialog .m07-root {width:100%;max-width:430px;margin:0 auto;padding:3px 0 12px;}
+#surprise-dialog .m07-paper {
+  width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;
+  gap:16px;text-align:center;padding:26px clamp(15px,4.5vw,27px);
+  border:1px solid #dfba8b;border-radius:16px;
+  background:linear-gradient(147deg,#fff7e6,#eddbc0);
+  box-shadow:0 13px 28px #0006;
+  animation:m07-appear .48s ease-out both;
+}
+#surprise-dialog .m07-paragraph {
+  width:100%;margin:0!important;color:#5e4231!important;
+  font:clamp(15px,3.85vw,17px)/1.68 Georgia,'Times New Roman',serif!important;
+  text-align:center;text-wrap:pretty;overflow-wrap:break-word;
+}
+#surprise-dialog .m07-paragraph strong {font-weight:700;}
+#surprise-dialog .m07-action {
+  display:inline-flex;justify-content:center;align-items:center;
+  min-height:46px;max-width:100%;margin:9px auto 0;
+  text-align:center;white-space:normal;touch-action:manipulation;
+}
+#surprise-dialog .m07-action:focus-visible {outline:3px solid #f4c888;outline-offset:3px;}
+@keyframes m07-appear {
+  from {opacity:0;transform:translateY(8px);}
+  to {opacity:1;transform:translateY(0);}
+}
+@media(max-width:360px) {
+  #surprise-dialog .m07-paper {padding:22px 14px;gap:14px;}
+  #surprise-dialog .m07-paragraph {font-size:14px!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #surprise-dialog .m07-paper {animation:none!important;}
+}

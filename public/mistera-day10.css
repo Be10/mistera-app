@@ -1,0 +1,83 @@
+/* MISTERA V60: Day10-only presentation. No changes to shared or prior-day styles. */
+#surprise-dialog:has(.m10-root) {
+  max-width:min(515px,calc(100vw - 18px));
+  max-height:calc(100dvh - 18px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+}
+#surprise-dialog:has(.m10-root) .dialog-inner {padding:39px 16px 22px;}
+#surprise-dialog:has(.m10-root) #surprise-draft-content {
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  padding:0!important;margin:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m10-root) .mx-experience {
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#surprise-dialog .m10-root {width:100%;max-width:430px;margin:0 auto;padding:4px 0 12px;}
+#surprise-dialog .m10-paper {
+  position:relative;isolation:isolate;width:100%;min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  padding:26px clamp(18px,5vw,28px);text-align:center;
+  border:1px solid #dfba8b;border-radius:16px;
+  background:linear-gradient(148deg,#fff8e9,#eddcc3);
+  box-shadow:0 12px 28px #0005;
+  animation:m10-arrive .50s ease-out both;
+}
+#surprise-dialog .m10-paragraph {
+  width:100%;position:relative;z-index:1;margin:0!important;
+  color:#5d4233!important;
+  font:clamp(15px,3.9vw,17px)/1.66 Georgia,'Times New Roman',serif!important;
+  text-align:center;text-wrap:pretty;overflow-wrap:anywhere;white-space:pre-line;
+}
+#surprise-dialog .m10-paragraph strong {font-weight:700;}
+#surprise-dialog .m10-hints {
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;
+  margin:0;padding:0;
+}
+#surprise-dialog .m10-hint {
+  width:100%;margin:0!important;padding:12px 13px;
+  background:rgba(255,252,238,.68);border:1px solid rgba(186,137,91,.35);
+  border-radius:12px;color:#644535!important;text-align:center;
+  font:clamp(14px,3.65vw,16px)/1.6 Georgia,'Times New Roman',serif!important;
+  white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty;
+  animation:m10-hint-enter .40s ease-out both;
+}
+#surprise-dialog .m10-actions {
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;
+}
+#surprise-dialog .m10-action {
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  width:min(100%,315px);max-width:100%;min-height:46px;
+  margin:0;padding:11px 15px;white-space:normal;text-align:center;
+  flex:0 0 auto;cursor:pointer;touch-action:manipulation;
+}
+#surprise-dialog .m10-action[hidden] {display:none!important;}
+#surprise-dialog .m10-action:focus-visible {outline:3px solid #bf925a;outline-offset:3px;}
+/* Five tiny, purely decorative stars on the welcome card only. */
+#surprise-dialog .m10-stars {
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  overflow:hidden;border-radius:16px;
+}
+#surprise-dialog .m10-star {
+  position:absolute;display:block;color:#c99740;font:16px/1 Georgia,serif;
+  text-shadow:0 0 7px #f7d18b83;opacity:.55;
+  animation:m10-twinkle 3.8s ease-in-out infinite;
+}
+#surprise-dialog .m10-star-1 {top:10px;left:13px;font-size:13px;animation-delay:-.5s;}
+#surprise-dialog .m10-star-2 {top:13px;right:15px;font-size:12px;animation-delay:-2.4s;}
+#surprise-dialog .m10-star-3 {top:44%;left:6px;font-size:9px;animation-delay:-1.7s;}
+#surprise-dialog .m10-star-4 {top:60%;right:7px;font-size:10px;animation-delay:-3s;}
+#surprise-dialog .m10-star-5 {bottom:14px;left:15px;font-size:12px;animation-delay:-.9s;}
+@keyframes m10-arrive {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes m10-hint-enter {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes m10-twinkle {0%,100%{opacity:.28;filter:brightness(.92)}50%{opacity:.78;filter:brightness(1.09)}}
+@media(max-width:360px) {
+  #surprise-dialog .m10-paper {padding:21px 18px;gap:14px;}
+  #surprise-dialog .m10-hint {padding:10px 11px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #surprise-dialog .m10-paper,#surprise-dialog .m10-hint,#surprise-dialog .m10-star {animation:none!important;}
+  #surprise-dialog .m10-action {transition:none!important;}
+}

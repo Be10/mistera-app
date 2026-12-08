@@ -15,10 +15,10 @@ const originalDayHashes = {"1": "45d40116413b08706538d9e1bb14d18de08abfc5c93038c
 const day4 = config.days[3];
 assert.equal(config.days.length,25);
 assert.deepEqual(config.days,seed.days);
-for (let n=1;n<=25;n++) if(n!==4 && n!==5 && n!==6 && n!==7) { // Days 05-07 have separate regression tests
+for (let n=1;n<=25;n++) if(n!==4 && n!==5 && n!==6 && n!==7 && n!==8) { // Days 05-07 have separate regression tests
   assert.equal(hash(config.days[n-1]),originalDayHashes[n],`Previously approved Day ${n} was modified`);
 }
-assert.deepEqual(config.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),[1,2,3,4,5,6,7]);
+assert.deepEqual(config.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),[1,2,3,4,5,6,7,8]);
 assert.equal(day4.publicationStatus,'PUBLICADO','Day04 is explicitly approved for PRD');
 assert.equal(day4.specialExperience,'secret-day04-v47');
 assert.equal(day4.audioBehavior,'inherit');

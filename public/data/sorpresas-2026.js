@@ -418,38 +418,53 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 8,
       "date": "2026-12-08",
       "unlockAt": "2026-12-08T00:00:00-05:00",
-      "title": "Nessa en nuestro árbol",
-      "description": "Posible esfera navideña personalizada de Nessa. Referencia TikTok pendiente.",
-      "planningStatus": "TENTATIVO",
-      "publicationStatus": "BORRADOR",
+      "title": "Una pequeña sorpresa para compartir",
+      "description": "Carta romantica, busqueda breve con dos pistas opcionales y una notita despues de encontrar el regalo.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
+      "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "referencia TikTok",
-        "foto o diseño"
-      ],
+      "editorNotes": "Día 08 aprobado expresamente para PRD el 07/12/2026. V56 validada en TEST.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d08-discovery",
           "type": "physical",
-          "title": "Una esfera de nuestra Nessita",
-          "body": "Idea tentativa; referencia pendiente.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Esfera navideña personalizada de Nessa",
-          "mediaLabel": "Foto o referencia pendiente",
-          "id": "d08-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day08-v56",
+      "day08": {
+        "intro": [
+          "Mi dulce pollita 💝🐣",
+          "Hoy escondí algo para ti en algún rinconcito de nuestra casita. 🤭💕",
+          "No está lejos, pero tendrás que buscar un poquito.",
+          "¿Quieres encontrarla? ❤️"
+        ],
+        "search": [
+          "Hay un pequeño secreto esperando por ti en nuestra sala. 💝",
+          "Cerca del sillón, mira con atención... 💞🧐"
+        ],
+        "hints": [
+          "Donde nuestra Nessita disfruta el sol, es donde se aprecia mejor 💞😸",
+          "Para tu regalo encontrar, tras las cortinas debes mirar 🌌✨"
+        ],
+        "final": [
+          "¡Lo encontraste, mi pollita! 🥰💝",
+          "Hoy quería que compartiéramos algo nuevo juntitos.",
+          "Me hace mucha ilusión que sigamos descubriendo cositas por primera vez, porque hasta los momentos más sencillos se vuelven especiales cuando los vivo contigo. 🥹💕",
+          "Te amo muchísimo, mi esposita hermosa. 💝🐣✨"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔍💕",
+          "hint": "Ayuda",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 9,

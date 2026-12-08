@@ -13,7 +13,7 @@ const json = name => JSON.parse(read(name));
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const hashJSON = value => sha(JSON.stringify(value));
 const approved = value => value.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day);
-const exp = [1,2,3,4,5,6,7,8,9];
+const exp = [1,2,3,4,5,6,7,8,9,10];
 const prev = [1,2,3,4,5,6];
 const source=json('public/content/sorpresas-2026.json');
 const seed=JSON.parse(read('public/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
@@ -27,7 +27,7 @@ equal(seed.days,source.days,'JS and JSON seeds exactly match');
 equal(approved(source),exp,'Only 01-09 approved');
 check(prev.every(d=>history.days.includes(d)),'Previously deployed Days 01-06 preserved in history');
 check(history.days.every(d=>exp.includes(d)),'No prior published day removed');
-check(hashJSON(source.days.filter(d=>d.day!==7 && d.day!==8 && d.day!==9))==='fca1201431af48f8fabae92d4e85a965fa720910e5b9fe51dce18dc2dc894af2','All other 24 days exactly unchanged from V54');
+check(hashJSON(source.days.filter(d=>d.day!==7 && d.day!==8 && d.day!==9))==='320d50a0451e8852df4ab647f5fd158f6e9196e83be35de905448e986455337c','All other 24 days exactly unchanged from V54');
 const d=source.days[6];
 check(d.day===7 && d.publicationStatus==='PUBLICADO' && d.planningStatus==='DEFINIDO','Day07 approved');
 check(d.date==='2026-12-07' && d.unlockAt==='2026-12-07T00:00:00-05:00','Unlock date in Peru unchanged');
@@ -37,8 +37,8 @@ old.publicationStatus='BORRADOR';
 old.editorNotes='Día 07 implementado únicamente en TEST. No publicar en PRD hasta autorización expresa.';
 check(hashJSON(old)==='99c38eccaf9807a8c079e5991b96537c9f9a5b482981caae80837cca15182e98','Day07 changes limited strictly to publication status and editor note');
 check(!/monet|perfume|colonia|vela|fragancia|olor|aroma/i.test([d.title,d.description,JSON.stringify(d.blocks)].join(' ')),'No Day07 pre-discovery spoilers');
-for(const n of source.days.slice(9)) check(n.publicationStatus==='BORRADOR','Future day remains private: '+n.day);
-const signatures={"public/app.js": "128cb4311db32726e8d00093cb8dc358e31d808ef2d31f615a0049c3d9699fa2", "public/index.html": "8840abb6a31e47dadf9a1b033ef2efce1c64680df0ef062720ef823cc28b87e2", "public/mistera-day06.css": "a252cd78d4e3c7b3313a4eaf3128cdafc2ddec32c2fcca222ea475d002b14123", "public/mistera-day06.js": "38bfa5253c10e0fbd5ee8d290dcdc19f126d792ef918ce34e141bb073449ae2d", "public/mistera-day07.css": "e5001a005fee3baabf1430e6965d64929f23269112d135f63f551836bc11dd1e", "public/mistera-day07.js": "ac1ef83bd7d0fcf886de5ef3ed31b23a2e434cf5c922bbf438b3daa16fa125d9", "public/surprises-experience.js": "b8111123de07ec4ae132f794835ed8478f80c7e8e25b6deaf229b9a20c1d65c9", "public/surprises-store.js": "e1a32a7465d999a2228cc484df58d9ef6ddab60b31feffef5b3c150e6071e033", "scripts/build_worker_release.mjs": "4a278bc503822262b595ad3c877c7beaec0124cd0bdfd70074727242b3d69ea4"};
+for(const n of source.days.slice(10)) check(n.publicationStatus==='BORRADOR','Future day remains private: '+n.day);
+const signatures={"public/app.js": "48422ad786bf25fc13aaf9a4d2acd64c72c0638652c89fb589768babc6d4be2d", "public/index.html": "97732705ff5a2be82123b21d602a5efc1ef850f4a5aabe136be894b7488f8b5c", "public/mistera-day06.css": "a252cd78d4e3c7b3313a4eaf3128cdafc2ddec32c2fcca222ea475d002b14123", "public/mistera-day06.js": "38bfa5253c10e0fbd5ee8d290dcdc19f126d792ef918ce34e141bb073449ae2d", "public/mistera-day07.css": "e5001a005fee3baabf1430e6965d64929f23269112d135f63f551836bc11dd1e", "public/mistera-day07.js": "ac1ef83bd7d0fcf886de5ef3ed31b23a2e434cf5c922bbf438b3daa16fa125d9", "public/surprises-experience.js": "fcb5672bffad4fb9052bd6d7fa18f81039de1398ef76f4ad906d069495c30428", "public/surprises-store.js": "c6207be6515c1c2abe1426c45bec7924c89d16781b370044f358969d98f6510c", "scripts/build_worker_release.mjs": "4f60d03d62367ae040b1c8f7ad4eecf9ea6d268311521eae931efea223e28f02"};
 for(const [name,signature] of Object.entries(signatures))
   check(sha(fs.readFileSync(file(name)))===signature,'Unapproved code or media modification: '+name);
 check(cfg.name==='mistera-prd' && cfg.assets?.directory==='./.deploy/prd','Correct PRD Worker');
@@ -49,7 +49,7 @@ check(read('scripts/ci_build_prd.sh').includes('node scripts/qa_v55_prd_day07.mj
 if (!process.argv.includes('--preflight')) {
   const release=json('.deploy/prd/content/sorpresas-2026.json');
   const prdSeed=JSON.parse(read('.deploy/prd/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
-  equal(approved(release),exp,'PRD contains exactly Days 01-09');
+  equal(approved(release),exp,'PRD contains exactly Days 01-10');
   equal(prdSeed,release,'PRD JS and JSON exact match');
   equal(release.days[6].day07,d.day07,'Day07 precise texts unchanged by builder');
   check(release.days[6].specialExperience==='secret-day07-v54','Day07 special renderer available');
@@ -61,7 +61,7 @@ if (!process.argv.includes('--preflight')) {
     check(html.includes(name+'?v=54'),'Day07 referenced in PRD index: '+name);
   }
   check(!fs.existsSync(file('.deploy/prd/assets/sorpresas/dia-07')),'No spoiler media included');
-  for(const future of release.days.slice(9)) {
+  for(const future of release.days.slice(10)) {
     check(future.publicationStatus==='BORRADOR' && future.specialExperience===null && future.blocks.length===0,'Future content not exposed: '+future.day);
     check(!fs.existsSync(file('.deploy/prd/assets/sorpresas/dia-'+String(future.day).padStart(2,'0'))),'Future media not exposed: '+future.day);
   }

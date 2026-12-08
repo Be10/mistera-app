@@ -516,52 +516,51 @@
       "day": 10,
       "date": "2026-12-10",
       "unlockAt": "2026-12-10T00:00:00-05:00",
-      "title": "Raspa: un desayuno para dos",
-      "description": "Raspadita que revela un vale para desayunar en Cafétos: Iced Mocha Latte y Sándwich de Pavo.",
+      "title": "Un secretito navideño",
+      "description": "Búsqueda navideña con tres pistas opcionales y una carta final tras encontrar el regalo.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "SCRATCH_VALE",
-      "minigameType": "scratch",
+      "experienceType": "BUSQUEDA_REGALO",
+      "minigameType": "hints",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
+      "editorNotes": "Dia 10 aprobado expresamente para PRD el 07/12/2026. V60 aprobada en TEST.",
       "mediaPending": [],
       "blocks": [
         {
-          "type": "scratch",
-          "title": "Un desayuno escondido",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "message": "¡Nos espera un desayuno juntos en Cafétos!",
-          "threshold": 0.4,
-          "coverText": "Raspa nuestro secreto",
-          "id": "d10-01"
-        },
-        {
-          "type": "voucher",
-          "title": "Desayuno en Cafétos",
-          "body": "Iced Mocha Latte y Sándwich de Pavo para disfrutar juntos.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "d10-01",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "place": "Cafétos",
-          "conditions": "Canjeable de común acuerdo.",
-          "redeemable": true,
-          "id": "d10-02"
+          "id": "d10-discovery",
+          "type": "physical",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day10-v60",
+      "day10": {
+        "intro": [
+          "Mi pollita navideñita 💝🐣",
+          "Entre luces y magia navideñita,\nte tengo preparada una sorpresita. 🎄❤️",
+          "¿Quieres encontrarla? 🤭💕"
+        ],
+        "search": [
+          "En nuestra sala comienza esta misión,\nmira a tu alrededor y presta mucha atención. 💝🧐"
+        ],
+        "hints": [
+          "Debes concentrarte en buscar,\ndonde recién terminamos de decorar. 🤭💕",
+          "En alguno de sus rincones,\nes donde tu regalito se esconde. ✨💝",
+          "Si abres el primer cajoncito, te vas a desilusionar,\npero si intentas de nuevo, entonces lo vas a encontrar. 🤭❤️"
+        ],
+        "final": [
+          "¡Lo encontraste, mi pollita preciosa! 🥰💝",
+          "Hoy nos toca probar algo nuevo juntos, quiero hacer que cada día de esta Navidad tenga un poquito de magia para ti. 🎄✨",
+          "Te amo muchísimo. ❤️🐣"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🎁🔍",
+          "hint": "Ayuda 💡",
+          "found": "Ya lo encontré 💝"
+        }
+      }
     },
     {
       "day": 11,

@@ -26,6 +26,8 @@ node scripts/qa_v54_day07.mjs --release
 node scripts/qa_v55_prd_day07.mjs
 node scripts/qa_v56_day08.mjs --release
 node scripts/qa_v57_prd_day08.mjs
+node scripts/qa_v58_day09.mjs --release
+node scripts/qa_v59_prd_day09.mjs
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const p = '.deploy/prd';

@@ -1,4 +1,4 @@
-/* MISTERA V33 — 25 experiencias editables; dias 01/02 aprobados. */
+/* MISTERA: catalogo de sorpresas. */
 window.MISTERA_SURPRISES_SEED = {
   "schemaVersion": 1,
   "revision": "V33",
@@ -470,37 +470,48 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 9,
       "date": "2026-12-09",
       "unlockAt": "2026-12-09T00:00:00-05:00",
-      "title": "Una flor pequeñita",
-      "description": "Aretes de flor de aproximadamente 1 cm; selección pendiente.",
-      "planningStatus": "PROPUESTA",
-      "publicationStatus": "BORRADOR",
+      "title": "Un detallito pensado en ti",
+      "description": "Carta romántica, búsqueda y mensaje final tras encontrar un regalo físico.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
+      "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "aretes por elegir"
-      ],
+      "editorNotes": "Día 09 aprobado expresamente para PRD el 07/12/2026; experiencia V58 validada en TEST.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d09-discovery",
           "type": "physical",
-          "title": "Una florecita para ti",
-          "body": "Tamaño máximo aproximado: 1 cm. Producto pendiente.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Aretes pequeños con forma de flor",
-          "mediaLabel": "Producto por elegir",
-          "id": "d09-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day09-v58",
+      "day09": {
+        "intro": [
+          "Mi pollita tiernita 💝🐣",
+          "Hoy te espera una nueva sorpresita. 😊💕",
+          "Siempre pienso en las pequeñas cositas que puedes necesitar, espero que esta sea una de ellas. ❤️🥹",
+          "¿Vamos a descubrirla? ❤️"
+        ],
+        "search": [
+          "Nuestro arbolito hoy guarda un pequeño secreto para ti. 🎄🤭",
+          "Acércate y mira debajo de sus ramitas, mi pollita. 💖✨"
+        ],
+        "final": [
+          "¡Lo encontraste, mi pollita! 🥰💝",
+          "Lo escogí pensando en ti y en esas pequeñas cosas que pueden hacer tus días un poquito más fáciles. 💖",
+          "Espero que te guste mucho y te sea útil, mi nenita. 🥹💕",
+          "Te amo muchísimo 💝🐣✨"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🎁",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 10,

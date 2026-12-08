@@ -94,6 +94,15 @@
     putJSON(CONFIG_KEY, content);
     putJSON(DAY08_V56_MIGRATION, {version:56, at:Date.now()});
   }
+  // V58: refresh only Day09 in protected TEST. Do not overwrite days 01-08 or progress.
+  const DAY09_V58_MIGRATION = 'mistera-day09-v58-migrated';
+  if (document.documentElement.classList.contains('mistera-test-drafts') &&
+      seed.days[8]?.specialExperience === 'secret-day09-v58' &&
+      !getJSON(DAY09_V58_MIGRATION)) {
+    content.days[8] = clone(seed.days[8]);
+    putJSON(CONFIG_KEY, content);
+    putJSON(DAY09_V58_MIGRATION, {version:58, at:Date.now()});
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

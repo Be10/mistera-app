@@ -13,7 +13,7 @@ const read = rel => fs.readFileSync(file(rel), 'utf8');
 const json = rel => JSON.parse(read(rel));
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const hashJSON = value => hash(JSON.stringify(value));
-const pub = [1,2,3,4,5,6,7,8];
+const pub = [1,2,3,4,5,6,7,8,9];
 const source = json('public/content/sorpresas-2026.json');
 const seed = JSON.parse(read('public/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
 const history = json('scripts/published-history.json');
@@ -26,10 +26,10 @@ const equal = (actual, expected, message) => { assert.deepEqual(actual,expected,
 
 verify(source.days.length === 25, 'The source calendar must have 25 days');
 equal(seed.days, source.days, 'The JSON and JS calendar must match');
-equal(approved(source), pub, 'Only Days 01-08 are approved');
+equal(approved(source), pub, 'Only Days 01-09 are approved');
 verify((history.days||[]).every(n=>pub.includes(n)), 'Never remove any previously published Day');
 verify([1,2,3,4,5].every(n=>(history.days||[]).includes(n)), 'Previously published Days 01-05 must remain recorded');
-verify(hashJSON(source.days.filter(d=>d.day!==6 && d.day!==7 && d.day!==8)) === '63018334e32d533cb6d51e78e7f69600bf13ce124024d8452afb8bcbc74fcd14', 'Other 23 days must remain exactly unchanged; Day07 independently audited in V54');
+verify(hashJSON(source.days.filter(d=>d.day!==6 && d.day!==7 && d.day!==8 && d.day!==9)) === '3997b5a61d7148d02f58f1ea79e904d34dce109517984246860c98d30993431c', 'Other 23 days must remain exactly unchanged; Day07 independently audited in V54');
 verify(day.day === 6 && day.publicationStatus === 'PUBLICADO', 'Only Day 06 receives publication approval');
 verify(day.date==='2026-12-06' && day.unlockAt==='2026-12-06T00:00:00-05:00', 'Preserve Peru unlock date');
 verify(day.specialExperience==='three-hearts-day06-v52', 'Day06 implementation unchanged');
@@ -47,14 +47,14 @@ verify(cfg.name==='mistera-prd' && cfg.assets?.directory==='./.deploy/prd', 'PRD
 verify(cfg.vars?.MISTERA_AUTH_REQUIRED==='1' && cfg.assets?.run_worker_first===true && cfg.preview_urls===false,'PRD PIN and access gate must remain active');
 verify(cfg.d1_databases?.length===1 && cfg.d1_databases[0].binding==='MISTERA_DB' && cfg.d1_databases[0].database_name==='mistera-prd' && cfg.d1_databases[0].database_id==='ec5b19c8-4b50-4c5a-b9ed-e878d9338473','No PRD D1 changes');
 verify(['MISTERA_ACCESS_CODE','MISTERA_SESSION_KEY','MISTERA_PROGRESS_KEY'].every(k=>cfg.secrets?.required?.includes(k)),'Protected PRD secrets still required');
-for(const n of source.days.slice(8)) verify(n.publicationStatus==='BORRADOR', 'Day '+n.day+' must remain unpublished');
+for(const n of source.days.slice(9)) verify(n.publicationStatus==='BORRADOR', 'Day '+n.day+' must remain unpublished');
 verify(read('scripts/ci_build_prd.sh').includes('node scripts/qa_v53_prd_day06.mjs'),'PRD build must require the V53 gate');
 
 if (!process.argv.includes('--preflight')) {
  const prd = '.deploy/prd';
  const release = json(prd+'/content/sorpresas-2026.json');
  const prdSeed = JSON.parse(read(prd+'/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
- equal(approved(release), pub, 'Compiled PRD must have exactly approved Days 01-08');
+ equal(approved(release), pub, 'Compiled PRD must have exactly approved Days 01-09');
  equal(prdSeed, release,'Compiled PRD must have matching JS/JSON days');
  verify(release.days.length===25,'The release must preserve all days');
  const r6=release.days[5];
@@ -72,7 +72,7 @@ if (!process.argv.includes('--preflight')) {
  const imageRel=day.day06.heart;
  verify(fs.existsSync(file(prd+'/'+imageRel)), 'Original Day06 heart is absent from PRD');
  verify(fs.readFileSync(file('public/'+imageRel)).equals(fs.readFileSync(file(prd+'/'+imageRel))), 'Original Day06 heart was changed');
- for(let i=8;i<25;i++){
+ for(let i=9;i<25;i++){
    const d=release.days[i];
    verify(d.publicationStatus==='BORRADOR' && !d.specialExperience && !(d.blocks||[]).length, 'Future day '+d.day+' was exposed');
    verify(!fs.existsSync(file(prd+'/assets/sorpresas/dia-'+String(d.day).padStart(2,'0'))),'Future day '+d.day+' media leaked');

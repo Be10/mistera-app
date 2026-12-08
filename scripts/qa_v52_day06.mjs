@@ -20,7 +20,7 @@ const check = (condition, message) => {assert(condition, message); checks++;};
 const eq = (a,b,message) => {assert.deepEqual(a,b,message); checks++;};
 check(source.days.length===25 && seed.days.length===25,'25 calendar days required');
 eq(seed.days, source.days, 'JSON and JS calendars must match');
-eq(source.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day), [1,2,3,4,5,6,7,8], 'Day06 expressly approved for PRD');
+eq(source.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day), [1,2,3,4,5,6,7,8,9], 'Day06 expressly approved for PRD');
 check(day.day===6 && day.date==='2026-12-06' && day.publicationStatus==='PUBLICADO', 'Day06 approved for PRD');
 check(day.specialExperience==='three-hearts-day06-v52','Day06 registered');
 check(day.day06.heart==='assets/sorpresas/dia-06/corazon-navideno.webp','Single original image reference');
@@ -46,8 +46,8 @@ eq(day.day06.final, [
   'M\u00e1s sorpresas est\u00e1n en camino, solo ten un poquito m\u00e1s de paciencia. \u{1F92D}',
   'Te amo much\u00edsimo \u{1F49D}\u2728'
 ], 'Exact final note');
-const previousDays = source.days.filter(x=>x.day!==6 && x.day!==7 && x.day!==8);
-check(hash(JSON.stringify(previousDays))==='63018334e32d533cb6d51e78e7f69600bf13ce124024d8452afb8bcbc74fcd14','Existing Days 01-05 and 09-25 must remain unchanged; Day07 checked in V54');
+const previousDays = source.days.filter(x=>x.day!==6 && x.day!==7 && x.day!==8 && x.day!==9);
+check(hash(JSON.stringify(previousDays))==='3997b5a61d7148d02f58f1ea79e904d34dce109517984246860c98d30993431c','Existing Days 01-05 and 09-25 must remain unchanged; Day07 checked in V54');
 for(const [name,fingerprint] of [
   ['mistera-day05.js','d9fd6f1e1afbd511cbdeef9751d255a2a0de4869649d4c87058ef86ae4a5bc41'],
   ['mistera-day05.css','89031632009245d3a40994cbe04078182efef4bca6118fda34632ec6bfc30b81']

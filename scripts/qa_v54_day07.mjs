@@ -21,7 +21,7 @@ const equal = (actual,expected,label) => {assert.deepEqual(actual,expected,label
 check(calendar.days.length===25,'Calendario de 25 días intacto');
 equal(seed.days,calendar.days,'Fuente JSON y JS idénticas');
 equal(calendar.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),[1,2,3,4,5,6,7,8,9,10,11,12],'Día07 aprobado para PRD');
-check(hash(calendar.days.filter(x=>x.day!==7 && x.day!==8 && x.day!==9))==='84785df8770ed2a1244917a11cb998bc28b13c25eb4e8e8e7daf1bf1397fd9d4','Los otros 24 días se conservan exactamente');
+check(hash(calendar.days.filter(x=>x.day!==7 && x.day!==8 && x.day!==9))==='19fa02e09d49931b6fa90233ec7835555dec538e39b3ec01d34bb7304437d4a2','Los otros 24 días se conservan exactamente');
 check(d.day===7 && d.date==='2026-12-07' && d.unlockAt==='2026-12-07T00:00:00-05:00','Fecha de Lima original conservada');
 check(d.publicationStatus==='PUBLICADO' && d.planningStatus==='DEFINIDO','Día07 aprobado para PRD');
 check(d.specialExperience==='secret-day07-v54' && d.audioBehavior==='inherit','Experiencia exclusiva, audio global heredado');

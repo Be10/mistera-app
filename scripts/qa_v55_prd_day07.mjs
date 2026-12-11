@@ -27,7 +27,7 @@ equal(seed.days,source.days,'JS and JSON seeds exactly match');
 equal(approved(source),exp,'Only 01-09 approved');
 check(prev.every(d=>history.days.includes(d)),'Previously deployed Days 01-06 preserved in history');
 check(history.days.every(d=>exp.includes(d)),'No prior published day removed');
-check(hashJSON(source.days.filter(d=>d.day!==7 && d.day!==8 && d.day!==9))==='84785df8770ed2a1244917a11cb998bc28b13c25eb4e8e8e7daf1bf1397fd9d4','All other 24 days exactly unchanged from V54');
+check(hashJSON(source.days.filter(d=>d.day!==7 && d.day!==8 && d.day!==9))==='19fa02e09d49931b6fa90233ec7835555dec538e39b3ec01d34bb7304437d4a2','All other 24 days exactly unchanged from V54');
 const d=source.days[6];
 check(d.day===7 && d.publicationStatus==='PUBLICADO' && d.planningStatus==='DEFINIDO','Day07 approved');
 check(d.date==='2026-12-07' && d.unlockAt==='2026-12-07T00:00:00-05:00','Unlock date in Peru unchanged');
@@ -38,7 +38,7 @@ old.editorNotes='Día 07 implementado únicamente en TEST. No publicar en PRD ha
 check(hashJSON(old)==='99c38eccaf9807a8c079e5991b96537c9f9a5b482981caae80837cca15182e98','Day07 changes limited strictly to publication status and editor note');
 check(!/monet|perfume|colonia|vela|fragancia|olor|aroma/i.test([d.title,d.description,JSON.stringify(d.blocks)].join(' ')),'No Day07 pre-discovery spoilers');
 for(const n of source.days.slice(12)) check(n.publicationStatus==='BORRADOR','Future day remains private: '+n.day);
-const signatures={"public/app.js": "dc1be761cc6ce1a7bbfb7872d4af3aff5f9047343d65d6d6009419259590d595", "public/index.html": "48a8a40e88654daf307e54a2d1c9fc8dfbeab52ea5b2f83db6ba31e982f33541", "public/mistera-day06.css": "a252cd78d4e3c7b3313a4eaf3128cdafc2ddec32c2fcca222ea475d002b14123", "public/mistera-day06.js": "38bfa5253c10e0fbd5ee8d290dcdc19f126d792ef918ce34e141bb073449ae2d", "public/mistera-day07.css": "e5001a005fee3baabf1430e6965d64929f23269112d135f63f551836bc11dd1e", "public/mistera-day07.js": "ac1ef83bd7d0fcf886de5ef3ed31b23a2e434cf5c922bbf438b3daa16fa125d9", "public/surprises-experience.js": "64805a47707596e2f704c2ac379fe7d6d4375e9f0e41b0593c4f1fbded7d7f29", "public/surprises-store.js": "e0ab9df06fe7e1443e018a4ab070ee16d136c6762c6bbe101ac3f2ddfc7bb42b", "scripts/build_worker_release.mjs": "7df26ca65e5ca0849cc04ffd6ba3c4bc90530fdd0f2a4a42b370eba2bbd47b26"};
+const signatures={"public/app.js": "7c83887fc0e1d0cf48446c8f816b324b6b0ca448caf44bee48fa2e7646a46fa2", "public/index.html": "45549b8de623bbef3fa3ca37217299e3dd81b60b08678f720faadee0126cf466", "public/mistera-day06.css": "a252cd78d4e3c7b3313a4eaf3128cdafc2ddec32c2fcca222ea475d002b14123", "public/mistera-day06.js": "38bfa5253c10e0fbd5ee8d290dcdc19f126d792ef918ce34e141bb073449ae2d", "public/mistera-day07.css": "e5001a005fee3baabf1430e6965d64929f23269112d135f63f551836bc11dd1e", "public/mistera-day07.js": "ac1ef83bd7d0fcf886de5ef3ed31b23a2e434cf5c922bbf438b3daa16fa125d9", "public/surprises-experience.js": "587e66b2f06ad7d56df218dd202c2132e3e17892d84b4c0516a011fbe61476ca", "public/surprises-store.js": "160d1fb6c7c59bf1f2eea29fec77a09f1befbf23f74dbd0e815da76aeac7302f", "scripts/build_worker_release.mjs": "f46e60a8735030e13e6a32196effdb310aea6e26e831777b2d5aaa7416d96915"};
 for(const [name,signature] of Object.entries(signatures))
   check(sha(fs.readFileSync(file(name)))===signature,'Unapproved code or media modification: '+name);
 check(cfg.name==='mistera-prd' && cfg.assets?.directory==='./.deploy/prd','Correct PRD Worker');

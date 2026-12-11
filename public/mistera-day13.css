@@ -1,0 +1,46 @@
+/* MISTERA V66: all Day13 selectors are scoped; prior days and the global villa are unchanged. */
+#surprise-dialog:has(.m13-root) {
+  max-width:min(515px,calc(100vw - 18px));
+  max-height:calc(100dvh - 18px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+#surprise-dialog:has(.m13-root) .dialog-inner {padding:39px 16px 22px;}
+#surprise-dialog:has(.m13-root) #surprise-draft-content {
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  padding:0!important;margin:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m13-root) .mx-experience {
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#surprise-dialog .m13-root {width:100%;max-width:430px;min-width:0;margin:0 auto;padding:4px 0 12px;}
+#surprise-dialog .m13-paper {
+  width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;
+  gap:16px;text-align:center;padding:26px clamp(17px,4.5vw,27px);
+  border:1px solid #dfba8b;border-radius:16px;
+  background:linear-gradient(148deg,#fff8e9,#eddbc3);
+  box-shadow:0 12px 28px #0005;
+  animation:m13-appear .5s ease-out both;
+}
+#surprise-dialog .m13-paragraph {
+  width:100%;margin:0!important;color:#5d4233!important;
+  font:clamp(15px,3.85vw,17px)/1.68 Georgia,'Times New Roman',serif!important;
+  text-align:center;text-wrap:pretty;overflow-wrap:anywhere;
+}
+#surprise-dialog .m13-paragraph strong {font-weight:700;}
+#surprise-dialog .m13-action {
+  display:flex;align-items:center;justify-content:center;
+  width:min(100%,315px);max-width:100%;min-height:46px;
+  margin:9px auto 0;padding:11px 15px;text-align:center;
+  touch-action:manipulation;white-space:normal;
+}
+#surprise-dialog .m13-action:focus-visible {outline:3px solid #bf925a;outline-offset:3px;}
+@keyframes m13-appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){
+  #surprise-dialog .m13-paper {padding:22px 14px;gap:14px;}
+  #surprise-dialog .m13-paragraph {font-size:14px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  #surprise-dialog .m13-paper {animation:none!important;}
+  #surprise-dialog .m13-action {transition:none!important;}
+}

@@ -202,7 +202,9 @@
       document.documentElement.classList.contains('mistera-test-drafts');
     const privateDay12Test = day===12 && d.specialExperience==='secret-day12-v64' &&
       document.documentElement.classList.contains('mistera-test-drafts');
-    if(!current.preview && d.publicationStatus!=='PUBLICADO' && !privateDay03Test && !privateDay04Test && !privateDay05Test && !privateDay06Test && !privateDay07Test && !privateDay08Test && !privateDay09Test && !privateDay10Test && !privateDay11Test && !privateDay12Test){
+    const privateDay13Test = day===13 && d.specialExperience==='secret-day13-v66' &&
+      document.documentElement.classList.contains('mistera-test-drafts');
+    if(!current.preview && d.publicationStatus!=='PUBLICADO' && !privateDay03Test && !privateDay04Test && !privateDay05Test && !privateDay06Test && !privateDay07Test && !privateDay08Test && !privateDay09Test && !privateDay10Test && !privateDay11Test && !privateDay12Test && !privateDay13Test){
       host.replaceChildren();host.hidden=false;
       host.append($('p','mx-private-wait','Esta casita todavía guarda su secreto. ✨'));
       return;
@@ -274,6 +276,12 @@
       window.MisteraDay12.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});
       return;
     }
+    if(day===13 && d.specialExperience==='secret-day13-v66' && window.MisteraDay13 &&
+        (current.preview || d.publicationStatus==='PUBLICADO' || privateDay13Test)){
+      host.append(wrap);
+      window.MisteraDay13.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});
+      return;
+    }
     if(!d.blocks.length&&current.preview)wrap.append($('p','mx-hint','Esta sorpresa aún no está configurada.'));
     // Una etapa visible. La etapa siguiente permanece oculta hasta una acción explícita.
     const blocks=d.blocks||[];
@@ -297,7 +305,7 @@
     if(current.preview&&d.mediaPending?.length)wrap.append($('p','mx-pending','Pendiente: '+d.mediaPending.join(' · ')));
     host.append(wrap);
   }
-  function stop(event){window.MisteraSpecialDays?.stop?.();window.MisteraDay03?.stop?.();window.MisteraDay04?.stop?.();window.MisteraDay05?.stop?.();window.MisteraDay06?.stop?.();window.MisteraDay07?.stop?.();window.MisteraDay08?.stop?.();window.MisteraDay09?.stop?.();window.MisteraDay10?.stop?.();window.MisteraDay11?.stop?.();window.MisteraDay12?.stop?.();stopStory(event);if(current){for(const url of current.urls)URL.revokeObjectURL(url);current.host.replaceChildren();current.host.hidden=true;current=null;}renderId++;}
+  function stop(event){window.MisteraSpecialDays?.stop?.();window.MisteraDay03?.stop?.();window.MisteraDay04?.stop?.();window.MisteraDay05?.stop?.();window.MisteraDay06?.stop?.();window.MisteraDay07?.stop?.();window.MisteraDay08?.stop?.();window.MisteraDay09?.stop?.();window.MisteraDay10?.stop?.();window.MisteraDay11?.stop?.();window.MisteraDay12?.stop?.();window.MisteraDay13?.stop?.();stopStory(event);if(current){for(const url of current.urls)URL.revokeObjectURL(url);current.host.replaceChildren();current.host.hidden=true;current=null;}renderId++;}
   const show=(day)=>{
     const host=document.getElementById('surprise-draft-content');mount(day,host,{preview:false});
     const d=S.get(day),title=document.getElementById('dialog-title'),intro=document.getElementById('dialog-copy');

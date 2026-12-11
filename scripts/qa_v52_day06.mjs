@@ -47,7 +47,7 @@ eq(day.day06.final, [
   'Te amo much\u00edsimo \u{1F49D}\u2728'
 ], 'Exact final note');
 const previousDays = source.days.filter(x=>x.day!==6 && x.day!==7 && x.day!==8 && x.day!==9);
-check(hash(JSON.stringify(previousDays))==='1780bdaabfab22d88df91d4cb606c5eafb2e589b73a06a504377ff10c30e5dad','Existing Days 01-05 and 09-25 must remain unchanged; Day07 checked in V54');
+check(hash(JSON.stringify(previousDays))==='ea8c9d64a932326098959becac1b3f522a29dcca958d7410e6bc07693ee38ddc','Existing Days 01-05 and 09-25 must remain unchanged; Day07 checked in V54');
 for(const [name,fingerprint] of [
   ['mistera-day05.js','d9fd6f1e1afbd511cbdeef9751d255a2a0de4869649d4c87058ef86ae4a5bc41'],
   ['mistera-day05.css','89031632009245d3a40994cbe04078182efef4bca6118fda34632ec6bfc30b81']

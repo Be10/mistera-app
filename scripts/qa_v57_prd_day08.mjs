@@ -27,7 +27,7 @@ same(seed.days,source.days,'JS seed matches canonical editorial calendar');
 same(published(source),approved,'Exactly Days 01-10 approved');
 check(before.every(d=>history.days.includes(d)),'Existing deployed Days 01-07 retained in history');
 check(history.days.every(d=>approved.includes(d)),'No unapproved or removed day in history');
-check(hashJSON(source.days.filter(d=>d.day!==8 && d.day!==9))==='d6fcf56f958b5e354931346b82ed37a23d728fe6cb5b6edb5b240bd4713f5340','Other 24 calendar days byte-for-byte logically unchanged from V56');
+check(hashJSON(source.days.filter(d=>d.day!==8 && d.day!==9))==='6ad1f9431531672de9cf9fd5ae510e4f835b161dd6bf864c33f5e3e043f3cea4','Other 24 calendar days byte-for-byte logically unchanged from V56');
 const day=source.days[7];
 check(day.day===8 && day.publicationStatus==='PUBLICADO' && day.planningStatus==='DEFINIDO','Only Day08 receives new publication approval');
 check(day.date==='2026-12-08' && day.unlockAt==='2026-12-08T00:00:00-05:00','Original December 8 unlock time unchanged');
@@ -38,16 +38,16 @@ previous.editorNotes='D\u00eda 08 preparado exclusivamente para TEST. PRD no aut
 check(hashJSON(previous)==='4b7663e3296686575408ae05f80c81398ad0634241fbe5b685d69abe2e6b0b5d','Day08 changed ONLY publication status and internal editorial note');
 for (const future of source.days.slice(12)) check(future.publicationStatus==='BORRADOR','Future day remains private: '+future.day);
 const signatures={
- 'public/app.js':'dc1be761cc6ce1a7bbfb7872d4af3aff5f9047343d65d6d6009419259590d595',
- 'public/index.html':'48a8a40e88654daf307e54a2d1c9fc8dfbeab52ea5b2f83db6ba31e982f33541',
- 'public/surprises-experience.js':'64805a47707596e2f704c2ac379fe7d6d4375e9f0e41b0593c4f1fbded7d7f29',
- 'public/surprises-store.js':'e0ab9df06fe7e1443e018a4ab070ee16d136c6762c6bbe101ac3f2ddfc7bb42b',
+ 'public/app.js':'7c83887fc0e1d0cf48446c8f816b324b6b0ca448caf44bee48fa2e7646a46fa2',
+ 'public/index.html':'45549b8de623bbef3fa3ca37217299e3dd81b60b08678f720faadee0126cf466',
+ 'public/surprises-experience.js':'587e66b2f06ad7d56df218dd202c2132e3e17892d84b4c0516a011fbe61476ca',
+ 'public/surprises-store.js':'160d1fb6c7c59bf1f2eea29fec77a09f1befbf23f74dbd0e815da76aeac7302f',
  'public/mistera-day08.js':'1efb36e150b4f629b55e0a2d985a5151aa71db0f8cf90d1aa8859e0668277066',
  'public/mistera-day08.css':'7f9e930eb526ce0c3fb0675fb8ed55b0080dc8a975661da4d5cb4c7af6dc4d31',
  'public/mistera-day07.js':'ac1ef83bd7d0fcf886de5ef3ed31b23a2e434cf5c922bbf438b3daa16fa125d9',
  'public/mistera-day07.css':'e5001a005fee3baabf1430e6965d64929f23269112d135f63f551836bc11dd1e',
- 'scripts/build_worker_release.mjs':'7df26ca65e5ca0849cc04ffd6ba3c4bc90530fdd0f2a4a42b370eba2bbd47b26',
- 'scripts/ci_build_test.sh':'fa1a9b3697102c505379955b6112a6e6a1677dbc2a2eca240d05ddefd06bc773',
+ 'scripts/build_worker_release.mjs':'f46e60a8735030e13e6a32196effdb310aea6e26e831777b2d5aaa7416d96915',
+ 'scripts/ci_build_test.sh':'df867068b3b15632c2f703cfc6f3fef09662e08abc41ff39b6a58cbfc85eca16',
  'scripts/record_publication.mjs':'a68659edcb3a77c7052a85a86646d325c6ace443c4a0b3e6b6ea2c396fbc9e4d',
  'wrangler.prd.jsonc':'35b9bfc10b7728cc9737ad3d82b3e40416b41f2c2c3e3fcab34c4f5cc08a5d62',
 };

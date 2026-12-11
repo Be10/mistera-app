@@ -34,7 +34,7 @@ assert([1,2,3,4].every(n=>(history.days||[]).includes(n)),'Prior release history
 
 // Fixed fingerprint of every day other than Day05, as approved before V51.
 assert.equal(hash(JSON.stringify(source.days.filter(d=>d.day!==5 && d.day!==6 && d.day!==7 && d.day!==8 && d.day!==9))),
- 'fbec3cd1e630bf3d69a8fd907450f970dfd1ba77ab7e1d44606a5139ac7dcdee',
+ 'ddc2b764db325243cfb56783ed2e8d2d78b93338191130ddd06d256ece2510c4',
  'An earlier day or future draft was modified');
 const d=structuredClone(source.days[4]);
 assert.equal(d.specialExperience,'anniversary-day05-v49');

@@ -7,18 +7,10 @@ node scripts/qa_test_auth_v41.mjs
 node scripts/qa_v39_pin.mjs
 node scripts/qa_v44_regression.mjs
 node scripts/qa_v45_day03.mjs
-node scripts/qa_v47_day04.mjs
-node scripts/qa_v49_day05.mjs
+# V67 compares the unchanged Day01-12 records/modules and tests Day13 flow.
 node scripts/qa_v49_interactions.mjs
 node scripts/qa_v50_day05_layout.mjs
-# The original heart image must be present before TEST can be deployed.
-node scripts/qa_v52_day06.mjs
-node scripts/qa_v54_day07.mjs
-node scripts/qa_v56_day08.mjs
-node scripts/qa_v58_day09.mjs
-node scripts/qa_v60_day10.mjs
-node scripts/qa_v62_day11.mjs
-node scripts/qa_v64_day12.mjs
+node scripts/qa_v67_prd_day13.mjs
 if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   if [[ "${MISTERA_TEST_PIN_VERIFIED:-}" != 'PIN_TEST_VERIFICADO' ]]; then
     echo 'STOP: TEST drafts require verified PIN protection, not Cloudflare Access.' >&2
@@ -28,8 +20,10 @@ if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   # No PIN is sent; every anonymous personal resource must be denied.
   node scripts/qa_test_private_gate_v41.mjs
   node scripts/build_worker_release.mjs test --drafts
+  node scripts/qa_v67_prd_day13.mjs --verify-test-build
 else
   node scripts/build_worker_release.mjs test
+  node scripts/qa_v67_prd_day13.mjs --verify-public-test-build
 fi
 node --input-type=module <<'JS'
 import fs from 'node:fs';

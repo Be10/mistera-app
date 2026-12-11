@@ -13,7 +13,7 @@ const config=JSON.parse(read('public/content/sorpresas-2026.json'));
 const seed=JSON.parse(read('public/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
 assert.equal(config.days.length,25);
 assert.deepEqual(config.days,seed.days,'Calendar and JS seed diverged');
-assert.equal(sha(JSON.stringify(config.days.filter(d=>d.day!==5 && d.day!==6 && d.day!==7 && d.day!==8 && d.day!==9))),'fbec3cd1e630bf3d69a8fd907450f970dfd1ba77ab7e1d44606a5139ac7dcdee','A day other than 05 was changed');
+assert.equal(sha(JSON.stringify(config.days.filter(d=>d.day!==5 && d.day!==6 && d.day!==7 && d.day!==8 && d.day!==9))),'ddc2b764db325243cfb56783ed2e8d2d78b93338191130ddd06d256ece2510c4','A day other than 05 was changed');
 assert.deepEqual(config.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),[1,2,3,4,5,6,7,8,9,10,11,12], 'Only days 01–07 may be public');
 const d=config.days[4];
 assert.equal(d.day,5);

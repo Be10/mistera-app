@@ -625,7 +625,8 @@ function openHouse(day){
   const privateDay08=privateDrafts && day===8 && record?.specialExperience==='secret-day08-v56';
   const privateDay09=privateDrafts && day===9 && record?.specialExperience==='secret-day09-v58';
   const privateDay10=privateDrafts && day===10 && record?.specialExperience==='secret-day10-v60';
-  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !(privateDrafts && MISTERA_TEST_MODE)){
+  const privateDay11=privateDrafts && day===11 && record?.specialExperience==='secret-day11-v62';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');

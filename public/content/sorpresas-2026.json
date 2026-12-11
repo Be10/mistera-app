@@ -566,50 +566,48 @@
       "day": 11,
       "date": "2026-12-11",
       "unlockAt": "2026-12-11T00:00:00-05:00",
-      "title": "Un poquito de travesura",
-      "description": "Posible cuchillo retráctil de juguete para una broma. Idea sin aprobar.",
-      "planningStatus": "TENTATIVO",
-      "publicationStatus": "BORRADOR",
+      "title": "Un detallito para mi esposita",
+      "description": "Una carta romántica, una pequeña búsqueda y una nota tras encontrar el regalo físico.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
+      "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "regalo por confirmar",
-        "notita"
-      ],
+      "editorNotes": "Día 11 aprobado expresamente para PRD el 10/12/2026; experiencia V62 validada en TEST.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d11-discovery",
           "type": "physical",
-          "title": "Una broma inocente",
-          "body": "Juguete de broma; compra pendiente.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Cuchillo retráctil de juguete",
-          "id": "d11-01"
-        },
-        {
-          "type": "letter",
-          "title": "Una notita traviesa",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "id": "d11-02"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day11-v62",
+      "day11": {
+        "intro": [
+          "Mi esposita bonita 💝🐣",
+          "Hoy tengo otro mini regalito para ti, porque me encanta consentirte siempre. 🤭💕",
+          "Hasta los detallitos más sencillos también pueden llevar muchísimo amor. 🥹💖",
+          "¿Quieres descubrir tu sorpresita? ❤️"
+        ],
+        "search": [
+          "En nuestro nidito hay un rinconcito especial, donde mi pollita a veces se pone a trabajar. 🐣💕",
+          "Acércate a tu mesita y mira con atención, allí te espera tu regalito preparado con mucho amor. 🤭💝"
+        ],
+        "final": [
+          "¡Otra sorpresita para mi pollita! 🥰💝",
+          "Lo escogí pensando mucho en ti. 💕",
+          "Me hace feliz poder compartir estos pequeños detalles contigo, porque tú te mereces muchas cositas bonitas, mi amorcita. 💝🥹",
+          "Te amo muchísimo. 💝🐣✨"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🎁",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 12,

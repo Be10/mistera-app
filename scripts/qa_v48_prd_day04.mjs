@@ -9,7 +9,7 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const file=rel=>path.join(ROOT,rel);
 const read=rel=>fs.readFileSync(file(rel),'utf8');
 const json=rel=>JSON.parse(read(rel));
-const expected=[1,2,3,4,5,6,7,8,9,10];
+const expected=[1,2,3,4,5,6,7,8,9,10,11];
 const source=json('public/content/sorpresas-2026.json');
 const seed=JSON.parse(read('public/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
 const release=json('.deploy/prd/content/sorpresas-2026.json');
@@ -46,7 +46,7 @@ const checkedHash=crypto.createHash('sha256').update(canonical(originalDay4)).di
 assert.equal(checkedHash,'f95f0df8e252da6bce4b6508d516bc0309f077fcb136001f0a653a8200b9c284','Day04 changed beyond publication status and editorial note');
 for(const block of prdDay4.blocks)assert(!Object.hasOwn(block,'editorNotes'),'Private editorial notes leaked');
 assert(!/si nos dejan|songTitle|artist|mediaLabel|disclaimer/i.test(JSON.stringify(prdDay4)),'Unused music or spoiler metadata leaked');
-for(let i=10;i<25;i++) {
+for(let i=11;i<25;i++) {
   const d=release.days[i];
   assert.equal(d.publicationStatus,'BORRADOR','Unpublished day escaped: '+d.day);
   assert(!d.specialExperience&&(!d.blocks||d.blocks.length===0),'Unpublished content escaped: '+d.day);
@@ -77,4 +77,4 @@ assert.equal(progressKey.d1_databases[0].database_name,'mistera-prd');
 assert.equal(progressKey.d1_databases[0].database_id,'ec5b19c8-4b50-4c5a-b9ed-e878d9338473');
 for(const key of ['MISTERA_ACCESS_CODE','MISTERA_SESSION_KEY','MISTERA_PROGRESS_KEY'])
   assert(progressKey.secrets.required.includes(key),'Secret declaration removed: '+key);
-console.log('PASS PRD V48: only Days 01-10 published; Day04 unchanged; Days 11-25 private; PIN/D1 unchanged; no spoilers/editor.');
+console.log('PASS PRD V48: only Days 01-11 published; Day04 unchanged; Days 12-25 private; PIN/D1 unchanged; no spoilers/editor.');

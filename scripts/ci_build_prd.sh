@@ -30,6 +30,8 @@ node scripts/qa_v58_day09.mjs --release
 node scripts/qa_v59_prd_day09.mjs
 node scripts/qa_v60_day10.mjs --release
 node scripts/qa_v61_prd_day10.mjs
+node scripts/qa_v62_day11.mjs --release
+node scripts/qa_v63_prd_day11.mjs
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const p = '.deploy/prd';

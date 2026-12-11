@@ -112,6 +112,16 @@
     putJSON(CONFIG_KEY, content);
     putJSON(DAY10_V60_MIGRATION, {version:60, at:Date.now()});
   }
+  // V62: replace only a stale Day11 editor entry in PIN-protected TEST.
+  // All other days, progress receipts and published content remain untouched.
+  const DAY11_V62_MIGRATION = 'mistera-day11-v62-migrated';
+  if (document.documentElement.classList.contains('mistera-test-drafts') &&
+      seed.days[10]?.specialExperience === 'secret-day11-v62' &&
+      !getJSON(DAY11_V62_MIGRATION)) {
+    content.days[10] = clone(seed.days[10]);
+    putJSON(CONFIG_KEY, content);
+    putJSON(DAY11_V62_MIGRATION, {version:62, at:Date.now()});
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

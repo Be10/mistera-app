@@ -669,14 +669,14 @@ window.MISTERA_SURPRISES_SEED = {
       "title": "Un detallito escogido para ti",
       "description": "Carta romantica, busqueda breve y mensaje final tras encontrar el regalo fisico, sin spoilers.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
       "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "Dia 13 V66 exclusivamente TEST privado; PRD no autorizado.",
+      "editorNotes": "Dia 13 aprobado para PRD el 11/12/2026; experiencia V66 validada en TEST y publicacion V67.",
       "mediaPending": [],
       "blocks": [
         {

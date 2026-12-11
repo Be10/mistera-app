@@ -614,50 +614,53 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 12,
       "date": "2026-12-12",
       "unlockAt": "2026-12-12T00:00:00-05:00",
-      "title": "Juntitos hasta en los pies",
-      "description": "Medias de pareja con imanes. Posible regalo físico con una notita divertida.",
-      "planningStatus": "TENTATIVO",
-      "publicationStatus": "BORRADOR",
+      "title": "Un secretito para descubrir juntitos",
+      "description": "Carta, busqueda romantica con dos pistas opcionales y nota final tras encontrar una sorpresa fisica, sin spoilers.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
+      "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "medias por confirmar",
-        "notita"
-      ],
+      "editorNotes": "Dia 12 aprobado expresamente para PRD el 10/12/2026; experiencia V64 validada en TEST.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d12-discovery",
           "type": "physical",
-          "title": "Medias para ir juntitos",
-          "body": "Idea tentativa.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Medias de pareja con imanes",
-          "id": "d12-01"
-        },
-        {
-          "type": "letter",
-          "title": "Hasta los calcetines se quieren",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "id": "d12-02"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day12-v64",
+      "day12": {
+        "intro": [
+          "Mi pollita curiosita 💝🐣",
+          "Hoy escondí otra pequeña sorpresita para ti en nuestra casita. 🤭💕",
+          "Tendrás que observar con mucha atención.",
+          "¿Vamos a buscarla, mi amor? ❤️"
+        ],
+        "search": [
+          "Cerca de donde compartimos nuestras comiditas, hay una sorpresa esperando por mi pollita. 🥹💝",
+          "Mira a tu alrededor con atención... 🤭✨"
+        ],
+        "hints": [
+          "Donde un hermoso paisaje empieza,\nestarás más cerca de lo que piensas. 🌳💕",
+          "Si a simple vista no la puedes encontrar,\ndetrás de la cortina tendrás que mirar. ✨😊"
+        ],
+        "final": [
+          "¡Lo encontraste, mi pollita preciosa! 🥰💝",
+          "Hoy tenemos otra cosita nueva por descubrir juntitos. 🤭💕",
+          "Me encanta que sigamos viviendo nuevas experiencias, aunque sean pequeñitas, porque cada primera vez contigo se convierte en un recuerdo bonito. 🥹💖",
+          "Te amo muchísimo. 💝🐣✨"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔍💕",
+          "hint": "Ayuda 💡",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 13,

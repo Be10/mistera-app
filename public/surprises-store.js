@@ -122,6 +122,15 @@
     putJSON(CONFIG_KEY, content);
     putJSON(DAY11_V62_MIGRATION, {version:62, at:Date.now()});
   }
+  // V64: refresh only Day12 in PIN-protected TEST, without touching prior days or progress.
+  const DAY12_V64_MIGRATION = 'mistera-day12-v64-migrated';
+  if (document.documentElement.classList.contains('mistera-test-drafts') &&
+      seed.days[11]?.specialExperience === 'secret-day12-v64' &&
+      !getJSON(DAY12_V64_MIGRATION)) {
+    content.days[11] = clone(seed.days[11]);
+    putJSON(CONFIG_KEY, content);
+    putJSON(DAY12_V64_MIGRATION, {version:64, at:Date.now()});
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

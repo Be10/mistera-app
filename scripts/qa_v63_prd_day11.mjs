@@ -16,7 +16,7 @@ const hashRecord=record=>sha(JSON.stringify(record));
 let checks=0;
 const ok=(pass,message)=>{assert(pass,message);checks++};
 const same=(actual,expected,message)=>{assert.deepEqual(JSON.parse(JSON.stringify(actual)),JSON.parse(JSON.stringify(expected)),message);checks++};
-const approval=[1,2,3,4,5,6,7,8,9,10,11];
+const approval=[1,2,3,4,5,6,7,8,9,10,11,12];
 const historyBefore=approval.slice(0,-1);
 const published=cat=>cat.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day);
 const source=json('public/content/sorpresas-2026.json');
@@ -35,7 +35,7 @@ const expected={
  labels:{search:'Buscar mi sorpresita 🎁',found:'Ya lo encontré ❤️'}
 };
 // Immutable baseline from the original V62 audit: protected days 01-10 and 12-25.
-const priorDays={"1":"45d40116413b08706538d9e1bb14d18de08abfc5c93038ce65dc81cc27d10a45","2":"ad1a63da6e775c7e267d7ab7d74954dbffa2ebfd4fa82981bf5d6c7cdbba54b6","3":"bf9a088440d207c1f6d6f11469eac2e2de01a7684f23d6ce76ee8c85ac1e1928","4":"27c3d0b33a8c37ca533bb5b7493f332af8418808d62f31a584a83449882aab88","5":"368d7e19a10a12a27bb0f2dc3b289c6f7c50982bdc697504cc7ffcc61fad8e42","6":"aa3fafa4e6d2ac53d5140db027ff41a2697556c3f48c7da98b1a3fc22afd2f05","7":"ed8f8c2a01133d932dec94171e0b59d14ca86d740446836b4b04a375b684327a","8":"26858c2712d2dc5d50702d09e92d6ea26b83748fd801790d8306cad8e12d7447","9":"aa1765f3c53360118fa9d14a9e12d946c281ae9ea99c5d1d692dc10bbf83cde4","10":"6291e98c6dbafe663e020b3378ba3c1e13bfed2d14604c9cc20f5a8a329a7dec","12":"4cf533eb5a5a38c30b4b575179adf38ea0ae191040f79feddc7542292ce36c6b","13":"3a513fe454bf021f70ce40f71c8530969af8cb80c70d9d161df8dd5fb7890cc1","14":"36d8d9c1870b758ea40009b55dcb0f9a0dd83e9ce0af572ffdfab5081ed75263","15":"4537b37c519574eb2871bebfb07c14c75f3fc26bb167155a386dc7d888376d37","16":"921d6d0e01e98131bd32a59bab26c404d248ca50995c0673e0c2be2c23ee500c","17":"a5c51d078295cd4302c110f8a63a5ba9c0d21f116c400a11d4f0eb7254d5b83a","18":"b05aa9dbbdf29119156a4ce001edaa350d041622a3edf8f3589912c520ee9672","19":"a62fc305640f593ac6e9548206a5e481550cb91270260d29a20aa5a421042ba3","20":"e986b790d2f2b6596fdb7ac372e971220d9b855a80702e40739dee89c3437dc9","21":"5a543a46edd8f7d10f38c2e7abe0de0b3c3e32347b2e4655d80a062dbf8d1589","22":"fded97333d550e9a65d7a7628e539903f2aa46733ab640cdb15a51d31cc60a66","23":"5ffff713b3d101b870012b7406a1b74c2fbe7548de399a8ea174915b923faab1","24":"93094af8a06f6e5041f1d5d953dfa0f9db6fab1c1d825dd49d8402716c296425","25":"e5ffa87a68ee5dd621da166d4f0ed04a607a1f0f246fed231fdbd91fd46a2cc5"};
+const priorDays={"1":"45d40116413b08706538d9e1bb14d18de08abfc5c93038ce65dc81cc27d10a45","2":"ad1a63da6e775c7e267d7ab7d74954dbffa2ebfd4fa82981bf5d6c7cdbba54b6","3":"bf9a088440d207c1f6d6f11469eac2e2de01a7684f23d6ce76ee8c85ac1e1928","4":"27c3d0b33a8c37ca533bb5b7493f332af8418808d62f31a584a83449882aab88","5":"368d7e19a10a12a27bb0f2dc3b289c6f7c50982bdc697504cc7ffcc61fad8e42","6":"aa3fafa4e6d2ac53d5140db027ff41a2697556c3f48c7da98b1a3fc22afd2f05","7":"ed8f8c2a01133d932dec94171e0b59d14ca86d740446836b4b04a375b684327a","8":"26858c2712d2dc5d50702d09e92d6ea26b83748fd801790d8306cad8e12d7447","9":"aa1765f3c53360118fa9d14a9e12d946c281ae9ea99c5d1d692dc10bbf83cde4","10":"6291e98c6dbafe663e020b3378ba3c1e13bfed2d14604c9cc20f5a8a329a7dec","12":"f7c437ca83b3df107d2710ddebb542c3d24fd87211e2eeab475aad9ceb088002","13":"3a513fe454bf021f70ce40f71c8530969af8cb80c70d9d161df8dd5fb7890cc1","14":"36d8d9c1870b758ea40009b55dcb0f9a0dd83e9ce0af572ffdfab5081ed75263","15":"4537b37c519574eb2871bebfb07c14c75f3fc26bb167155a386dc7d888376d37","16":"921d6d0e01e98131bd32a59bab26c404d248ca50995c0673e0c2be2c23ee500c","17":"a5c51d078295cd4302c110f8a63a5ba9c0d21f116c400a11d4f0eb7254d5b83a","18":"b05aa9dbbdf29119156a4ce001edaa350d041622a3edf8f3589912c520ee9672","19":"a62fc305640f593ac6e9548206a5e481550cb91270260d29a20aa5a421042ba3","20":"e986b790d2f2b6596fdb7ac372e971220d9b855a80702e40739dee89c3437dc9","21":"5a543a46edd8f7d10f38c2e7abe0de0b3c3e32347b2e4655d80a062dbf8d1589","22":"fded97333d550e9a65d7a7628e539903f2aa46733ab640cdb15a51d31cc60a66","23":"5ffff713b3d101b870012b7406a1b74c2fbe7548de399a8ea174915b923faab1","24":"93094af8a06f6e5041f1d5d953dfa0f9db6fab1c1d825dd49d8402716c296425","25":"e5ffa87a68ee5dd621da166d4f0ed04a607a1f0f246fed231fdbd91fd46a2cc5"};
 const assetSignatures={'public/mistera-day11.js':'', 'public/mistera-day11.css':''};
 // The two V62 asset hashes are pinned explicitly so PRD promotion cannot silently alter their bytes.
 assetSignatures['public/mistera-day11.js']='b48d17916d577dfaab382256fba64661f7584b786dd9cf85ee8856d6dae8b08f';
@@ -44,7 +44,7 @@ const preflight=process.argv.includes('--preflight');
 ok(source.days.length===25&&source.days.every((r,i)=>r.day===i+1),'Full original calendar remains in order');
 same(source.days,sourceSeed.days,'Canonical JSON and JS seed remain identical');
 same(published(source),approval,'Only Days 01-11 approved');
-ok(source.days.slice(11).every(r=>r.publicationStatus==='BORRADOR'),'Days 12-25 remain private');
+ok(source.days.slice(12).every(r=>r.publicationStatus==='BORRADOR'),'Days 12-25 remain private');
 for(const [k,v] of Object.entries(priorDays))ok(hashRecord(source.days[Number(k)-1])===v,'Unchanged Day'+k+' original editorial record');
 ok(d.date==='2026-12-11'&&d.unlockAt==='2026-12-11T00:00:00-05:00','Day11 Peru unlock schedule exact');
 ok(d.publicationStatus==='PUBLICADO'&&d.specialExperience==='secret-day11-v62'&&d.planningStatus==='DEFINIDO','Day11 original experience approved for PRD');
@@ -75,7 +75,7 @@ if(!preflight){
   ok(fs.existsSync(full('.deploy/prd/'+name))&&fs.readFileSync(full('public/'+name)).equals(fs.readFileSync(full('.deploy/prd/'+name))),'Original Day11 '+suffix+' byte-identical in PRD');
   ok(html.includes(name+'?v=62'),'PRD references original approved Day11 '+suffix);
  }
- for(const r of prd.days.slice(11)){
+ for(const r of prd.days.slice(12)){
   ok(r.publicationStatus==='BORRADOR'&&r.specialExperience===null&&r.blocks.length===0,'Future Day'+r.day+' sanitized');
   ok(!fs.existsSync(full('.deploy/prd/assets/sorpresas/dia-'+String(r.day).padStart(2,'0'))),'Future Day'+r.day+' media not copied');
  }

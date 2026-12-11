@@ -666,36 +666,47 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 13,
       "date": "2026-12-13",
       "unlockAt": "2026-12-13T00:00:00-05:00",
-      "title": "Una sorpresa con búhos",
-      "description": "Regalo relacionado con búhos; sin objeto escogido.",
-      "planningStatus": "PROPUESTA",
+      "title": "Un detallito escogido para ti",
+      "description": "Carta romantica, busqueda breve y mensaje final tras encontrar el regalo fisico, sin spoilers.",
+      "planningStatus": "DEFINIDO",
       "publicationStatus": "BORRADOR",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
+      "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "objeto por elegir"
-      ],
+      "editorNotes": "Dia 13 V66 exclusivamente TEST privado; PRD no autorizado.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d13-discovery",
           "type": "physical",
-          "title": "Algo de tus búhos favoritos",
-          "body": "Pendiente de decidir. No se ha elegido un producto.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "",
-          "id": "d13-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day13-v66",
+      "day13": {
+        "intro": [
+          "Mi pollita consentida 💝🐣",
+          "Hoy también tengo una cosita que escogí pensando especialmente en ti. 🤭💕",
+          "Espero que te guste mucho, mi amorcito.",
+          "¿Lista para buscar tu sorpresita? ❤️"
+        ],
+        "search": [
+          "En nuestra alacena, donde reposan las especias,",
+          "encontrarás un regalito saludable escondido. 🤭💕"
+        ],
+        "final": [
+          "¡Lo encontraste, mi pollita! 🥰💝",
+          "Escogí este detallito pensando que te gustaría algo saludable para variar un poco, sé que te gustó la última vez, espero que lo disfrutes. 🥹💕",
+          "Te amo con todo mi corazoncito. 💝🐣✨"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔍💕",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 14,

@@ -29,7 +29,7 @@ equal(seed.days, source.days, 'The JSON and JS calendar must match');
 equal(approved(source), pub, 'Only Days 01-10 are approved');
 verify((history.days||[]).every(n=>pub.includes(n)), 'Never remove any previously published Day');
 verify([1,2,3,4,5].every(n=>(history.days||[]).includes(n)), 'Previously published Days 01-05 must remain recorded');
-verify(hashJSON(source.days.filter(d=>d.day!==6 && d.day!==7 && d.day!==8 && d.day!==9)) === '1780bdaabfab22d88df91d4cb606c5eafb2e589b73a06a504377ff10c30e5dad', 'Other 23 days must remain exactly unchanged; Day07 independently audited in V54');
+verify(hashJSON(source.days.filter(d=>d.day!==6 && d.day!==7 && d.day!==8 && d.day!==9)) === 'ea8c9d64a932326098959becac1b3f522a29dcca958d7410e6bc07693ee38ddc', 'Other 23 days must remain exactly unchanged; Day07 independently audited in V54');
 verify(day.day === 6 && day.publicationStatus === 'PUBLICADO', 'Only Day 06 receives publication approval');
 verify(day.date==='2026-12-06' && day.unlockAt==='2026-12-06T00:00:00-05:00', 'Preserve Peru unlock date');
 verify(day.specialExperience==='three-hearts-day06-v52', 'Day06 implementation unchanged');

@@ -20,8 +20,8 @@ const equal = (actual,expected,label) => {assert.deepEqual(actual,expected,label
 
 check(calendar.days.length===25,'Calendario de 25 días intacto');
 equal(seed.days,calendar.days,'Fuente JSON y JS idénticas');
-equal(calendar.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),[1,2,3,4,5,6,7,8,9,10,11],'Día07 aprobado para PRD');
-check(hash(calendar.days.filter(x=>x.day!==7 && x.day!==8 && x.day!==9))==='ae4bf50842de64b25de5598c1c0a33ac064e0852cc7e5194aa91b667bd1496c5','Los otros 24 días se conservan exactamente');
+equal(calendar.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),[1,2,3,4,5,6,7,8,9,10,11,12],'Día07 aprobado para PRD');
+check(hash(calendar.days.filter(x=>x.day!==7 && x.day!==8 && x.day!==9))==='84785df8770ed2a1244917a11cb998bc28b13c25eb4e8e8e7daf1bf1397fd9d4','Los otros 24 días se conservan exactamente');
 check(d.day===7 && d.date==='2026-12-07' && d.unlockAt==='2026-12-07T00:00:00-05:00','Fecha de Lima original conservada');
 check(d.publicationStatus==='PUBLICADO' && d.planningStatus==='DEFINIDO','Día07 aprobado para PRD');
 check(d.specialExperience==='secret-day07-v54' && d.audioBehavior==='inherit','Experiencia exclusiva, audio global heredado');
@@ -43,7 +43,7 @@ equal(d.day07.final,[
  'Te amo mucho mi pollita hermosa. 💝🐣✨'
 ],'Mensaje final aprobado exactamente');
 equal(d.day07.labels,{search:'Buscar mi sorpresita 🔍🐣',found:'Ya lo encontré ❤️'},'Botones exactos');
-for(const n of calendar.days.slice(11)) check(n.publicationStatus==='BORRADOR','Días 08–25 aún privados: '+n.day);
+for(const n of calendar.days.slice(12)) check(n.publicationStatus==='BORRADOR','Días 08–25 aún privados: '+n.day);
 
 const html=read('public/index.html');
 check(html.includes('<link rel="stylesheet" href="mistera-day07.css?v=54" />'),'CSS registrado');
@@ -133,7 +133,7 @@ check(writes.length===2,'TEST preview no escribe el progreso real');
 if (process.argv.includes('--release')) {
  const prd = path.join(ROOT,'.deploy/prd');
  const released = json('.deploy/prd/content/sorpresas-2026.json');
- equal(released.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),[1,2,3,4,5,6,7,8,9,10,11],'PRD exactly Days 01-10');
+ equal(released.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),[1,2,3,4,5,6,7,8,9,10,11,12],'PRD exactly Days 01-10');
  const r7=released.days[6];
  check(r7.publicationStatus==='PUBLICADO' && r7.specialExperience==='secret-day07-v54','PRD includes approved Day07');
  equal(r7.day07,d.day07,'All Day07 texts and labels survive publication unchanged');
@@ -143,7 +143,7 @@ if (process.argv.includes('--release')) {
    check(fs.readFileSync(path.join(prd,name)).equals(fs.readFileSync(path.join(ROOT,'public',name))),'PRD retains original '+name);
    check(read('.deploy/prd/index.html').includes(name+'?v=54'),'PRD HTML includes '+name);
  }
- for (const future of released.days.slice(11)) {
+ for (const future of released.days.slice(12)) {
    check(future.publicationStatus==='BORRADOR' && !future.specialExperience && !future.blocks.length,'Days 11-25 private: '+future.day);
  }
  check(!fs.existsSync(path.join(prd,'assets/sorpresas/dia-07')),'No Day07 product photo or spoiler assets');

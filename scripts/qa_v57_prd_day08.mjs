@@ -16,7 +16,7 @@ const published=v=>v.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.
 let checks=0;
 const check=(value,message)=>{assert(value,message);checks++;};
 const same=(actual,expected,message)=>{assert.deepEqual(actual,expected,message);checks++;};
-const approved=[1,2,3,4,5,6,7,8,9,10,11];
+const approved=[1,2,3,4,5,6,7,8,9,10,11,12];
 const before=[1,2,3,4,5,6,7];
 const source=json('public/content/sorpresas-2026.json');
 const seed=JSON.parse(read('public/data/sorpresas-2026.js').split('= ',2)[1].replace(/;\s*$/,''));
@@ -27,7 +27,7 @@ same(seed.days,source.days,'JS seed matches canonical editorial calendar');
 same(published(source),approved,'Exactly Days 01-10 approved');
 check(before.every(d=>history.days.includes(d)),'Existing deployed Days 01-07 retained in history');
 check(history.days.every(d=>approved.includes(d)),'No unapproved or removed day in history');
-check(hashJSON(source.days.filter(d=>d.day!==8 && d.day!==9))==='4c7452dd54e6f073909043b424a80bdb720cb80d944dd158a64874606573e474','Other 24 calendar days byte-for-byte logically unchanged from V56');
+check(hashJSON(source.days.filter(d=>d.day!==8 && d.day!==9))==='d6fcf56f958b5e354931346b82ed37a23d728fe6cb5b6edb5b240bd4713f5340','Other 24 calendar days byte-for-byte logically unchanged from V56');
 const day=source.days[7];
 check(day.day===8 && day.publicationStatus==='PUBLICADO' && day.planningStatus==='DEFINIDO','Only Day08 receives new publication approval');
 check(day.date==='2026-12-08' && day.unlockAt==='2026-12-08T00:00:00-05:00','Original December 8 unlock time unchanged');
@@ -36,18 +36,18 @@ const previous=structuredClone(day);
 previous.publicationStatus='BORRADOR';
 previous.editorNotes='D\u00eda 08 preparado exclusivamente para TEST. PRD no autorizada.';
 check(hashJSON(previous)==='4b7663e3296686575408ae05f80c81398ad0634241fbe5b685d69abe2e6b0b5d','Day08 changed ONLY publication status and internal editorial note');
-for (const future of source.days.slice(11)) check(future.publicationStatus==='BORRADOR','Future day remains private: '+future.day);
+for (const future of source.days.slice(12)) check(future.publicationStatus==='BORRADOR','Future day remains private: '+future.day);
 const signatures={
- 'public/app.js':'6bbd026be68a55bec20384aaba54e6640b18d4cd7de56eb23867ec60c43c3884',
- 'public/index.html':'c97f01fedd6e277e68cb86342f8b4bcc9f6f0222681a0bb23e0cae4c6888989b',
- 'public/surprises-experience.js':'d5e0d9fe10bc392f6616faa27fcd67b9309b89f1331b7f17c42db2055caf422d',
- 'public/surprises-store.js':'50a4989e45f5776ad761211319587625122462551458fcf4ad01fb598abcc4a4',
+ 'public/app.js':'dc1be761cc6ce1a7bbfb7872d4af3aff5f9047343d65d6d6009419259590d595',
+ 'public/index.html':'48a8a40e88654daf307e54a2d1c9fc8dfbeab52ea5b2f83db6ba31e982f33541',
+ 'public/surprises-experience.js':'64805a47707596e2f704c2ac379fe7d6d4375e9f0e41b0593c4f1fbded7d7f29',
+ 'public/surprises-store.js':'e0ab9df06fe7e1443e018a4ab070ee16d136c6762c6bbe101ac3f2ddfc7bb42b',
  'public/mistera-day08.js':'1efb36e150b4f629b55e0a2d985a5151aa71db0f8cf90d1aa8859e0668277066',
  'public/mistera-day08.css':'7f9e930eb526ce0c3fb0675fb8ed55b0080dc8a975661da4d5cb4c7af6dc4d31',
  'public/mistera-day07.js':'ac1ef83bd7d0fcf886de5ef3ed31b23a2e434cf5c922bbf438b3daa16fa125d9',
  'public/mistera-day07.css':'e5001a005fee3baabf1430e6965d64929f23269112d135f63f551836bc11dd1e',
- 'scripts/build_worker_release.mjs':'26da1d3d8b7b79125133d28c785422edc52924743b380e20ac90b13ebcef3dd4',
- 'scripts/ci_build_test.sh':'acf2f3d17490e27b3468e3c71810d2388411447e5176b4acbd852e559b4fb5e5',
+ 'scripts/build_worker_release.mjs':'7df26ca65e5ca0849cc04ffd6ba3c4bc90530fdd0f2a4a42b370eba2bbd47b26',
+ 'scripts/ci_build_test.sh':'fa1a9b3697102c505379955b6112a6e6a1677dbc2a2eca240d05ddefd06bc773',
  'scripts/record_publication.mjs':'a68659edcb3a77c7052a85a86646d325c6ace443c4a0b3e6b6ea2c396fbc9e4d',
  'wrangler.prd.jsonc':'35b9bfc10b7728cc9737ad3d82b3e40416b41f2c2c3e3fcab34c4f5cc08a5d62',
 };
@@ -73,7 +73,7 @@ if(!process.argv.includes('--preflight')) {
   check(html.includes(name+'?v=56'),'Day08 module referenced: '+name);
  }
  check(!fs.existsSync(p('.deploy/prd/assets/sorpresas/dia-08')),'No gift photo or spoiler asset');
- for(const future of rel.days.slice(11)) {
+ for(const future of rel.days.slice(12)) {
   check(future.publicationStatus==='BORRADOR' && future.specialExperience===null && future.blocks.length===0,'Future story hidden: '+future.day);
   check(!fs.existsSync(p('.deploy/prd/assets/sorpresas/dia-'+String(future.day).padStart(2,'0'))),'Future media hidden: '+future.day);
  }

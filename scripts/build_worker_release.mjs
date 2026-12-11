@@ -212,6 +212,14 @@ if (!privateTest && !approved.has(11)) {
   html = html.replace(/^\s*<script src="mistera-day11\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm, '\n');
   html = html.replace(/^\s*<link rel="stylesheet" href="mistera-day11\.css(?:\?v=\d+)?" \/>\s*\n/gm, '\n');
 }
+// Day12 is included only in private PIN-protected TEST while unapproved.
+if (!privateTest && !approved.has(12)) {
+  for (const filename of ['mistera-day12.js','mistera-day12.css']) {
+    fs.rmSync(path.join(target, filename), {force:true});
+  }
+  html = html.replace(/^\s*<script src="mistera-day12\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm, '\n');
+  html = html.replace(/^\s*<link rel="stylesheet" href="mistera-day12\.css(?:\?v=\d+)?" \/>\s*\n/gm, '\n');
+}
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');

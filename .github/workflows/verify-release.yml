@@ -1,0 +1,29 @@
+name: MISTERA - CI de publicacion
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [test, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-fuentes-y-compilaciones:
+    name: Validar fuentes TEST y PRD
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el commit exacto de GitHub
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirmar que todos los insumos CI estan versionados
+        run: node scripts/qa_git_release_dependencies.mjs
+      - name: Validar compilacion TEST
+        run: bash scripts/ci_build_test.sh
+      - name: Validar compilacion PRD (sin desplegar)
+        run: bash scripts/ci_build_prd.sh

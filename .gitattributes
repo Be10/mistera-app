@@ -1,0 +1,2 @@
+# Keep Git hooks executable on Windows/Git Bash (Unix shebang and line endings).
+.githooks/* text eol=lf

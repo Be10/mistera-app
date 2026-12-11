@@ -1,0 +1,100 @@
+{
+  "days": {
+    "1": "45d40116413b08706538d9e1bb14d18de08abfc5c93038ce65dc81cc27d10a45",
+    "2": "ad1a63da6e775c7e267d7ab7d74954dbffa2ebfd4fa82981bf5d6c7cdbba54b6",
+    "3": "bf9a088440d207c1f6d6f11469eac2e2de01a7684f23d6ce76ee8c85ac1e1928",
+    "4": "27c3d0b33a8c37ca533bb5b7493f332af8418808d62f31a584a83449882aab88",
+    "5": "368d7e19a10a12a27bb0f2dc3b289c6f7c50982bdc697504cc7ffcc61fad8e42",
+    "6": "aa3fafa4e6d2ac53d5140db027ff41a2697556c3f48c7da98b1a3fc22afd2f05",
+    "7": "ed8f8c2a01133d932dec94171e0b59d14ca86d740446836b4b04a375b684327a",
+    "8": "26858c2712d2dc5d50702d09e92d6ea26b83748fd801790d8306cad8e12d7447",
+    "9": "aa1765f3c53360118fa9d14a9e12d946c281ae9ea99c5d1d692dc10bbf83cde4",
+    "10": "6291e98c6dbafe663e020b3378ba3c1e13bfed2d14604c9cc20f5a8a329a7dec",
+    "11": "88d5c80c848e2ece955076b4bec48a9d184d21c93bd0b87c5a96dfba6648ba03",
+    "12": "f7c437ca83b3df107d2710ddebb542c3d24fd87211e2eeab475aad9ceb088002",
+    "14": "36d8d9c1870b758ea40009b55dcb0f9a0dd83e9ce0af572ffdfab5081ed75263",
+    "15": "4537b37c519574eb2871bebfb07c14c75f3fc26bb167155a386dc7d888376d37",
+    "16": "921d6d0e01e98131bd32a59bab26c404d248ca50995c0673e0c2be2c23ee500c",
+    "17": "a5c51d078295cd4302c110f8a63a5ba9c0d21f116c400a11d4f0eb7254d5b83a",
+    "18": "b05aa9dbbdf29119156a4ce001edaa350d041622a3edf8f3589912c520ee9672",
+    "19": "a62fc305640f593ac6e9548206a5e481550cb91270260d29a20aa5a421042ba3",
+    "20": "e986b790d2f2b6596fdb7ac372e971220d9b855a80702e40739dee89c3437dc9",
+    "21": "5a543a46edd8f7d10f38c2e7abe0de0b3c3e32347b2e4655d80a062dbf8d1589",
+    "22": "fded97333d550e9a65d7a7628e539903f2aa46733ab640cdb15a51d31cc60a66",
+    "23": "5ffff713b3d101b870012b7406a1b74c2fbe7548de399a8ea174915b923faab1",
+    "24": "93094af8a06f6e5041f1d5d953dfa0f9db6fab1c1d825dd49d8402716c296425",
+    "25": "e5ffa87a68ee5dd621da166d4f0ed04a607a1f0f246fed231fdbd91fd46a2cc5"
+  },
+  "modules": {
+    "public/mistera-day11.js": "b48d17916d577dfaab382256fba64661f7584b786dd9cf85ee8856d6dae8b08f",
+    "public/mistera-day11.css": "94c81a788031556ba4f2a5625bbd76c45c2e0c630fbbac0261622c54b0297847",
+    "public/mistera-day12.js": "b12e83d5d612b1e2b0cad57b1877a3980ca3102fa1e199cc1fd96cb3f6c71676",
+    "public/mistera-day12.css": "96627d5c63cfb30d53925ced6c05a99c357472f8bb6bb46a9616f68a86322198"
+  },
+  "patches": {
+    "public/app.js": [
+      {
+        "old": "  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !(privateDrafts && MISTERA_TEST_MODE)){\n",
+        "new": "  const privateDay13=privateDrafts && day===13 && record?.specialExperience==='secret-day13-v66';\n  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !(privateDrafts && MISTERA_TEST_MODE)){\n"
+      }
+    ],
+    "public/index.html": [
+      {
+        "old": "",
+        "new": "  <link rel=\"stylesheet\" href=\"mistera-day13.css?v=66\" />\n"
+      },
+      {
+        "old": "  <script src=\"data/sorpresas-2026.js?v=45&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64\" defer></script>\n  <script src=\"surprises-store.js?v=45&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64\" defer></script>\n",
+        "new": "  <script src=\"data/sorpresas-2026.js?v=45&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64&amp;day13=66\" defer></script>\n  <script src=\"surprises-store.js?v=45&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64&amp;day13=66\" defer></script>\n"
+      },
+      {
+        "old": "  <script src=\"surprises-experience.js?v=44&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64\" defer></script>\n",
+        "new": "  <script src=\"mistera-day13.js?v=66\" defer></script>\n  <script src=\"surprises-experience.js?v=44&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64&amp;day13=66\" defer></script>\n"
+      },
+      {
+        "old": "  <script src=\"app.js?v=45&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64\" defer></script>\n",
+        "new": "  <script src=\"app.js?v=45&amp;day04=47&amp;day05=49&amp;day06=52&amp;day07=54&amp;day08=56&amp;day09=58&amp;day10=60&amp;day11=62&amp;day12=64&amp;day13=66\" defer></script>\n"
+      }
+    ],
+    "public/surprises-experience.js": [
+      {
+        "old": "    if(!current.preview && d.publicationStatus!=='PUBLICADO' && !privateDay03Test && !privateDay04Test && !privateDay05Test && !privateDay06Test && !privateDay07Test && !privateDay08Test && !privateDay09Test && !privateDay10Test && !privateDay11Test && !privateDay12Test){\n",
+        "new": "    const privateDay13Test = day===13 && d.specialExperience==='secret-day13-v66' &&\n      document.documentElement.classList.contains('mistera-test-drafts');\n    if(!current.preview && d.publicationStatus!=='PUBLICADO' && !privateDay03Test && !privateDay04Test && !privateDay05Test && !privateDay06Test && !privateDay07Test && !privateDay08Test && !privateDay09Test && !privateDay10Test && !privateDay11Test && !privateDay12Test && !privateDay13Test){\n"
+      },
+      {
+        "old": "",
+        "new": "    if(day===13 && d.specialExperience==='secret-day13-v66' && window.MisteraDay13 &&\n        (current.preview || d.publicationStatus==='PUBLICADO' || privateDay13Test)){\n      host.append(wrap);\n      window.MisteraDay13.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});\n      return;\n    }\n"
+      },
+      {
+        "old": "  function stop(event){window.MisteraSpecialDays?.stop?.();window.MisteraDay03?.stop?.();window.MisteraDay04?.stop?.();window.MisteraDay05?.stop?.();window.MisteraDay06?.stop?.();window.MisteraDay07?.stop?.();window.MisteraDay08?.stop?.();window.MisteraDay09?.stop?.();window.MisteraDay10?.stop?.();window.MisteraDay11?.stop?.();window.MisteraDay12?.stop?.();stopStory(event);if(current){for(const url of current.urls)URL.revokeObjectURL(url);current.host.replaceChildren();current.host.hidden=true;current=null;}renderId++;}\n",
+        "new": "  function stop(event){window.MisteraSpecialDays?.stop?.();window.MisteraDay03?.stop?.();window.MisteraDay04?.stop?.();window.MisteraDay05?.stop?.();window.MisteraDay06?.stop?.();window.MisteraDay07?.stop?.();window.MisteraDay08?.stop?.();window.MisteraDay09?.stop?.();window.MisteraDay10?.stop?.();window.MisteraDay11?.stop?.();window.MisteraDay12?.stop?.();window.MisteraDay13?.stop?.();stopStory(event);if(current){for(const url of current.urls)URL.revokeObjectURL(url);current.host.replaceChildren();current.host.hidden=true;current=null;}renderId++;}\n"
+      }
+    ],
+    "public/surprises-store.js": [
+      {
+        "old": "",
+        "new": "  // V66: refresh Day13 only in protected TEST; previous days and progress are untouched.\n  const DAY13_V66_MIGRATION='mistera-day13-v66-migrated';\n  if(document.documentElement.classList.contains('mistera-test-drafts') &&\n     seed.days[12]?.specialExperience==='secret-day13-v66' && !getJSON(DAY13_V66_MIGRATION)){\n    content.days[12]=clone(seed.days[12]);\n    putJSON(CONFIG_KEY,content);\n    putJSON(DAY13_V66_MIGRATION,{version:66,at:Date.now()});\n  }\n"
+      }
+    ],
+    "scripts/build_worker_release.mjs": [
+      {
+        "old": "",
+        "new": "// V66: keep Day13 exclusive to authenticated, protected TEST drafts.\nif (!privateTest && !approved.has(13)) {\n  for (const filename of ['mistera-day13.js','mistera-day13.css']) fs.rmSync(path.join(target,filename),{force:true});\n  html=html.replace(/^\\s*<script src=\"mistera-day13\\.js(?:\\?v=\\d+)?\" defer><\\/script>\\s*\\n/gm,'\\n');\n  html=html.replace(/^\\s*<link rel=\"stylesheet\" href=\"mistera-day13\\.css(?:\\?v=\\d+)?\" \\/>\\s*\\n/gm,'\\n');\n}\n"
+      }
+    ],
+    "scripts/ci_build_test.sh": [
+      {
+        "old": "",
+        "new": "node scripts/qa_v66_day13.mjs\n"
+      }
+    ]
+  },
+  "shared": {
+    "public/app.js": "dc1be761cc6ce1a7bbfb7872d4af3aff5f9047343d65d6d6009419259590d595",
+    "public/index.html": "48a8a40e88654daf307e54a2d1c9fc8dfbeab52ea5b2f83db6ba31e982f33541",
+    "public/surprises-experience.js": "64805a47707596e2f704c2ac379fe7d6d4375e9f0e41b0593c4f1fbded7d7f29",
+    "public/surprises-store.js": "e0ab9df06fe7e1443e018a4ab070ee16d136c6762c6bbe101ac3f2ddfc7bb42b",
+    "scripts/build_worker_release.mjs": "7df26ca65e5ca0849cc04ffd6ba3c4bc90530fdd0f2a4a42b370eba2bbd47b26",
+    "scripts/ci_build_test.sh": "fa1a9b3697102c505379955b6112a6e6a1677dbc2a2eca240d05ddefd06bc773"
+  }
+}

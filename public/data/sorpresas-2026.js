@@ -712,36 +712,53 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 14,
       "date": "2026-12-14",
       "unlockAt": "2026-12-14T00:00:00-05:00",
-      "title": "Un abrazo de Burbuja",
-      "description": "Posible peluche de Burbuja, Las Chicas Superpoderosas; no confirmado.",
-      "planningStatus": "PROPUESTA",
-      "publicationStatus": "BORRADOR",
+      "title": "Un secretito entre la magia navideña",
+      "description": "Carta romántica navideña, acertijo con dos pistas opcionales y nota final tras encontrar el regalo físico; sin spoilers.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
+      "experienceType": "BUSQUEDA_REGALO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "regalo pendiente"
-      ],
+      "editorNotes": "Dia 14 aprobado expresamente para PRD el 12/12/2026; experiencia V69 y ajuste de botones validados en TEST. Publicacion V70.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d14-discovery",
           "type": "physical",
-          "title": "Una superheroína tierna",
-          "body": "Idea provisional; aún no comprado.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Posible peluche de Burbuja",
-          "id": "d14-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day14-v69",
+      "day14": {
+        "intro": [
+          "Mi pollita fisgoncita 💝🐣",
+          "Hoy nuestra casita guarda otra sorpresita para ti. 🤭🎄",
+          "La escondí con mucho cariño y me hace ilusión que la descubras. 🥹💕",
+          "¿Vamos a buscarla, mi amor? ❤️"
+        ],
+        "search": [
+          "Donde diciembre llena nuestro hogar de ilusión,\nse esconde una sorpresa hecha con el corazón.",
+          "No lo verás si solo miras al pasar,\nobserva con atención y lo podrás encontrar. 🧐💕"
+        ],
+        "hints": [
+          "En nuestra salita todo está muy decorado,\ncon lucecitas y brillos todo está iluminado. 💝✨",
+          "No está abajo, aunque lo puedas pensar,\nentre sus ramitas lo debes buscar. 🎄🫣"
+        ],
+        "final": [
+          "¡Lo encontraste mi pollita! 🥰💝",
+          "Escogí este detallito pensando en ti y en esa sonrisita tan bonita que me encanta. 🥹💕",
+          "Quise esconderlo entre la magia de nuestra Navidad para que encontrarlo también fuera parte de la sorpresa. 🎄✨",
+          "Te amo muchísimo, mi corazoncita hermosa. 💝🐣❤️"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔍✨",
+          "hint": "Ayuda 💡",
+          "found": "Ya lo encontré ❤️"
+        }
+      }
     },
     {
       "day": 15,

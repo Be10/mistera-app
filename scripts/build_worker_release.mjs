@@ -226,6 +226,12 @@ if (!privateTest && !approved.has(13)) {
   html=html.replace(/^\s*<script src="mistera-day13\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'\n');
   html=html.replace(/^\s*<link rel="stylesheet" href="mistera-day13\.css(?:\?v=\d+)?" \/>\s*\n/gm,'\n');
 }
+// V69: Day14's private experience is absent from all standard TEST and PRD assets.
+if (!privateTest && !approved.has(14)) {
+  for (const filename of ['mistera-day14.js','mistera-day14.css']) fs.rmSync(path.join(target,filename),{force:true});
+  html=html.replace(/^\s*<script src="mistera-day14\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'\n');
+  html=html.replace(/^\s*<link rel="stylesheet" href="mistera-day14\.css(?:\?v=\d+)?" \/>\s*\n/gm,'\n');
+}
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');

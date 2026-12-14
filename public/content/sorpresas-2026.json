@@ -764,64 +764,111 @@
       "date": "2026-12-15",
       "unlockAt": "2026-12-15T00:00:00-05:00",
       "title": "El primer cumpleaños de nuestra Nessita 🐈❤️",
-      "description": "Presentación del primer cumpleaños de Nessa, carta escrita desde su voz e ilustración con su mami en estética de pintura impresionista.",
+      "description": "Historia ilustrada de nueve escenas, una carta de Nessita y una sorpresa final privada.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
       "experienceType": "CUMPLE_NESSA",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "carta de Nessa",
-        "ilustración personalizada"
-      ],
+      "editorNotes": "Día 15 aprobado para PRD el 14/12/2026: historia V71, nueve ilustraciones originales y correcciones visuales V72 validadas en TEST. Publicación V73.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "intro",
-          "title": "¡Feliz primer cumpleaños, Nessita!",
-          "body": "Hoy celebramos a nuestra pequeña Nessa.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "id": "d15-01"
-        },
-        {
-          "type": "letter",
-          "title": "Una cartita de Nessa para su mami",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "narrator": "Nessa",
-          "mediaLabel": "Carta desde la voz de Nessa pendiente",
-          "id": "d15-02"
-        },
-        {
-          "type": "image",
-          "title": "Nessa con su mami",
-          "body": "Ilustración original de Nessa con su mami, inspirada en pinceladas de Claude Monet.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "mediaLabel": "Ilustración original pendiente",
-          "id": "d15-03"
+          "id": "d15-story",
+          "type": "story",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "nessa-birthday-day15-v71",
+      "day15": {
+        "intro": [
+          "Mi pollinita linda 💝🐣✨",
+          "Hoy es un día muy especial para nuestra pequeña familia. 🥹💕",
+          "Nuestra Nessita cumple su primer añito, y quiero que recordemos juntitos cómo comenzó esta hermosa historia. 🐱❤️",
+          "¿Empezamos? 😊✨"
+        ],
+        "scenes": [
+          {
+            "title": "El encuentro bajo la lluvia 🌧️",
+            "body": "«Era tan pequeñita, frágil y había sufrido tanto... Tenía miedo de las personas nuevas que vinieron a verla. 🥹💕»",
+            "image": "assets/sorpresas/dia-15/escena-01.webp"
+          },
+          {
+            "title": "Un refugio calentito 💝",
+            "body": "«Aquella canastita fue solo el comienzo de una nueva vida, sin miedos y sin tristeza. 🧺🌄»",
+            "image": "assets/sorpresas/dia-15/escena-02.webp"
+          },
+          {
+            "title": "Mi nueva casita 🏡",
+            "body": "«Todo era nuevo para ella... pero poquito a poquito comenzó a sentirse en casa. 🏡💕»",
+            "image": "assets/sorpresas/dia-15/escena-03.webp"
+          },
+          {
+            "title": "Manitas que cuidan 🥹",
+            "body": "«Con paciencia, caricias y muchísimo cariño, aquella pequeñita comenzó a crecer. 💝»",
+            "image": "assets/sorpresas/dia-15/escena-04.webp"
+          },
+          {
+            "title": "Nuestra pequeña traviesa 🤭",
+            "body": "«Y entre jueguitos y travesuras, su miedo se fue convirtiendo en felicidad. 🐱💖»",
+            "image": "assets/sorpresas/dia-15/escena-05.webp"
+          },
+          {
+            "title": "Nunca estarás solita ❤️",
+            "body": "«Incluso en los momentos más difíciles, nunca le faltaron unos brazos llenos de amor. 🥹💕»",
+            "image": "assets/sorpresas/dia-15/escena-06.webp"
+          },
+          {
+            "title": "Pequeños recuerdos 🫧",
+            "body": "«Aunque el tiempo pase, ellas siempre tendrán un lugar en nuestros corazones. 💞»",
+            "image": "assets/sorpresas/dia-15/escena-07.webp"
+          },
+          {
+            "title": "Nuestra gordita consentida 💝",
+            "body": "«Aquella gatita tan frágil se convirtió en nuestra pachona peludita, feliz y llena de amor. 🥹❤️»",
+            "image": "assets/sorpresas/dia-15/escena-08.webp"
+          },
+          {
+            "title": "Nuestro primer cumpleaños juntitos 🎂",
+            "body": "«Y hoy, nuestra pequeña Nessita cumple su primer añito, junto a su familia que la ama con todo el corazón. 💝🐾»",
+            "image": "assets/sorpresas/dia-15/escena-09.webp"
+          }
+        ],
+        "transition": [
+          "Y así, nuestra pequeñita encontró su lugar en el mundo... 🥹💝",
+          "Pero hoy, en su primer cumpleaños, hay alguien muy especial que tiene unas palabritas para ti. 🐱💕",
+          "¿Quieres saber qué tiene que decirte? 💌"
+        ],
+        "letter": [
+          "**Para mi mami 💝🐾:**",
+          "¡Mami! 🐱💓",
+          "¡Hoy cumplo mi primer añito!",
+          "Mi papi me ayudó a escribirte esta cartita porque, aunque tengo cuatro patitas, todavía no he aprendido a escribir muy bien. 🤭",
+          "Quiero agradecerte por aquel día en que vinieron a buscarme, cuando llovía muchísimo y yo era una gatita pequeñita que había sufrido mucho y no sabía cómo sería mi futuro.",
+          "Gracias por mi camita, mis juguetitos, mi comidita y por tenerme tanta paciencia cuando todavía tenía un poquito de miedo.",
+          "Gracias por cuidarme cuando me lastimé, por preocuparte tanto por mí y por darme muchísimo amor hasta que me recuperé. 🥹💝",
+          "Ahora soy una gatita gordita y peludita, pero también soy una gatita muy feliz, porque tengo una mamita y un papito que me quieren muchísimo.",
+          "Tal vez no pueda decirte «te amo» con palabras, pero espero que lo sepas cada vez que me acerco a ti y me recuesto entre tus piernas, cuando te miro con mis ojitos y te maúllo para que me acompañes a comer o cuando me quedo cerquita de ustedes descansando.",
+          "**Si pudiera pedir un deseo por mi primer cumpleaños, sería seguir compartiendo muchísimos añitos más con ustedes.** 💖",
+          "Gracias por elegirme, por todo tu amor y por hacerme sentir que siempre he pertenecido a esta familia. 💗",
+          "**Te amo muchísimo, mamita hermosa. 🥹💝🐾**",
+          "Con mucho amor y unos cuantos miaucitos,",
+          "**Tu Nessita pachona. 🐱💕**"
+        ],
+        "final": "Encuentra tu regalito en nuestro arbolito 🎄, es muy especial y nos acompañará siempre 💖.",
+        "labels": {
+          "start": "Ver nuestra historia 🐾💝",
+          "next": "Siguiente",
+          "back": "Anterior",
+          "continue": "Continuar",
+          "openLetter": "Abrir mi cartita 💌",
+          "lastSurprise": "Una última sorpresita 🐾💝",
+          "return": "Volver"
+        }
+      }
     },
     {
       "day": 16,

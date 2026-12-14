@@ -232,6 +232,41 @@ if (!privateTest && !approved.has(14)) {
   html=html.replace(/^\s*<script src="mistera-day14\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'\n');
   html=html.replace(/^\s*<link rel="stylesheet" href="mistera-day14\.css(?:\?v=\d+)?" \/>\s*\n/gm,'\n');
 }
+// V71: Day15 story, letter and nine illustrations must never enter PRD or public TEST.
+if (!privateTest && !approved.has(15)) {
+  for (const filename of ['mistera-day15.js','mistera-day15.css'])
+    fs.rmSync(path.join(target,filename),{force:true});
+  html=html.replace(/^\s*<script src="mistera-day15\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'\n');
+  html=html.replace(/^\s*<link rel="stylesheet" href="mistera-day15\.css(?:\?v=\d+)?" \/>\s*\n/gm,'\n');
+  // Also remove Day15-only integration markers from recipient-facing JS.
+  // Keep the original source completely untouched for protected TEST.
+  const remove = (filename,clean) => {
+    const file=path.join(target,filename),original=read(file),result=clean(original);
+    if(result===original || result.includes('nessa-birthday-day15-v71'))
+      fail(`V71: no se pudo sanear el codigo ${filename}`);
+    write(file,result);
+  };
+  remove('app.js',source=>source
+    .replace("  const privateDay15=privateDrafts && day===15 && record?.specialExperience==='nessa-birthday-day15-v71';\n",'')
+    .replace(' && !privateDay15 && !(privateDrafts && MISTERA_TEST_MODE)',
+             ' && !(privateDrafts && MISTERA_TEST_MODE)'));
+  remove('surprises-experience.js',source=>{
+    const privateRule="    const privateDay15Test = day===15 && d.specialExperience==='nessa-birthday-day15-v71' &&\n      document.documentElement.classList.contains('mistera-test-drafts');\n";
+    if(!source.includes(privateRule))fail('V71: falta guardia privada Day15');
+    source=source.replace(privateRule,'').replace(' && !privateDay15Test){','){');
+    const start=source.indexOf("    if(day===15 && d.specialExperience==='nessa-birthday-day15-v71'");
+    const end=source.indexOf("    if(!d.blocks.length&&current.preview)",start);
+    if(start<0||end<0)fail('V71: no se encontro el montaje Day15');
+    return (source.slice(0,start)+source.slice(end))
+      .replace('window.MisteraDay15?.stop?.();','');
+  });
+  remove('surprises-store.js',source=>{
+    const start=source.indexOf('  // V71: install the approved nine-scene Day15 story');
+    const end=source.indexOf('  let progress=getJSON(PROGRESS_KEY)||{};',start);
+    if(start<0||end<0)fail('V71: no se encontro migracion Day15');
+    return source.slice(0,start)+source.slice(end);
+  });
+}
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');

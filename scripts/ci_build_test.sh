@@ -7,10 +7,10 @@ node scripts/qa_test_auth_v41.mjs
 node scripts/qa_v39_pin.mjs
 node scripts/qa_v44_regression.mjs
 node scripts/qa_v45_day03.mjs
-# V70 checks the approved Day14, compact buttons and preserved Day01-13 code and records.
+# V73 checks original Days01-14, published Day15 V72, progress, assets and isolation.
 node scripts/qa_v49_interactions.mjs
 node scripts/qa_v50_day05_layout.mjs
-node scripts/qa_v70_prd_day14.mjs
+node scripts/qa_v73_prd_day15.mjs
 if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   if [[ "${MISTERA_TEST_PIN_VERIFIED:-}" != 'PIN_TEST_VERIFICADO' ]]; then
     echo 'STOP: TEST drafts require verified PIN protection, not Cloudflare Access.' >&2
@@ -20,10 +20,10 @@ if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   # No PIN is sent; every anonymous personal resource must be denied.
   node scripts/qa_test_private_gate_v41.mjs
   node scripts/build_worker_release.mjs test --drafts
-  node scripts/qa_v70_prd_day14.mjs --verify-private-test-build
+  node scripts/qa_v73_prd_day15.mjs --verify-private-test-build
 else
   node scripts/build_worker_release.mjs test
-  node scripts/qa_v70_prd_day14.mjs --verify-public-test-build
+  node scripts/qa_v73_prd_day15.mjs --verify-public-test-build
 fi
 node --input-type=module <<'JS'
 import fs from 'node:fs';

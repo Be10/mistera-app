@@ -147,6 +147,25 @@
     putJSON(CONFIG_KEY,content);
     putJSON(DAY14_V69_MIGRATION,{version:69,at:Date.now()});
   }
+  // V71: install the approved nine-scene Day15 story only in private TEST.
+  // Never replace earlier-day records or any existing progress receipts.
+  const DAY15_V71_MIGRATION='mistera-day15-v71-migrated';
+  if(document.documentElement.classList.contains('mistera-test-drafts') &&
+     seed.days[14]?.specialExperience==='nessa-birthday-day15-v71' && !getJSON(DAY15_V71_MIGRATION)){
+    content.days[14]=clone(seed.days[14]);
+    putJSON(CONFIG_KEY,content);
+    putJSON(DAY15_V71_MIGRATION,{version:71,at:Date.now()});
+  }
+  // V73: one-time recipient promotion for Day15 only. Existing PRD browsers
+  // may have cached a BORRADOR catalog from V70. Never reset other days or progress.
+  const DAY15_V73_PROMOTION='mistera-day15-v73-published';
+  if(seed.days[14]?.publicationStatus==='PUBLICADO' &&
+     seed.days[14]?.specialExperience==='nessa-birthday-day15-v71' &&
+     !getJSON(DAY15_V73_PROMOTION)){
+    content.days[14]=clone(seed.days[14]);
+    if(putJSON(CONFIG_KEY,content))
+      putJSON(DAY15_V73_PROMOTION,{version:73,at:Date.now()});
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

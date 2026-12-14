@@ -1,0 +1,126 @@
+/* MISTERA V71: styles exclusively scoped to Day 15, derived from approved cards. */
+#surprise-dialog:has(.m15-root) {
+  max-width:min(535px,calc(100vw - 16px));
+  max-height:calc(100dvh - 16px);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scrollbar-gutter:stable;
+}
+#surprise-dialog:has(.m15-root) .dialog-inner {padding:39px 14px 19px;}
+#surprise-dialog:has(.m15-root) #surprise-draft-content {
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  margin:0!important;padding:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m15-root) .mx-experience {
+  margin:0!important;padding:0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+#surprise-dialog .m15-root {width:100%;max-width:445px;min-width:0;margin:0 auto;padding:3px 0 9px;}
+#surprise-dialog .m15-paper {
+  width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:14px;padding:23px clamp(14px,4.5vw,26px);
+  border:1px solid #dfba8b;border-radius:16px;
+  background:linear-gradient(145deg,#fff8e9,#eddbc3);
+  box-shadow:0 12px 28px #0005;
+  animation:m15-appear .32s ease-out both;
+}
+#surprise-dialog .m15-paragraph,#surprise-dialog .m15-scene-narration {
+  width:100%;margin:0!important;color:#5d4233!important;
+  font:clamp(14.5px,3.85vw,17px)/1.63 Georgia,'Times New Roman',serif!important;
+  text-align:center;white-space:normal;text-wrap:pretty;overflow-wrap:anywhere;
+}
+#surprise-dialog .m15-paragraph strong {font-weight:700;}
+#surprise-dialog .m15-action {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:min(100%,315px);max-width:100%;min-height:46px;
+  flex:0 0 auto;margin:0;padding:11px 15px;
+  touch-action:manipulation;white-space:normal;text-align:center;
+  -webkit-tap-highlight-color:transparent;
+}
+#surprise-dialog .m15-action--secondary {
+  background:rgba(255,250,235,.62);border-color:rgba(159,120,73,.6);
+  box-shadow:none;color:#6b4d32;
+}
+#surprise-dialog .m15-action:focus-visible {outline:3px solid #bf925a;outline-offset:3px;}
+#surprise-dialog .m15-action[disabled] {cursor:default;opacity:.65;}
+#surprise-dialog .m15-actions {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;}
+#surprise-dialog .m15-scene-actions .m15-action {flex:1 1 0;width:auto;min-width:0;}
+#surprise-dialog .m15-figure {width:100%;margin:0;display:block;}
+#surprise-dialog .m15-illustration {
+  display:block;width:100%;max-width:100%;height:auto;aspect-ratio:auto;
+  object-fit:contain;object-position:center;border-radius:12px;
+  box-shadow:0 8px 20px #0002;user-select:none;
+}
+#surprise-dialog .m15-scene {gap:12px;padding:16px clamp(11px,3.5vw,22px) 20px;}
+#surprise-dialog .m15-scene-narration {font-style:italic!important;}
+#surprise-dialog .m15-text-nav {display:flex;width:100%;justify-content:flex-start;}
+#surprise-dialog .m15-text-nav .m15-action {width:auto;min-height:42px;padding:8px 15px;}
+#surprise-dialog .m15-letter {padding:12px 10px 22px;gap:12px;}
+#surprise-dialog .m15-letter-sheet {
+  width:100%;min-width:0;text-align:left;display:flex;flex-direction:column;
+  align-items:center;gap:17px;padding:clamp(20px,5vw,32px) clamp(15px,5vw,27px);
+  background:radial-gradient(circle at 16% 5%,#fffdf6,transparent 62%),#fff5e5;
+  border:1px solid #dcc39f;border-radius:12px;
+  box-shadow:0 6px 22px #55381918;
+}
+#surprise-dialog .m15-letter-paragraph {
+  margin:0!important;align-self:stretch;color:#604835!important;
+  font:clamp(14px,3.8vw,16.5px)/1.72 Georgia,'Times New Roman',serif!important;
+  white-space:normal;overflow-wrap:anywhere;text-align:left;
+}
+#surprise-dialog .m15-letter-paragraph strong {font-weight:700;}
+#surprise-dialog .m15-letter-signature {margin-bottom:7px!important;}
+#surprise-dialog .m15-letter-sheet > .m15-action {margin-top:6px;}
+/* CSS/SVG-free envelope built from lightweight HTML layers; no new image resource. */
+#surprise-dialog .m15-envelope {
+  position:relative;width:min(250px,100%);height:169px;margin:8px auto 4px;
+  perspective:600px;isolation:isolate;filter:drop-shadow(0 10px 12px #4d342d2d);
+  animation:m15-envelope-arrive .35s ease-out both;
+}
+#surprise-dialog .m15-envelope-back {
+  position:absolute;left:0;right:0;bottom:0;height:128px;
+  background:#f0ccae;border:1px solid #d7a88b;border-radius:8px;
+  z-index:0;
+}
+#surprise-dialog .m15-envelope-sheet {
+  position:absolute;left:18px;right:18px;bottom:27px;height:106px;
+  background:#fff9e8;border:1px solid #e1c8ac;border-radius:5px;
+  display:grid;place-items:center;z-index:1;opacity:0;
+}
+#surprise-dialog .m15-envelope-sheet-paw {font-size:25px;}
+#surprise-dialog .m15-envelope-front {
+  position:absolute;left:0;right:0;bottom:0;height:128px;
+  clip-path:polygon(0 17%,50% 62%,100% 17%,100% 100%,0 100%);
+  background:linear-gradient(145deg,#fae8d0,#efc8ae);
+  border-radius:0 0 8px 8px;z-index:3;
+}
+#surprise-dialog .m15-envelope-flap {
+  position:absolute;top:41px;left:0;right:0;height:82px;
+  clip-path:polygon(0 0,100% 0,50% 86%);
+  transform-origin:50% 0;backface-visibility:visible;
+  background:linear-gradient(145deg,#fbe8ce,#ebc2a3);
+  z-index:4;
+}
+#surprise-dialog .m15-envelope-seal {
+  position:absolute;left:calc(50% - 15px);top:91px;z-index:5;
+  width:30px;height:30px;display:grid;place-items:center;
+  border-radius:50%;background:#f9efdf;font-size:16px;
+}
+#surprise-dialog .m15-envelope--opening .m15-envelope-flap {animation:m15-open-flap .48s ease-in-out forwards;}
+#surprise-dialog .m15-envelope--opening .m15-envelope-sheet {animation:m15-rise-letter .75s .15s ease-out forwards;}
+#surprise-dialog .m15-envelope--opening .m15-envelope-seal {animation:m15-fade-seal .15s forwards;}
+@keyframes m15-appear {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes m15-envelope-arrive {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes m15-open-flap {to{transform:rotateX(175deg);z-index:0;}}
+@keyframes m15-rise-letter {from{transform:translateY(0);opacity:0;} 30%{opacity:.95;} to{transform:translateY(-70px);opacity:.95;}}
+@keyframes m15-fade-seal {to{opacity:0;}}
+@media(max-width:360px) {
+  #surprise-dialog:has(.m15-root) .dialog-inner{padding-left:9px;padding-right:9px;}
+  #surprise-dialog .m15-scene{padding:13px 10px 18px;}
+  #surprise-dialog .m15-scene-actions{gap:7px;}
+  #surprise-dialog .m15-scene-actions .m15-action{font-size:11px;padding:10px 8px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #surprise-dialog .m15-paper,#surprise-dialog .m15-envelope,
+  #surprise-dialog .m15-envelope--opening .m15-envelope-flap,
+  #surprise-dialog .m15-envelope--opening .m15-envelope-sheet,
+  #surprise-dialog .m15-envelope--opening .m15-envelope-seal {animation:none!important;transition:none!important;}
+}

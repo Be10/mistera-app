@@ -267,6 +267,45 @@ if (!privateTest && !approved.has(15)) {
     return source.slice(0,start)+source.slice(end);
   });
 }
+// V74: unpublished Day16 is available only in PIN-protected TEST.
+// Public TEST and PRD must contain neither the module nor any riddle text.
+if (!privateTest && !approved.has(16)) {
+  for (const filename of ['mistera-day16.js','mistera-day16.css'])
+    fs.rmSync(path.join(target,filename),{force:true});
+  html=html.replace(/^\s*<script src="mistera-day16\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'\n');
+  html=html.replace(/^\s*<link rel="stylesheet" href="mistera-day16\.css(?:\?v=\d+)?" \/>\s*\n/gm,'\n');
+  const routeFile=path.join(target,'surprises-experience.js');
+  let router=read(routeFile);
+  const privateRule="    // V76: Day16's private approved copy must not depend on stale browser drafts or async cloud refreshes.\n    const privateDay16Test=day===16 &&\n      document.documentElement.classList.contains('mistera-test-drafts') &&\n      typeof window.MisteraDay16?.mount==='function' &&\n      S.getSeed?.(16)?.specialExperience==='secret-day16-v74';\n    const d=privateDay16Test ? S.getSeed(16) : S.get(day);if(!d)return;\n";
+  const branch="    if(day===16 && d.specialExperience==='secret-day16-v74' && window.MisteraDay16 &&\n        (current.preview || d.publicationStatus==='PUBLICADO' || privateDay16Test)){\n      host.append(wrap);\n      window.MisteraDay16.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});\n      return;\n    }\n";
+  if (!router.includes(privateRule) || !router.includes(branch))
+    fail('V74: falta integración Day16 en el router para sanearla con seguridad');
+  router=router.replace(privateRule,'    const d=S.get(day);if(!d)return;\n').replace(branch,'')
+               .replace(' && !privateDay16Test){','){')
+               .replace('window.MisteraDay16?.stop?.();','');
+  if (router.includes('MisteraDay16') || router.includes('secret-day16-v74') || router.includes('privateDay16Test'))
+    fail('V74: router público aún contiene Day16');
+  write(routeFile,router);
+  // V76: remove private-only Day16 gate from PUBLIC/PRD app.js.
+  const appPath=path.join(target,'app.js');
+  let app=read(appPath);
+  const appRule="  // V76: rely on the compiled private TEST seed, never stale local/editor/cloud drafts.\n  const privateDay16=privateDrafts && day===16 &&\n    typeof window.MisteraDay16?.mount==='function' &&\n    window.MisteraSurprises?.getSeed?.(16)?.specialExperience==='secret-day16-v74';\n";
+  if(!app.includes(appRule)||!app.includes(' && !privateDay15 && !privateDay16 && !(privateDrafts && MISTERA_TEST_MODE)'))
+    fail('V75: no se pudo limpiar guardia Day16 en el paquete publico');
+  app=app.replace(appRule,'').replace(' && !privateDay15 && !privateDay16 && !(privateDrafts && MISTERA_TEST_MODE)',
+                                   ' && !privateDay15 && !(privateDrafts && MISTERA_TEST_MODE)');
+  if(app.includes('privateDay16')||app.includes('secret-day16-v74'))fail('V75: app publico incluye Day16');
+  write(appPath,app);
+  const storeFile=path.join(target,'surprises-store.js');
+  let store=read(storeFile);
+  const begin=store.indexOf('  // V74: install the approved Day16 riddle only in PIN-protected TEST.');
+  const end=store.indexOf('  let progress=getJSON(PROGRESS_KEY)||{};',begin);
+  if(begin<0||end<0)fail('V74: no se encontró migración Day16 para retirar');
+  store=store.slice(0,begin)+store.slice(end);
+  if(store.includes('secret-day16-v74')||store.includes('DAY16_V74'))
+    fail('V74: catálogo público aún contiene migración Day16');
+  write(storeFile,store);
+}
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');

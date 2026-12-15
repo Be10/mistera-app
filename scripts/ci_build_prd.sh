@@ -19,6 +19,7 @@ node scripts/qa_v49_interactions.mjs
 node scripts/qa_v50_day05_layout.mjs
 node scripts/qa_v77_prd_day16.mjs --verify-prd-build
 node scripts/qa_v77_day16_live_path.mjs --verify-prd-build
+node scripts/qa_v79_prd_day17.mjs --verify-prd-build
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const p = '.deploy/prd';

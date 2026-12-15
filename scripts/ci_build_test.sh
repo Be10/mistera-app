@@ -12,6 +12,7 @@ node scripts/qa_v49_interactions.mjs
 node scripts/qa_v50_day05_layout.mjs
 node scripts/qa_v77_prd_day16.mjs
 node scripts/qa_v77_day16_live_path.mjs
+node scripts/qa_v79_prd_day17.mjs
 if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   if [[ "${MISTERA_TEST_PIN_VERIFIED:-}" != 'PIN_TEST_VERIFICADO' ]]; then
     echo 'STOP: TEST drafts require verified PIN protection, not Cloudflare Access.' >&2
@@ -23,10 +24,12 @@ if [[ "${MISTERA_TEST_DRAFTS:-0}" == "1" ]]; then
   node scripts/build_worker_release.mjs test --drafts
   node scripts/qa_v77_prd_day16.mjs --verify-private-test-build
   node scripts/qa_v77_day16_live_path.mjs --verify-private-test-build
+  node scripts/qa_v79_prd_day17.mjs --verify-private-test-build
 else
   node scripts/build_worker_release.mjs test
   node scripts/qa_v77_prd_day16.mjs --verify-public-test-build
   node scripts/qa_v77_day16_live_path.mjs --verify-public-test-build
+  node scripts/qa_v79_prd_day17.mjs --verify-public-test-build
 fi
 node --input-type=module <<'JS'
 import fs from 'node:fs';

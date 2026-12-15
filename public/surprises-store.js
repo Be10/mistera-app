@@ -192,6 +192,27 @@
     content.days[15]=clone(seed.days[15]);
     putJSON(CONFIG_KEY,content);
   }
+  // V78: replace only a stale Day17 editorial record in the protected TEST browser.
+  // The Day17 view also reads the seed directly, protecting against late cloud overwrites.
+  if (document.documentElement.classList.contains('mistera-test-drafts') &&
+      seed.days[16]?.specialExperience==='secret-day17-v78' &&
+      (content.days[16]?.specialExperience!=='secret-day17-v78' ||
+       !Array.isArray(content.days[16]?.day17?.hints) ||
+       content.days[16]?.day17?.hints?.length!==2)) {
+    content.days[16]=clone(seed.days[16]);
+    putJSON(CONFIG_KEY,content);
+  }
+  // V79: recipient promotion for Day17 only. An older PRD browser can still hold
+  // an unpublished Day17 in localStorage. Never overwrite progress or other days.
+  // The actual Day17 render also reads the immutable shipped seed to survive late cloud refreshes.
+  if(seed.days[16]?.publicationStatus==='PUBLICADO' &&
+     seed.days[16]?.specialExperience==='secret-day17-v78' &&
+     (content.days[16]?.publicationStatus!=='PUBLICADO' ||
+      content.days[16]?.specialExperience!=='secret-day17-v78' ||
+      JSON.stringify(content.days[16]?.day17)!==JSON.stringify(seed.days[16].day17))) {
+    content.days[16]=clone(seed.days[16]);
+    putJSON(CONFIG_KEY,content);
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

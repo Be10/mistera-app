@@ -639,7 +639,15 @@ function openHouse(day){
     window.MisteraSurprises?.getSeed?.(16)?.publicationStatus==='PUBLICADO' &&
     window.MisteraSurprises?.getSeed?.(16)?.specialExperience==='secret-day16-v74' &&
     typeof window.MisteraDay16?.mount==='function';
-  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !(privateDrafts && MISTERA_TEST_MODE)){
+  // V78/V79: the shipped, approved Day17 is authoritative even with an old browser/cloud draft.
+  const privateDay17=privateDrafts && day===17 &&
+    typeof window.MisteraDay17?.mount==='function' &&
+    window.MisteraSurprises?.getSeed?.(17)?.specialExperience==='secret-day17-v78';
+  const publishedDay17=day===17 &&
+    window.MisteraSurprises?.getSeed?.(17)?.publicationStatus==='PUBLICADO' &&
+    window.MisteraSurprises?.getSeed?.(17)?.specialExperience==='secret-day17-v78' &&
+    typeof window.MisteraDay17?.mount==='function';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !privateDay17 && !publishedDay17 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');

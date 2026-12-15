@@ -20,7 +20,8 @@ const prior=catalog.days.slice(0,15).map(JSON.stringify);
 const originalHistory=json('scripts/published-history.json');
 const beforeLegacy=json('public/content/sorpresas-2026.json');
 requireTest(released.specialExperience===exact && released.publicationStatus==='PUBLICADO','Day16 is now recipient-approved');
-requireTest([15,16].some(n=>JSON.stringify(originalHistory.days)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History is pre-deploy 01-15 or post-deploy 01-16');
+const publishedCount = catalog.days.filter(d=>d.publicationStatus==='PUBLICADO').length;
+requireTest([publishedCount-1,publishedCount].some(n=>JSON.stringify(originalHistory.days)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History must be the current published sequence or the immediately preceding sequence');
 function node(tag){
  const obj={tagName:tag.toUpperCase(),className:'',id:'',children:[],textContent:'',hidden:false,style:{},dataset:{},isConnected:true,attrs:{},listeners:{},
  append(...items){this.children.push(...items);},replaceChildren(...items){this.children=[...items];},
@@ -124,7 +125,7 @@ if(process.argv.includes('--verify-prd-build')||process.argv.includes('--verify-
  requireTest(!bundle.text().includes('Esta casita todavía guarda su secreto'),'ACTUAL recipient package has no Day16 fallback message');
  const html=read(`.deploy/${stage}/index.html`);
  requireTest(!html.includes('mistera-test-drafts')&&!html.includes('surprise-drafts.js'),'Recipient HTML excludes private editor');
- requireTest(published.days.slice(16).every(d=>d.publicationStatus==='BORRADOR'&&!d.specialExperience&&d.blocks.length===0),'Future Days17-25 are redacted');
+ requireTest(published.days.slice(17).every(d=>d.publicationStatus==='BORRADOR'&&!d.specialExperience&&d.blocks.length===0),'Future Days18-25 are redacted');
  requireTest(!fs.existsSync(path.join(ROOT,`.deploy/${stage}/assets/sorpresas/dia-17`)),'No Day17 private assets');
  if(stage==='prd'){
   requireTest(publicApp.includes('const MISTERA_TEST_MODE = false;'),'PRD cannot simulate unlock dates');

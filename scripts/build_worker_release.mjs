@@ -223,7 +223,7 @@ if (!privateTest && !approved.has(12)) {
 // V66: keep Day13 exclusive to authenticated, protected TEST drafts.
 if (!privateTest && !approved.has(13)) {
   for (const filename of ['mistera-day13.js','mistera-day13.css']) fs.rmSync(path.join(target,filename),{force:true});
-  html=html.replace(/^\s*<script src="mistera-day13\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'\n');
+  html=html.replace(/^\s*<script src="mistera-day13\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'');
   html=html.replace(/^\s*<link rel="stylesheet" href="mistera-day13\.css(?:\?v=\d+)?" \/>\s*\n/gm,'\n');
 }
 // V69: Day14's private experience is absent from all standard TEST and PRD assets.
@@ -305,6 +305,47 @@ if (!privateTest && !approved.has(16)) {
   if(store.includes('secret-day16-v74')||store.includes('DAY16_V74'))
     fail('V74: catálogo público aún contiene migración Day16');
   write(storeFile,store);
+}
+// V79: Day17 is included when approved. For an unapproved copy, remove the
+// module, private route, gate, migration and cache keys from public packages.
+// These modifications are applied only to the COPIED build, never to source files.
+if (!privateTest && !approved.has(17)) {
+  const component='mistera-day17.js';
+  fs.rmSync(path.join(target,component),{force:true});
+  html=html.replace(/^\s*<script src="mistera-day17\.js(?:\?v=\d+)?" defer><\/script>\s*\n/gm,'')
+           .replaceAll('&amp;day17=79','');
+  const appPath=path.join(target,'app.js');
+  let app=read(appPath);
+  const gate="  // V78/V79: the shipped, approved Day17 is authoritative even with an old browser/cloud draft.\n  const privateDay17=privateDrafts && day===17 &&\n    typeof window.MisteraDay17?.mount==='function' &&\n    window.MisteraSurprises?.getSeed?.(17)?.specialExperience==='secret-day17-v78';\n  const publishedDay17=day===17 &&\n    window.MisteraSurprises?.getSeed?.(17)?.publicationStatus==='PUBLICADO' &&\n    window.MisteraSurprises?.getSeed?.(17)?.specialExperience==='secret-day17-v78' &&\n    typeof window.MisteraDay17?.mount==='function';\n";
+  if(!app.includes(gate)||!app.includes(' && !publishedDay16 && !privateDay17 && !publishedDay17 && !(privateDrafts && MISTERA_TEST_MODE)'))
+    fail('V78: no se puede sanear la autorización Day17 en app.js');
+  app=app.replace(gate,'').replace(' && !publishedDay16 && !privateDay17 && !publishedDay17 && !(privateDrafts && MISTERA_TEST_MODE)',
+                                   ' && !publishedDay16 && !(privateDrafts && MISTERA_TEST_MODE)');
+  if(app.includes('MisteraDay17')||app.includes('secret-day17-v78')||app.includes('privateDay17')||app.includes('publishedDay17'))
+    fail('V78: Day17 se filtró en app.js público');
+  write(appPath,app);
+  const routerPath=path.join(target,'surprises-experience.js');
+  let router=read(routerPath);
+  const routeGate="    // V78/V79: use the shipped Day17 seed in protected TEST and recipient PRD, never a stale cloud record.\n    const privateDay17Test=day===17 &&\n      document.documentElement.classList.contains('mistera-test-drafts') &&\n      typeof window.MisteraDay17?.mount==='function' &&\n      S.getSeed?.(17)?.specialExperience==='secret-day17-v78';\n    const publishedDay17=day===17 &&\n      S.getSeed?.(17)?.publicationStatus==='PUBLICADO' &&\n      S.getSeed?.(17)?.specialExperience==='secret-day17-v78' &&\n      typeof window.MisteraDay17?.mount==='function';\n";
+  const branch="    if(day===17 && d.specialExperience==='secret-day17-v78' && window.MisteraDay17 &&\n        (current.preview || privateDay17Test)){\n      host.append(wrap);\n      window.MisteraDay17.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});\n      return;\n    }\n";
+  if(!router.includes(routeGate)||!router.includes(branch)||!router.includes(' && !privateDay16Test && !privateDay17Test){'))
+    fail('V78: no se pudo sanear el router del Dia17');
+  router=router.replace(routeGate,'')
+    .replace('    const d=privateDay17Test ? S.getSeed(17) : (privateDay16Test || publishedDay16) ? S.getSeed(16) : S.get(day);if(!d)return;',
+             '    const d=(privateDay16Test || publishedDay16) ? S.getSeed(16) : S.get(day);if(!d)return;')
+    .replace(' && !privateDay16Test && !privateDay17Test){',' && !privateDay16Test){')
+    .replace(branch,'').replace('window.MisteraDay17?.stop?.();','');
+  if(router.includes('MisteraDay17')||router.includes('secret-day17-v78')||router.includes('privateDay17Test'))
+    fail('V78: Day17 se filtró en el router público');
+  write(routerPath,router);
+  const storePath=path.join(target,'surprises-store.js');
+  let store=read(storePath);
+  const begin=store.indexOf('  // V78: replace only a stale Day17 editorial record');
+  const end=store.indexOf('  let progress=getJSON(PROGRESS_KEY)||{};',begin);
+  if(begin<0||end<0)fail('V78: falta migración editorial Day17 para excluirla');
+  store=store.slice(0,begin)+store.slice(end);
+  if(store.includes('secret-day17-v78')||store.includes('day17?.hints'))fail('V78: migración privada en paquete público');
+  write(storePath,store);
 }
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.

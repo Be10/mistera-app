@@ -925,36 +925,52 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 17,
       "date": "2026-12-17",
       "unlockAt": "2026-12-17T00:00:00-05:00",
-      "title": "Un abracito azul",
-      "description": "Posible chompa de lana azul o azul marino. Pendiente de elegir.",
-      "planningStatus": "PROPUESTA",
-      "publicationStatus": "BORRADOR",
+      "title": "Una sorpresita escondida en nuestro arbolito 💝🐣",
+      "description": "Experiencia navideña con un acertijo, dos pistas opcionales y una carta final, sin revelar el regalo físico.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
-      "minigameType": "none",
+      "experienceType": "BUSQUEDA_REGALO",
+      "minigameType": "hints",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "prenda por elegir"
-      ],
+      "editorNotes": "Día 17 aprobado expresamente para PRD el 15/12/2026. Experiencia V78 validada por el usuario en TEST; publicación V79. Sin revelar el regalo.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d17-discovery",
           "type": "physical",
-          "title": "Una chompa azul",
-          "body": "Aún no elegida.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Chompa de lana azul o azul marino",
-          "id": "d17-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day17-v78",
+      "day17": {
+        "intro": [
+          "Mi pollita preciosa 💝🐣✨",
+          "Nuestro arbolito navideño parece guardar más de un secretito. 🤭🎄",
+          "Hoy he escondido un pequeño detallito para ti.",
+          "¿Vamos a buscarlo, mi amor? 🥰💕"
+        ],
+        "search": [
+          "Entre lucecitas y verde ilusión,\nse esconde algo hecho con mucho amor. 🎄✨",
+          "No busques abajo, tampoco al pasar,\nentre sus adornos lo podrás encontrar. 💝"
+        ],
+        "hints": [
+          "«Acércate a nuestro arbolito navideño, mi pollita. 🎄💕»",
+          "«Mira con atención entre sus ramitas, hay una sorpresita enganchadita esperando por ti. 🤭💝»"
+        ],
+        "final": [
+          "¡Lo encontraste, mi pollita hermosa! 🥹💝",
+          "Quise esconderte este pequeño detallito en un rinconcito mágico de nuestra Navidad, para regalarte otra sonrisita y recordarte lo muchísimo que me encanta consentirte. 🥰🎄💕",
+          "¡Te amo con todo mi corazón, mi esposita preciosa! ❤️🐣"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔎💝",
+          "hint": "Una pistita 💡",
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 18,

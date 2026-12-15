@@ -1,0 +1,67 @@
+/* MISTERA V74: Day16-only styling, reusing approved Day14 cards, hints and animations. */
+#surprise-dialog:has(.m16-root) {
+  max-width:min(515px,calc(100vw - 18px));
+  max-height:calc(100dvh - 18px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+#surprise-dialog:has(.m16-root) .dialog-inner {padding:39px 16px 22px;}
+#surprise-dialog:has(.m16-root) #surprise-draft-content {
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  padding:0!important;margin:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m16-root) .mx-experience {
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#surprise-dialog .m16-root {width:100%;max-width:430px;min-width:0;margin:0 auto;padding:4px 0 12px;}
+#surprise-dialog .m16-paper {
+  width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;
+  gap:15px;text-align:center;padding:25px clamp(15px,4.5vw,27px);
+  border:1px solid #dfba8b;border-radius:16px;
+  background:linear-gradient(145deg,#fff8e9,#eddcc3);
+  box-shadow:0 12px 28px #0005;
+  animation:m16-appear .5s ease-out both;
+}
+#surprise-dialog .m16-paragraph {
+  width:100%;margin:0!important;color:#5d4233!important;
+  font:clamp(15px,3.85vw,17px)/1.65 Georgia,'Times New Roman',serif!important;
+  text-align:center;white-space:normal;text-wrap:pretty;overflow-wrap:anywhere;
+}
+#surprise-dialog .m16-search .m16-paragraph {white-space:pre-line;}
+#surprise-dialog .m16-paragraph strong {font-weight:700;}
+#surprise-dialog .m16-hints {
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:0;margin:0;
+}
+#surprise-dialog .m16-hint {
+  width:100%;margin:0!important;padding:12px 13px;
+  background:rgba(255,252,238,.6);border:1px solid rgba(186,137,91,.35);
+  border-radius:12px;color:#644535!important;text-align:center;
+  font:clamp(14px,3.65vw,16px)/1.6 Georgia,'Times New Roman',serif!important;
+  overflow-wrap:anywhere;text-wrap:pretty;white-space:pre-line;
+  animation:m16-hint-enter .4s ease-out both;
+}
+#surprise-dialog .m16-actions {width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;}
+#surprise-dialog .m16-action {
+  display:flex;align-items:center;justify-content:center;
+  width:min(100%,315px);max-width:100%;min-height:46px;
+  margin:0;padding:11px 15px;text-align:center;
+  flex:0 0 auto;touch-action:manipulation;white-space:normal;cursor:pointer;
+}
+#surprise-dialog .m16-action[hidden] {display:none!important;}
+#surprise-dialog .m16-action:focus-visible {outline:3px solid #bf925a;outline-offset:3px;}
+@keyframes m16-appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes m16-hint-enter {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){
+  #surprise-dialog .m16-paper {padding:19px 14px;gap:13px;}
+  #surprise-dialog .m16-actions {gap:9px;}
+}
+@media(prefers-reduced-motion:reduce){
+  #surprise-dialog .m16-paper,#surprise-dialog .m16-hint {animation:none!important;}
+  #surprise-dialog .m16-action {transition:none!important;}
+}
+
+/* Preserve exactly two riddle stanzas with their approved line breaks. */
+#surprise-dialog .m16-search .m16-paragraph {white-space:pre-line;}
+#surprise-dialog .m16-hint {white-space:pre-line;}
+#surprise-dialog .m16-action {-webkit-tap-highlight-color:transparent;}

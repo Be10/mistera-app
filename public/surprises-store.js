@@ -166,6 +166,32 @@
     if(putJSON(CONFIG_KEY,content))
       putJSON(DAY15_V73_PROMOTION,{version:73,at:Date.now()});
   }
+  // V74: install the approved Day16 riddle only in PIN-protected TEST.
+  // Existing progress (including other days) is never reset or overwritten.
+  const DAY16_V74_MIGRATION='mistera-day16-v74-migrated';
+  // V75: older browsers may keep a stale puzzle even after the original migration receipt.
+  // Repair only a missing/wrong Day16 experience; leave valid local edits and all progress alone.
+  const staleDay16=content.days[15]?.specialExperience!=='secret-day16-v74' ||
+    !content.days[15]?.day16 || !Array.isArray(content.days[15].day16.hints) ||
+    content.days[15].day16.hints.length!==2;
+  if(document.documentElement.classList.contains('mistera-test-drafts') &&
+     seed.days[15]?.specialExperience==='secret-day16-v74' &&
+     (!getJSON(DAY16_V74_MIGRATION) || staleDay16)){
+    content.days[15]=clone(seed.days[15]);
+    if(putJSON(CONFIG_KEY,content))
+      putJSON(DAY16_V74_MIGRATION,{version:74,at:Date.now()});
+  }
+  // V77: promote exactly Day16 for recipient browsers with an older cached draft.
+  // No reset of progress, no changes to any earlier/later day, and TEST's editor stays isolated.
+  if(!document.documentElement.classList.contains('mistera-test-drafts') &&
+     seed.days[15]?.publicationStatus==='PUBLICADO' &&
+     seed.days[15]?.specialExperience==='secret-day16-v74' &&
+     (content.days[15]?.publicationStatus!=='PUBLICADO' ||
+      content.days[15]?.specialExperience!=='secret-day16-v74' ||
+      !content.days[15]?.day16)){
+    content.days[15]=clone(seed.days[15]);
+    putJSON(CONFIG_KEY,content);
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

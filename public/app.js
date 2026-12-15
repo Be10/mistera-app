@@ -630,7 +630,16 @@ function openHouse(day){
   const privateDay13=privateDrafts && day===13 && record?.specialExperience==='secret-day13-v66';
   const privateDay14=privateDrafts && day===14 && record?.specialExperience==='secret-day14-v69';
   const privateDay15=privateDrafts && day===15 && record?.specialExperience==='nessa-birthday-day15-v71';
-  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !(privateDrafts && MISTERA_TEST_MODE)){
+  // V76: rely on the compiled private TEST seed, never stale local/editor/cloud drafts.
+  const privateDay16=privateDrafts && day===16 &&
+    typeof window.MisteraDay16?.mount==='function' &&
+    window.MisteraSurprises?.getSeed?.(16)?.specialExperience==='secret-day16-v74';
+  // V77: recipient devices may still hold a stale local Day16 draft; trust only the approved release seed.
+  const publishedDay16=day===16 &&
+    window.MisteraSurprises?.getSeed?.(16)?.publicationStatus==='PUBLICADO' &&
+    window.MisteraSurprises?.getSeed?.(16)?.specialExperience==='secret-day16-v74' &&
+    typeof window.MisteraDay16?.mount==='function';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');

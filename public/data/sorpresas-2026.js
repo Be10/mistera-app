@@ -875,54 +875,51 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 16,
       "date": "2026-12-16",
       "unlockAt": "2026-12-16T00:00:00-05:00",
-      "title": "Arma nuestra siguiente aventura",
-      "description": "Rompecabezas de la portada de Avengers: Doomsday; al completarlo se revelan las entradas ya compradas.",
+      "title": "Una sorpresita para mi pollita 💝🐣",
+      "description": "Búsqueda romántica de un regalo físico mediante acertijo y dos pistas opcionales, sin revelar la identidad del regalo.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "PUZZLE_CINE",
-      "minigameType": "puzzle",
+      "experienceType": "BUSQUEDA_REGALO",
+      "minigameType": "hints",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "portada autorizada",
-        "entradas reales"
-      ],
+      "editorNotes": "Día 16 aprobado expresamente para PRD el 14/12/2026. Experiencia V74 y corrección de renderizado V76 validadas en TEST. Publicación V77.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "puzzle",
-          "title": "Reconstruye la película",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "pieces": 9,
-          "mediaLabel": "Portada autorizada pendiente",
-          "id": "d16-01"
-        },
-        {
-          "type": "tickets",
-          "title": "¡Nos vamos al cine!",
-          "body": "Entradas ya compradas para Avengers: Doomsday el 16 de diciembre.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "d16-01",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "date": "2026-12-16",
-          "status": "ENTRADAS_COMPRADAS",
-          "mediaLabel": "Entradas reales pendientes de adjuntar",
-          "id": "d16-02"
+          "id": "d16-discovery",
+          "type": "physical",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day16-v74",
+      "day16": {
+        "intro": [
+          "Mi pollita hermosa 💝🐣✨",
+          "Hoy tengo un detallito escondido especialmente para ti. 🤭💕",
+          "¿Estás lista para descubrir dónde se encuentra tu sorpresita? 🥰"
+        ],
+        "search": [
+          "En un rinconcito de nuestra sala-comedor,\ndescansa una luz sin su resplandor. ✨",
+          "No hace falta que la hagas brillar,\nmuy cerquita tu regalo vas a encontrar. 💕"
+        ],
+        "hints": [
+          "«Busca en nuestro comedor, mi pollita. 🤭💕»",
+          "«Mira justo detrás de la vela del comedor. 🕯️💝»"
+        ],
+        "final": [
+          "¡Lo encontraste mi pollita! 🥹💝",
+          "Escogí este pequeño detallito pensando en endulzarte con amorcito, con muchísimo cariño y con ganas de sacarte otra sonrisita, que me encanta. 🥰💕",
+          "¡Te amo muchísimo! ❤️🐣"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔎💝",
+          "hint": "Una pistita 💡",
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 17,

@@ -976,37 +976,52 @@ window.MISTERA_SURPRISES_SEED = {
       "day": 18,
       "date": "2026-12-18",
       "unlockAt": "2026-12-18T00:00:00-05:00",
-      "title": "Tazas para dos en Navidad",
-      "description": "Tazas navideñas de pareja, idealmente con diseño de galletas de jengibre.",
+      "title": "Una nueva sorpresita para mi pollita 💝🐣",
+      "description": "Acertijo navideño con dos pistas opcionales y carta final. El contenido del regalo permanece secreto.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "REGALO_FISICO",
-      "minigameType": "none",
+      "experienceType": "BUSQUEDA_REGALO",
+      "minigameType": "hints",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "foto del regalo"
-      ],
+      "editorNotes": "Día 18: textos y flujo aprobados el 15/12/2026. Solo TEST privado, no PRD. Sin spoilers.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d18-discovery",
           "type": "physical",
-          "title": "Nuestros chocolatitos navideños",
-          "body": "Preferencia: diseños de galletas de jengibre.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Tazas navideñas para pareja",
-          "mediaLabel": "Foto del regalo pendiente",
-          "id": "d18-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "secret-day18-v80",
+      "day18": {
+        "intro": [
+          "Mi pollita curiosita 💝🐣✨",
+          "Hoy hay otra pequeña sorpresita esperando por ti en nuestro nidito. 🤭🎄",
+          "¿Te animas a resolver un nuevo acertijo, mi amor? 🥰💕"
+        ],
+        "search": [
+          "Siempre que a casita llegamos,\nnos recibe en la sala, donde reposamos. 🎄✨",
+          "Descansa tranquilo con su decoración,\ny un secretito se esconde en su corazón. 💝"
+        ],
+        "hints": [
+          "«Busca en el recibidor de nuestra sala, mi pollita. 🤭💕»",
+          "«Mira justo en el centro de la coronita. 🎄💝»"
+        ],
+        "final": [
+          "¡Lo encontraste mi pollita! 🥹💝",
+          "Otro pequeñito detallito que escogí pensando en ti, con todo mi cariño y con muchas ganas de seguir sorprendiéndote cada día con cosas que te gustan. 🤭💕",
+          "Porque cada sonrisita tuya es un regalito hermoso para mi corazón. 🥰❤️",
+          "¡Te amo muchísimo mi esposita! ❤️🐣"
+        ],
+        "labels": {
+          "search": "Buscar mi sorpresita 🔎💝",
+          "hint": "Una pistita 💡",
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 19,

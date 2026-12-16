@@ -42,7 +42,7 @@ const approved={
 check(catalog.days.length===25,'25 exact calendar entries');
 check(catalog.days.every((d,i)=>d.day===i+1),'days ordered 01-25');
 check(catalog.days.slice(0,17).every(d=>d.publicationStatus==='PUBLICADO'),'01-17 remain published');
-check(catalog.days.slice(17).every(d=>d.publicationStatus==='BORRADOR'),'18-25 remain drafts');
+check(catalog.days.slice(18).every(d=>d.publicationStatus==='BORRADOR'),'19-25 remain drafts');
 check(d17.publicationStatus==='PUBLICADO','Day17 explicitly published');
 check(d17.unlockAt==='2026-12-17T00:00:00-05:00','Peru midnight unlock remains 17 December');
 check(d17.specialExperience==='secret-day17-v78','Day17 exact experience ID');
@@ -56,7 +56,7 @@ check((read('public/index.html').match(/day17=79/g)||[]).length===4,'Cache inval
 check(!read('public/mistera-day17.js').includes('innerHTML')&&!read('public/mistera-day17.js').includes('<img'),'Day17 does not add unsafe HTML or gift images');
 check(read('public/mistera-day17.js').includes('m16-root m17-root'),'Day17 shares existing card visual classes without edits');
 const history=data('scripts/published-history.json').days;
-check([16,17].some(n=>JSON.stringify(history)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History is 01-16 before Wrangler or 01-17 after Wrangler');
+check([17,18].some(n=>JSON.stringify(history)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History is 01-16 before Wrangler or 01-17 after Wrangler');
 
 function makeNode(tag){
  return {tagName:tag.toUpperCase(),className:'',id:'',children:[],textContent:'',hidden:false,disabled:false,
@@ -177,7 +177,7 @@ if(process.argv.some(x=>x.startsWith('--verify-'))){
  const c=data(prefix+'content/sorpresas-2026.json');
  check(c.days.length===25,'Recipient catalog still has 25 entries');
  check(c.days.slice(0,17).every(x=>x.publicationStatus==='PUBLICADO'),'Recipient days 01-17 published');
- check(c.days.slice(17).every(x=>x.publicationStatus==='BORRADOR'),'Future days 18-25 remain private');
+ check(c.days.slice(18).every(x=>x.publicationStatus==='BORRADOR'),'Future days 19-25 remain private');
  check(c.days[16].specialExperience==='secret-day17-v78','Published Day17 marker retained');
  equals(c.days[16].day17,approved,'Published Day17 approved texts retained exactly');
  check(fs.existsSync(path.join(rootDir,prefix+'mistera-day17.js')),'Recipient bundle includes Day17 module');
@@ -192,8 +192,8 @@ if(process.argv.some(x=>x.startsWith('--verify-'))){
  if(!privateTest){
    check(!html.includes('mistera-test-drafts')&&!html.includes('surprise-drafts.js'),'No editor or private TEST in recipient package');
    check(!fs.existsSync(path.join(rootDir,prefix+'editor')),'Editor absent from recipient package');
-   check(c.days.slice(17).every(x=>!x.specialExperience&&x.blocks.length===0),'No future private text released');
-   for(let i=18;i<=25;i++)check(!fs.existsSync(path.join(rootDir,prefix+`assets/sorpresas/dia-${String(i).padStart(2,'0')}`)),`Future gift ${i} assets not included`);
+   check(c.days.slice(18).every(x=>!x.specialExperience&&x.blocks.length===0),'No future private text released');
+   for(let i=19;i<=25;i++)check(!fs.existsSync(path.join(rootDir,prefix+`assets/sorpresas/dia-${String(i).padStart(2,'0')}`)),`Future gift ${i} assets not included`);
  }
  if(stage==='prd'){
    check(app.includes('const MISTERA_TEST_MODE = false;'),'PRD cannot simulate date');
@@ -213,7 +213,7 @@ if(process.argv.some(x=>x.startsWith('--verify-'))){
 // Frozen source days and modules (including Day16 original CSS used by Day17).
 const frozenDayHash={"1": "45d40116413b08706538d9e1bb14d18de08abfc5c93038ce65dc81cc27d10a45", "10": "6291e98c6dbafe663e020b3378ba3c1e13bfed2d14604c9cc20f5a8a329a7dec", "11": "88d5c80c848e2ece955076b4bec48a9d184d21c93bd0b87c5a96dfba6648ba03", "12": "f7c437ca83b3df107d2710ddebb542c3d24fd87211e2eeab475aad9ceb088002", "13": "889b752ffc33c9c47ebfa8b7a25410271ad46d542207547d3ad2d9fe5eb44dd5", "14": "e69ebc1d86ea0d11d9f0d7f052702f79912e46d136dff06abf5edc8e00ef9f08", "15": "73ac2e891715bf7da77f5602e4fb379cfcf05d9d133bd9431afc213ead12550f", "16": "e6a3bddc05537797a6e86cf8c7a0f2efd10d4da911b66d8a361e85c1f3e61111", "18": "b05aa9dbbdf29119156a4ce001edaa350d041622a3edf8f3589912c520ee9672", "19": "a62fc305640f593ac6e9548206a5e481550cb91270260d29a20aa5a421042ba3", "2": "ad1a63da6e775c7e267d7ab7d74954dbffa2ebfd4fa82981bf5d6c7cdbba54b6", "20": "e986b790d2f2b6596fdb7ac372e971220d9b855a80702e40739dee89c3437dc9", "21": "5a543a46edd8f7d10f38c2e7abe0de0b3c3e32347b2e4655d80a062dbf8d1589", "22": "fded97333d550e9a65d7a7628e539903f2aa46733ab640cdb15a51d31cc60a66", "23": "5ffff713b3d101b870012b7406a1b74c2fbe7548de399a8ea174915b923faab1", "24": "93094af8a06f6e5041f1d5d953dfa0f9db6fab1c1d825dd49d8402716c296425", "25": "e5ffa87a68ee5dd621da166d4f0ed04a607a1f0f246fed231fdbd91fd46a2cc5", "3": "bf9a088440d207c1f6d6f11469eac2e2de01a7684f23d6ce76ee8c85ac1e1928", "4": "27c3d0b33a8c37ca533bb5b7493f332af8418808d62f31a584a83449882aab88", "5": "368d7e19a10a12a27bb0f2dc3b289c6f7c50982bdc697504cc7ffcc61fad8e42", "6": "aa3fafa4e6d2ac53d5140db027ff41a2697556c3f48c7da98b1a3fc22afd2f05", "7": "ed8f8c2a01133d932dec94171e0b59d14ca86d740446836b4b04a375b684327a", "8": "26858c2712d2dc5d50702d09e92d6ea26b83748fd801790d8306cad8e12d7447", "9": "aa1765f3c53360118fa9d14a9e12d946c281ae9ea99c5d1d692dc10bbf83cde4"};
 for(const day of catalog.days){
- if(day.day===17)continue;
+ if(day.day===17||day.day===18)continue;
  const hash=crypto.createHash('sha256').update(JSON.stringify(day)).digest('hex');
  // JSON.stringify in Node preserves the same property order; hashes are computed from that order.
  check(hash===frozenDayHash[String(day.day)],`Unchanged editorial Day ${day.day}`);
@@ -245,7 +245,7 @@ function testRealStore(privateTest){
  check(st.get(17).publicationStatus==='PUBLICADO','Old D17 promoted to PUBLICADO');
  check(JSON.stringify(st.list().filter(d=>d.day!==17))===savedOthers,'No other gifts changed by promotion');
  check(st.get(16).publicationStatus==='PUBLICADO','Approved Day16 intact');
- check(st.get(18).publicationStatus==='BORRADOR','Day18 unchanged');
+ check(st.get(18).publicationStatus==='PUBLICADO','Day18 publication remains intact');
 }
 testRealStore(false);testRealStore(true);
 // An old D17 already migrated in TEST, with correct texts but BORRADOR status, also upgrades.

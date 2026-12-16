@@ -347,6 +347,54 @@ if (!privateTest && !approved.has(17)) {
   if(store.includes('secret-day17-v78')||store.includes('day17?.hints'))fail('V78: migración privada en paquete público');
   write(storePath,store);
 }
+// V81: Day18 is released only after the explicit PUBLICADO flag; if an editor
+// turns it back into a draft, fail closed by stripping its executable routing.
+if(!privateTest && !approved.has(18)){
+  const scriptPath=path.join(target,'mistera-day18.js');
+  if(!exists(scriptPath))fail('V81: source Day18 module absent');
+  fs.rmSync(scriptPath,{force:true});
+  const htmlTag='  <script src="mistera-day18.js?v=81" defer></script>\n';
+  if(!html.includes(htmlTag))fail('V81: Day18 HTML import not found');
+  html=html.replace(htmlTag,'').replaceAll('&amp;day18=81','');
+  const appPath=path.join(target,'app.js');
+  let app=read(appPath);
+  const gateA=app.indexOf('  // V80: Day18 is accessible only');
+  const gateB=app.indexOf('  if(record?.publicationStatus',gateA);
+  if(gateA<0||gateB<gateA)fail('V81: house gate not found');
+  app=app.slice(0,gateA)+app.slice(gateB);
+  const guard=' && !privateDay18 && !publishedDay18 && !(privateDrafts && MISTERA_TEST_MODE)';
+  if(!app.includes(guard))fail('V81: house guard changed');
+  app=app.replace(guard,' && !(privateDrafts && MISTERA_TEST_MODE)');
+  if(/MisteraDay18|privateDay18|publishedDay18|secret-day18-v80/.test(app))fail('V81: Day18 leaked from public app');
+  write(appPath,app);
+  const routerPath=path.join(target,'surprises-experience.js');
+  let router=read(routerPath);
+  const start=router.indexOf('    // V80: the Day18 approved copy');
+  const finish=router.indexOf('    const d=(privateDay18Test || publishedDay18)',start);
+  if(start<0||finish<start)fail('V81: router gate not found');
+  router=router.slice(0,start)+router.slice(finish);
+  const local='    const d=(privateDay18Test || publishedDay18) ? S.getSeed(18) : ';
+  if(!router.includes(local))fail('V81: router seed path changed');
+  router=router.replace(local,'    const d=');
+  const rg=' && !privateDay18Test && !publishedDay18){';
+  if(!router.includes(rg))fail('V81: router access check changed');
+  router=router.replace(rg,'){');
+  const routeA=router.indexOf("    if(day===18 && d.specialExperience==='secret-day18-v80'");
+  const routeB=router.indexOf('    if(!d.blocks.length',routeA);
+  if(routeA<0||routeB<routeA)fail('V81: router mount branch not found');
+  router=router.slice(0,routeA)+router.slice(routeB);
+  router=router.replace('window.MisteraDay18?.stop?.();','');
+  if(/MisteraDay18|privateDay18Test|publishedDay18|secret-day18-v80/.test(router))fail('V81: Day18 leaked from public router');
+  write(routerPath,router);
+  const storePath=path.join(target,'surprises-store.js');
+  let store=read(storePath);
+  const ms=store.indexOf('  // V81: on the approved PRD');
+  const me=store.indexOf('  let progress=getJSON(PROGRESS_KEY)||{};',ms);
+  if(ms<0||me<ms)fail('V81: store migration not found');
+  store=store.slice(0,ms)+store.slice(me);
+  if(store.includes('secret-day18-v80'))fail('V81: Day18 leaked from public store');
+  write(storePath,store);
+}
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');

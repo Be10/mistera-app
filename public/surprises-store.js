@@ -213,6 +213,18 @@
     content.days[16]=clone(seed.days[16]);
     putJSON(CONFIG_KEY,content);
   }
+  // V81: on the approved PRD or private TEST, repair only stale Day18 editorial content.
+  // Never modify Day01-17 records, any progress receipt, or the D1 identity.
+  if(seed.days[17]?.specialExperience==='secret-day18-v80' &&
+     (seed.days[17]?.publicationStatus==='PUBLICADO' ||
+       (document.documentElement.classList.contains('mistera-test-drafts') &&
+        seed.days[17]?.publicationStatus==='BORRADOR')) &&
+     (content.days[17]?.publicationStatus!==seed.days[17].publicationStatus ||
+      content.days[17]?.specialExperience!=='secret-day18-v80' ||
+      JSON.stringify(content.days[17]?.day18)!==JSON.stringify(seed.days[17].day18))){
+    content.days[17]=clone(seed.days[17]);
+    putJSON(CONFIG_KEY,content);
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

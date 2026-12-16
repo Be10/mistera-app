@@ -647,7 +647,17 @@ function openHouse(day){
     window.MisteraSurprises?.getSeed?.(17)?.publicationStatus==='PUBLICADO' &&
     window.MisteraSurprises?.getSeed?.(17)?.specialExperience==='secret-day17-v78' &&
     typeof window.MisteraDay17?.mount==='function';
-  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !privateDay17 && !publishedDay17 && !(privateDrafts && MISTERA_TEST_MODE)){
+  // V80: Day18 is accessible only in the PIN-protected TEST drafts bundle.
+  // Use the bundled seed so old cloud/browser editor entries cannot replace the approved experience.
+  const privateDay18=privateDrafts && day===18 &&
+    typeof window.MisteraDay18?.mount==='function' &&
+    window.MisteraSurprises?.getSeed?.(18)?.specialExperience==='secret-day18-v80' &&
+    window.MisteraSurprises?.getSeed?.(18)?.publicationStatus==='BORRADOR';
+  const publishedDay18=day===18 &&
+    window.MisteraSurprises?.getSeed?.(18)?.publicationStatus==='PUBLICADO' &&
+    window.MisteraSurprises?.getSeed?.(18)?.specialExperience==='secret-day18-v80' &&
+    typeof window.MisteraDay18?.mount==='function';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !privateDay17 && !publishedDay17 && !privateDay18 && !publishedDay18 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');

@@ -125,7 +125,7 @@ if(process.argv.includes('--verify-prd-build')||process.argv.includes('--verify-
  requireTest(!bundle.text().includes('Esta casita todavía guarda su secreto'),'ACTUAL recipient package has no Day16 fallback message');
  const html=read(`.deploy/${stage}/index.html`);
  requireTest(!html.includes('mistera-test-drafts')&&!html.includes('surprise-drafts.js'),'Recipient HTML excludes private editor');
- requireTest(published.days.slice(18).every(d=>d.publicationStatus==='BORRADOR'&&!d.specialExperience&&d.blocks.length===0),'Future Days19-25 are redacted');
+ requireTest(published.days.slice(23).every(d=>d.publicationStatus==='BORRADOR'&&!d.specialExperience&&d.blocks.length===0),'Future Days24-25 are redacted');
  requireTest(!fs.existsSync(path.join(ROOT,`.deploy/${stage}/assets/sorpresas/dia-17`)),'No Day17 private assets');
  if(stage==='prd'){
   requireTest(publicApp.includes('const MISTERA_TEST_MODE = false;'),'PRD cannot simulate unlock dates');

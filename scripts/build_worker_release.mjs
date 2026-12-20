@@ -92,6 +92,12 @@ const days = config.days || [];
 if (days.length !== 25 || days.some((d, i) => d.day !== i + 1))
   fail('Calendario incorrecto: deben existir exactamente los dias 01-25 en orden.');
 const approved = new Set(days.filter((d) => d.publicationStatus === 'PUBLICADO').map((d) => d.day));
+// V83: the five cards are an indivisible, explicitly approved PRD release.
+// Never expose only a subset or partially promote a group.
+const APPROVED_CARDS=[19,20,21,22,23];
+const promotedCards=APPROVED_CARDS.every(d=>approved.has(d));
+if(!promotedCards && APPROVED_CARDS.some(d=>approved.has(d)))
+  fail('V83: partial publication of Days19-23 is forbidden.');
 if (!approved.has(1) || !approved.has(2)) fail('Los dias 01 y 02 aprobados deben permanecer PUBLICADO.');
 const historyFile = path.join(ROOT, 'scripts', 'published-history.json');
 const history = exists(historyFile) ? json(historyFile) : { days: [1, 2] };
@@ -393,6 +399,42 @@ if(!privateTest && !approved.has(18)){
   if(ms<0||me<ms)fail('V81: store migration not found');
   store=store.slice(0,ms)+store.slice(me);
   if(store.includes('secret-day18-v80'))fail('V81: Day18 leaked from public store');
+  write(storePath,store);
+}
+// V82: unpublished Days19–23 must never appear in either public build.
+// Restore the precise V81 production-facing code; fail closed on unexpected changes.
+if(!privateTest && !promotedCards){
+  const moduleName='mistera-simple-gifts-v82.js';
+  if(!exists(path.join(target,moduleName)))fail('V82: missing source module');
+  fs.rmSync(path.join(target,moduleName),{force:true});
+  const tag='  <script src="mistera-simple-gifts-v82.js?v=82" defer></script>\n';
+  if(!html.includes(tag)||!html.includes('&amp;days19to23=82'))fail('V82: expected HTML markers absent');
+  html=html.replace(tag,'').replaceAll('&amp;days19to23=82','');
+  const appPath=path.join(target,'app.js');
+  let app=read(appPath);
+  const houseGate="  // V82: only PIN-protected TEST drafts may open the five approved one-card drafts.\n  // Never use a stale local/editor record to authorize or show these gifts.\n  const privateDay19to23=privateDrafts && day>=19 && day<=23 &&\n    typeof window.MisteraSimpleGiftsV82?.mount==='function' &&\n    window.MisteraSurprises?.getSeed?.(day)?.publicationStatus==='BORRADOR' &&\n    window.MisteraSurprises?.getSeed?.(day)?.specialExperience==='simple-gift-days19-23-v82';\n";
+  if(!app.includes(houseGate)||!app.includes(' && !privateDay19to23 && !(privateDrafts && MISTERA_TEST_MODE)'))
+    fail('V82: house gate not safe to remove');
+  app=app.replace(houseGate,'').replace(' && !privateDay19to23 && !(privateDrafts && MISTERA_TEST_MODE)',
+                                    ' && !(privateDrafts && MISTERA_TEST_MODE)');
+  if(/privateDay19to23|MisteraSimpleGiftsV82|simple-gift-days19-23-v82/.test(app))fail('V82: app leak');
+  write(appPath,app);
+  const routerPath=path.join(target,'surprises-experience.js');
+  let router=read(routerPath);
+  if(!router.includes("    // V82: five simple experiences are available only in the verified private TEST build.\n    const privateDay19to23=day>=19 && day<=23 &&\n      document.documentElement.classList.contains('mistera-test-drafts') &&\n      S.getSeed?.(day)?.publicationStatus==='BORRADOR' &&\n      S.getSeed?.(day)?.specialExperience==='simple-gift-days19-23-v82' &&\n      typeof window.MisteraSimpleGiftsV82?.mount==='function';\n")||!router.includes("    if(day>=19 && day<=23 && d.specialExperience==='simple-gift-days19-23-v82' &&\n        window.MisteraSimpleGiftsV82 && (current.preview || privateDay19to23)){\n      host.append(wrap);\n      window.MisteraSimpleGiftsV82.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});\n      return;\n    }\n"))fail('V82: router changed');
+  router=router.replace("    // V82: five simple experiences are available only in the verified private TEST build.\n    const privateDay19to23=day>=19 && day<=23 &&\n      document.documentElement.classList.contains('mistera-test-drafts') &&\n      S.getSeed?.(day)?.publicationStatus==='BORRADOR' &&\n      S.getSeed?.(day)?.specialExperience==='simple-gift-days19-23-v82' &&\n      typeof window.MisteraSimpleGiftsV82?.mount==='function';\n",'')
+    .replace('    const d=privateDay19to23 ? S.getSeed(day) : (privateDay18Test || publishedDay18)',
+             '    const d=(privateDay18Test || publishedDay18)')
+    .replace(' && !privateDay19to23){','){')
+    .replace("    if(day>=19 && day<=23 && d.specialExperience==='simple-gift-days19-23-v82' &&\n        window.MisteraSimpleGiftsV82 && (current.preview || privateDay19to23)){\n      host.append(wrap);\n      window.MisteraSimpleGiftsV82.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});\n      return;\n    }\n",'')
+    .replace('window.MisteraSimpleGiftsV82?.stop?.();','');
+  if(/privateDay19to23|MisteraSimpleGiftsV82|simple-gift-days19-23-v82/.test(router))fail('V82: router leak');
+  write(routerPath,router);
+  const storePath=path.join(target,'surprises-store.js');
+  let store=read(storePath);
+  if(!store.includes("  // V82: update only five approved card drafts on PIN-protected TEST.\n  // This runs on a per-record diff and never resets progress, D1 or Day01–18.\n  if(document.documentElement.classList.contains('mistera-test-drafts')){\n    let updatedV82=false;\n    for(let i=18;i<=22;i++){\n      const reference=seed.days[i];\n      if(reference?.publicationStatus!=='BORRADOR' ||\n         reference?.specialExperience!=='simple-gift-days19-23-v82') continue;\n      if(content.days[i]?.specialExperience!==reference.specialExperience ||\n         content.days[i]?.publicationStatus!==reference.publicationStatus ||\n         JSON.stringify(content.days[i]?.simpleGift)!==JSON.stringify(reference.simpleGift)){\n        content.days[i]=clone(reference);\n        updatedV82=true;\n      }\n    }\n    if(updatedV82)putJSON(CONFIG_KEY,content);\n  }\n"))fail('V82: store changed');
+  store=store.replace("  // V82: update only five approved card drafts on PIN-protected TEST.\n  // This runs on a per-record diff and never resets progress, D1 or Day01–18.\n  if(document.documentElement.classList.contains('mistera-test-drafts')){\n    let updatedV82=false;\n    for(let i=18;i<=22;i++){\n      const reference=seed.days[i];\n      if(reference?.publicationStatus!=='BORRADOR' ||\n         reference?.specialExperience!=='simple-gift-days19-23-v82') continue;\n      if(content.days[i]?.specialExperience!==reference.specialExperience ||\n         content.days[i]?.publicationStatus!==reference.publicationStatus ||\n         JSON.stringify(content.days[i]?.simpleGift)!==JSON.stringify(reference.simpleGift)){\n        content.days[i]=clone(reference);\n        updatedV82=true;\n      }\n    }\n    if(updatedV82)putJSON(CONFIG_KEY,content);\n  }\n",'');
+  if(/simple-gift-days19-23-v82|updatedV82/.test(store))fail('V82: store leak');
   write(storePath,store);
 }
 if (privateTest) {

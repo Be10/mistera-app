@@ -24,11 +24,13 @@ const seed=JSON.parse(read('public/data/sorpresas-2026.js').split(' = ')[1].repl
 const d=src.days[14];
 assertJSON(src,seed,'Catalog JSON and JS are equivalent');
 eq(src.days.map(d=>d.day),Array.from({length:25},(_,i)=>i+1),'Day order');
-eq(src.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:18},(_,i)=>i+1),'Exactly Days01-18 published');
-ok(src.days.slice(18).every(x=>x.publicationStatus==='BORRADOR'),'Days19-25 remain unpublished');
+eq(src.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:23},(_,i)=>i+1),'Exactly Days01-23 published');
+ok(src.days.slice(23).every(x=>x.publicationStatus==='BORRADOR'),'Days24-25 remain unpublished');
 const history=JSON.parse(read('scripts/published-history.json')).days;
-ok([17,18].some(n=>JSON.stringify(history)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History contains Days01-16 predeploy or Days01-17 postdeploy');
-for(const [i,h] of Object.entries(BASELINE))if(Number(i)!==16 && Number(i)!==17 && Number(i)!==18)ok(sha(JSON.stringify(src.days[Number(i)-1]))===h,'Unchanged Day '+i);
+ok(JSON.stringify(history)===JSON.stringify(Array.from({length:23},(_,i)=>i+1)),'History contains Days01-23');
+// Historical V77 snapshot pins original Days01-15 and Days24-25. Day18 is now officially
+// published (V81) and Days19-23 are the intentional V82 drafts: V81/V82 QA freeze all 01-18.
+for(const [i,h] of Object.entries(BASELINE))if(Number(i)!==16 && Number(i)!==17 && !(Number(i)>=18&&Number(i)<=23))ok(sha(JSON.stringify(src.days[Number(i)-1]))===h,'Unchanged Day '+i);
 for(const [f,h] of Object.entries(MODULES))ok(rawHash(f)===h,'Approved day JS/CSS untouched: '+f);
 ok(rawHash('wrangler.prd.jsonc')==='35b9bfc10b7728cc9737ad3d82b3e40416b41f2c2c3e3fcab34c4f5cc08a5d62','PRD D1 config and protected assets unchanged');
 ok(read('scripts/ci_build_prd.sh').includes('node scripts/qa_v77_prd_day16.mjs --verify-prd-build'),'PRD CI requires V77 release QA');
@@ -217,8 +219,8 @@ if(process.argv.includes('--verify-private-test-build')){
 if(process.argv.includes('--verify-public-test-build')||process.argv.includes('--verify-prd-build')){
  const p=process.argv.includes('--verify-prd-build')?'.deploy/prd':'.deploy/test';
  const data=JSON.parse(read(p+'/content/sorpresas-2026.json'));
- eq(data.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:18},(_,i)=>i+1),'Recipient bundle contains exactly Days01-18');
- for(let i=18;i<25;i++){
+ eq(data.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:23},(_,i)=>i+1),'Recipient bundle contains exactly Days01-23');
+ for(let i=23;i<25;i++){
   const x=data.days[i];ok(x.publicationStatus==='BORRADOR'&&!x.specialExperience&&!x.day15&&!x.day16&&!x.blocks.length,`Day${i+1} redacted`);
  }
  const seed=JSON.parse(read(p+'/data/sorpresas-2026.js').split(' = ')[1].replace(/;\s*$/,''));
@@ -260,7 +262,7 @@ ok(d16.specialExperience==='secret-day16-v74'&&d16.publicationStatus==='PUBLICAD
 ok(d16.unlockAt==='2026-12-16T00:00:00-05:00'&&d16.audioBehavior==='inherit','D16 unlock and global audio preserved');
 ok(d16.blocks.length===1&&d16.blocks[0].id==='d16-discovery','D16 single logical block');
 ok(d16.mediaPending.length===0,'D16 no pictures or new media required');
-ok(src.days.slice(18).every(d=>d.publicationStatus==='BORRADOR'),'Later gifts unchanged and private');
+ok(src.days.slice(23).every(d=>d.publicationStatus==='BORRADOR'),'Later gifts unchanged and private');
 const day16Html=read('public/index.html');
 ok(day16Html.includes('mistera-day16.css?v=77')&&day16Html.includes('mistera-day16.js?v=77'),'D16 HTML references release V77');
 ok((day16Html.match(/day16=77/g)||[]).length===4,'D16 V77 cache keys on data, store, router and app correct');
@@ -422,7 +424,7 @@ if(process.argv.includes('--verify-public-test-build')||process.argv.includes('-
  ok(!releaseHtml.includes('mistera-test-drafts')&&!releaseHtml.includes('surprise-drafts.js'),'Public release has no drafts/editor code');
  const script=read(p+'/surprises-experience.js');
  ok(script.includes('window.MisteraDay16.mount')&&script.includes('publishedDay16'),'PRD Day16 render path present');
- const v17=JSON.stringify(release.days.slice(18));
+ const v17=JSON.stringify(release.days.slice(23));
  for(const secret of ['Un abracito azul','Una noche de luces navideñas','El osito, la pollita y Nessa','Un honguito acogedor'])
    ok(!v17.includes(secret),'Future-day unreleased metadata remains private');
 }

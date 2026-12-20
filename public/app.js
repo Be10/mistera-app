@@ -657,7 +657,18 @@ function openHouse(day){
     window.MisteraSurprises?.getSeed?.(18)?.publicationStatus==='PUBLICADO' &&
     window.MisteraSurprises?.getSeed?.(18)?.specialExperience==='secret-day18-v80' &&
     typeof window.MisteraDay18?.mount==='function';
-  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !privateDay17 && !publishedDay17 && !privateDay18 && !publishedDay18 && !(privateDrafts && MISTERA_TEST_MODE)){
+  // V82: only PIN-protected TEST drafts may open the five approved one-card drafts.
+  // Never use a stale local/editor record to authorize or show these gifts.
+  const privateDay19to23=privateDrafts && day>=19 && day<=23 &&
+    typeof window.MisteraSimpleGiftsV82?.mount==='function' &&
+    window.MisteraSurprises?.getSeed?.(day)?.publicationStatus==='BORRADOR' &&
+    window.MisteraSurprises?.getSeed?.(day)?.specialExperience==='simple-gift-days19-23-v82';
+  // V83: published card seed prevails over stale local/cloud drafts on recipient devices.
+  const publishedDay19to23=day>=19 && day<=23 &&
+    window.MisteraSurprises?.getSeed?.(day)?.publicationStatus==='PUBLICADO' &&
+    window.MisteraSurprises?.getSeed?.(day)?.specialExperience==='simple-gift-days19-23-v82' &&
+    typeof window.MisteraSimpleGiftsV82?.mount==='function';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !privateDay17 && !publishedDay17 && !privateDay18 && !publishedDay18 && !privateDay19to23 && !publishedDay19to23 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');

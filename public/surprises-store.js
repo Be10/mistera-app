@@ -225,6 +225,23 @@
     content.days[17]=clone(seed.days[17]);
     putJSON(CONFIG_KEY,content);
   }
+  // V83: synchronize only Days19-23 with their published or PIN-protected draft seed.
+  // Never alter progress, unrelated days, D1, or the owner's surprise contents.
+  let updatedV83=false;
+  for(let i=18;i<=22;i++){
+    const reference=seed.days[i];
+    const approved=reference?.publicationStatus==='PUBLICADO' ||
+      (document.documentElement.classList.contains('mistera-test-drafts') &&
+       reference?.publicationStatus==='BORRADOR');
+    if(!approved || reference?.specialExperience!=='simple-gift-days19-23-v82')continue;
+    if(content.days[i]?.specialExperience!==reference.specialExperience ||
+       content.days[i]?.publicationStatus!==reference.publicationStatus ||
+       JSON.stringify(content.days[i]?.simpleGift)!==JSON.stringify(reference.simpleGift)){
+      content.days[i]=clone(reference);
+      updatedV83=true;
+    }
+  }
+  if(updatedV83)putJSON(CONFIG_KEY,content);
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

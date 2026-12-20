@@ -1026,211 +1026,184 @@
       "day": 19,
       "date": "2026-12-19",
       "unlockAt": "2026-12-19T00:00:00-05:00",
-      "title": "Una noche de luces navideñas",
-      "description": "Vale romántico para salir juntos a disfrutar las luces y decoraciones navideñas.",
+      "title": "Una sorpresita para mi pollita 💝🐣",
+      "description": "Tarjeta romántica y confirmación de un regalo físico, sin revelar su identidad.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "VALE_EXPERIENCIA",
+      "experienceType": "REGALO_FISICO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
+      "editorNotes": "Aprobado para PRD el 20/12/2026; tarjeta V82 validada por el usuario en TEST; promocion V83.",
       "mediaPending": [],
       "blocks": [
         {
-          "type": "voucher",
-          "title": "Una cita entre luces navideñas",
-          "body": "Vale para salir juntos a disfrutar luces y decoraciones de Navidad.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "conditions": "Fecha por acordar juntos.",
-          "redeemable": true,
-          "id": "d19-01"
+          "id": "d19-discovery",
+          "type": "physical",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "simple-gift-days19-23-v82",
+      "simpleGift": {
+        "paragraphs": [
+          "Mi pollita linda 💝🐣✨",
+          "Hoy quiero sorprenderte con otro pequeño detallito que escogí con muchísimo amor para ti. 🤭💕",
+          "Ve a nuestra cocinita y busca en el colgador de secadores. Allí encontrarás una sorpresita colgadita, esperando por ti. 🎄💝",
+          "¡Te amo muchísimo, mi esposita preciosa! 🥰❤️"
+        ],
+        "labels": {
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 20,
       "date": "2026-12-20",
       "unlockAt": "2026-12-20T00:00:00-05:00",
-      "title": "El osito, la pollita y Nessa",
-      "description": "Historia navideña ilustrada con introducción y cuatro viñetas. Su música reemplaza temporalmente el ambiente global y se restaura al salir.",
+      "title": "Una sorpresita para mi pollita 💝🐣",
+      "description": "Tarjeta romántica y confirmación de un regalo físico, sin revelar su identidad.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "HISTORIA_ILUSTRADA",
+      "experienceType": "REGALO_FISICO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
-      "audioBehavior": "pause-ambient",
-      "editorNotes": "",
-      "mediaPending": [
-        "4 ilustraciones coherentes",
-        "música de la historia",
-        "narración opcional"
-      ],
+      "audioBehavior": "inherit",
+      "editorNotes": "Aprobado para PRD el 20/12/2026; tarjeta V82 validada por el usuario en TEST; promocion V83.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "story",
-          "title": "Una historia nuestra",
-          "body": "",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "dissolve",
-          "effect": "soft",
-          "audioBehavior": "pause-ambient",
-          "intro": "Había una vez, en una Navidad nevada…",
-          "scenes": [
-            {
-              "id": "s1",
-              "title": "El osito en la nieve",
-              "description": "Un osito marroncito, fluffy, con lentes y ojos pequeños, está solo, abandonado, triste y tiene mucho frío.",
-              "image": "",
-              "narration": ""
-            },
-            {
-              "id": "s2",
-              "title": "Una pollita se acerca",
-              "description": "Una pollita pequeña, fluffy, de ojos grandes y mejillas sonrojadas, coloca su alita en la espalda del osito para animarlo.",
-              "image": "",
-              "narration": ""
-            },
-            {
-              "id": "s3",
-              "title": "Un encuentro con Nessa",
-              "description": "Caminan de la mano y encuentran a Nessa, triste y con lágrimas, abandonada en una caja de zapatos en la calle.",
-              "image": "",
-              "narration": ""
-            },
-            {
-              "id": "s4",
-              "title": "Nuestro pequeño hogar",
-              "description": "Bajo un árbol navideño, osito, pollita y Nessa gordita y fluffy se abrazan felices.",
-              "image": "",
-              "narration": ""
-            }
-          ],
-          "music": "",
-          "mediaLabel": "Faltan las cuatro ilustraciones y música autorizada",
-          "id": "d20-01"
+          "id": "d20-discovery",
+          "type": "physical",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "simple-gift-days19-23-v82",
+      "simpleGift": {
+        "paragraphs": [
+          "Mi pollinita preciosa 💝🐣✨",
+          "Nuestro arbolito de Navidad tiene otra pequeña sorpresita esperando por ti. 🤭🎄💕",
+          "Acércate a nuestro arbolito y busca justo debajo de él. Allí encontrarás un regalito que escogí con muchísimo cariño para ti. 🥰💝",
+          "¡Me encanta consentirte y verte sonreír, mi esposita hermosa! Te amo muchísimo. ❤️🐣"
+        ],
+        "labels": {
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 21,
       "date": "2026-12-21",
       "unlockAt": "2026-12-21T00:00:00-05:00",
-      "title": "Un honguito acogedor",
-      "description": "Posible quemador de vela de cerámica en forma de honguito rojo o naranja.",
-      "planningStatus": "PROPUESTA",
-      "publicationStatus": "BORRADOR",
+      "title": "Una sorpresita para mi pollita 💝🐣",
+      "description": "Tarjeta romántica y confirmación de un regalo físico, sin revelar su identidad.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
       "experienceType": "REGALO_FISICO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "regalo por confirmar"
-      ],
+      "editorNotes": "Aprobado para PRD el 20/12/2026; tarjeta V82 validada por el usuario en TEST; promocion V83.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d21-discovery",
           "type": "physical",
-          "title": "Un honguito de cerámica",
-          "body": "Color rojo o naranja; sin comprar.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Quemador de vela en forma de honguito",
-          "id": "d21-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "simple-gift-days19-23-v82",
+      "simpleGift": {
+        "paragraphs": [
+          "Mi pollita preciosa 💝🐣✨",
+          "Nuestro arbolito parece tener otro secretito esperando por ti. 🤭🎄💕",
+          "Hoy quiero regalarte otra pequeña alegría, porque me encanta consentirte y verte feliz, mi amorcito. 🥰💝",
+          "Acércate a nuestro arbolito y mira justo debajo de él. Allí encontrarás una sorpresita que dejé especialmente para ti. 🎁❤️",
+          "¡Te amo muchísimo mi esposita hermosa! 🐣💕"
+        ],
+        "labels": {
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 22,
       "date": "2026-12-22",
       "unlockAt": "2026-12-22T00:00:00-05:00",
-      "title": "Una casita de sorpresas",
-      "description": "Calendario Casita de TODOMODA entregado como un solo regalo: peluche Osito, libreta y vaso Osito.",
+      "title": "Una sorpresita para mi pollita 💝🐣",
+      "description": "Tarjeta romántica y confirmación de un regalo físico, sin revelar su identidad.",
       "planningStatus": "DEFINIDO",
-      "publicationStatus": "BORRADOR",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
       "experienceType": "REGALO_FISICO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "foto del calendario completo"
-      ],
+      "editorNotes": "Aprobado para PRD el 20/12/2026; tarjeta V82 validada por el usuario en TEST; promocion V83.",
+      "mediaPending": [],
       "blocks": [
         {
+          "id": "d22-discovery",
           "type": "physical",
-          "title": "Calendario Casita de TODOMODA",
-          "body": "Un solo regalo que contiene: Peluche Osito, Libreta y Vaso Osito.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Calendario de Adviento Casita de TODOMODA",
-          "mediaLabel": "Foto del regalo completo pendiente",
-          "id": "d22-01"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "simple-gift-days19-23-v82",
+      "simpleGift": {
+        "paragraphs": [
+          "Mi pollita bonita 💝🐣✨",
+          "¡Ya falta muy poquito para Navidad, mi amor! 🥹🎄💕",
+          "Y todavía tengo algunos pequeños detallitos preparados con muchísimo cariño para ti. 🤭💝",
+          "Hoy encontrarás otra sorpresita justo debajo de nuestro arbolito de Navidad. Ve a buscarla, mi pollita, que está esperando por ti. 🎁❤️",
+          "¡Te amo muchísimo, mi esposita preciosa! Me encanta llenarte de sonrisitas. 🥰🐣💕"
+        ],
+        "labels": {
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 23,
       "date": "2026-12-23",
       "unlockAt": "2026-12-23T00:00:00-05:00",
-      "title": "Un miniálbum de nosotros",
-      "description": "Posible miniálbum de recuerdos y fotografías especiales; aún sin definir.",
-      "planningStatus": "PROPUESTA",
-      "publicationStatus": "BORRADOR",
+      "title": "Una sorpresita para mi pollita 💝🐣",
+      "description": "Tarjeta romántica y confirmación de un regalo físico, sin revelar su identidad.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
-      "experienceType": "ALBUM_PENDIENTE",
+      "experienceType": "REGALO_FISICO",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "fotografías",
-        "formato"
-      ],
+      "editorNotes": "Aprobado para PRD el 20/12/2026; tarjeta V82 validada por el usuario en TEST; promocion V83.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "gallery",
-          "title": "Un álbum chiquito con grandes recuerdos",
-          "body": "Faltan por seleccionar fotografías, diseño y formato.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "images": [],
-          "id": "d23-01"
+          "id": "d23-discovery",
+          "type": "physical",
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "simple-gift-days19-23-v82",
+      "simpleGift": {
+        "paragraphs": [
+          "Mi pollinita hermosa 💝🐣✨",
+          "¡Ya estamos a un pasito de Nochebuena, mi amorcito! 🥹🎄💕",
+          "Nuestro arbolito todavía guarda otro pequeño secretito para ti, que preparé con muchísimo amor y cariño. 🤭💝",
+          "Acércate y busca justo debajo de nuestro arbolito de Navidad. Allí encontrarás otra sorpresita esperando por mi pollita preciosa. 🎁❤️",
+          "¡Me haces tan feliz, mi esposita linda! Gracias por ser mi compañerita de vida. Te amo con todo mi corazón. 🥰🐣💕"
+        ],
+        "labels": {
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     },
     {
       "day": 24,

@@ -1,0 +1,32 @@
+{
+  "welcome": [
+    "**Mi pequeña pollita 💝🐣😊**",
+    "¿Pensaste que nuestra aventura navideña había terminado? 🤭🎄",
+    "Todavía queda algo muy especial para ti, pero antes de descubrirlo, quiero decirte unas palabritas desde mi corazón. 💝",
+    "**¿Me regalas unos minutitos? 🥹**"
+  ],
+  "search": [
+    "**¡Ahora sí, mi pollita! 🤭💝**",
+    "Tengo una última sorpresita para ti, está escondida en nuestra salita. ❤️🤭",
+    "¿Te animas a encontrar este último secretito de tu pollito? 💕"
+  ],
+  "hints": [
+    "«En los alrededores de nuestro arbolito de Navidad, se esconde un secreto. 🎄💞»",
+    "«Hay un lugarcito muy decorado que guarda más de un secretito. 🧸✨»",
+    "«Presta atención a nuestro nacimiento de ternurines. 💝🤭»"
+  ],
+  "final": [
+    "**¡Ahora sí mi pollinita! 🥹💝🐣**",
+    "Esta sí era la última sorpresita que había guardado para ti. 🎄😊",
+    "Quería terminar esta pequeña aventura regalándote una sonrisita más, pero sobre todo recordándote lo inmensamente feliz que me hace compartir mi vida contigo. ❤️",
+    "Gracias por ser tú. 🥹💕",
+    "**Y aunque nuestra aventura navideña haya llegado a su final, mis ganas de amarte, cuidarte y hacerte feliz no terminarán nunca.**",
+    "**¡Te amo muchísimo, mi esposita hermosa! Siempre juntitos, mi pollita. 🐣💝🐥**"
+  ],
+  "labels": {
+    "start": "Claro que sí 💓",
+    "gift": "Ver mi regalo 💝",
+    "hint": "Una pistita 💡",
+    "found": "¡Lo encontré! 💝"
+  }
+}

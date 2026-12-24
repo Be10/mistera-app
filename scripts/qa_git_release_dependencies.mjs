@@ -29,6 +29,21 @@ for (const ci of ['scripts/ci_build_test.sh','scripts/ci_build_prd.sh']) {
   const source=fs.readFileSync(ci,'utf8');
   for (const match of source.matchAll(/\bnode\s+(scripts\/[a-zA-Z0-9_./-]+\.mjs)\b/g)) required.add(match[1]);
 }
+// V91 source integrity relies on a manifest. Require it in Git itself, not
+// merely in the local OneDrive worktree, and require all files it enumerates.
+// This prevents GitHub Actions / Cloudflare from failing on an absent manifest
+// even when the older dependency scanner reports PASS.
+if (required.has('scripts/qa_v91_sync.mjs')) {
+  const manifestFile='scripts/qa_v91_manifest.json';
+  required.add(manifestFile);
+  if (fs.existsSync(manifestFile)) {
+    const manifest=JSON.parse(fs.readFileSync(manifestFile,'utf8'));
+    if (!manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files)) {
+      throw new Error('STOP: V91 manifest does not define source file hashes.');
+    }
+    for (const name of Object.keys(manifest.files)) required.add(name);
+  }
+}
 // Los QA suelen cargar datos con read('scripts/...') o read('public/...').
 // Esos ficheros son dependencias reales y deben estar en el commit.
 for (const file of Array.from(required)) {

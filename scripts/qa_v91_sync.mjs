@@ -13,7 +13,11 @@ for(const [name,expected] of Object.entries(manifest.files)){
   const filepath=path.resolve(root,name);
   assert.ok(filepath.startsWith(root+path.sep),`Path unsafe: ${name}`);
   assert.ok(fs.existsSync(filepath),`Missing V91 file in OneDrive: ${name}`);
-  const actual=crypto.createHash('sha256').update(fs.readFileSync(filepath)).digest('hex');
+  // Canonical LF comparison is read-only and cross-platform. CRLF vs LF is
+  // harmless; every other changed byte still mismatches the approved SHA-256.
+  const bytes=fs.readFileSync(filepath);
+  const canonical=Buffer.from(bytes.toString('utf8').replace(/\r\n/g,'\n'),'utf8');
+  const actual=crypto.createHash('sha256').update(canonical).digest('hex');
   assert.equal(actual,expected,`OneDrive sync or version mismatch: ${name}`); checks++;
 }
 const c=JSON.parse(fs.readFileSync(path.join(root,'public/content/sorpresas-2026.json'),'utf8'));

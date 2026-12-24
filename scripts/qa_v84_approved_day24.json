@@ -1,0 +1,56 @@
+{
+  "welcome": [
+    "**Mi pollita de mi corazón 💝🐣✨**",
+    "¡Llegamos a la última casita de Navidad!",
+    "Me hace feliz que hayamos podido compartir pequeñas sorpresas, algunos juegos, recuerdos y muchísimos momentos, todo lo preparé con todo mi amor para ti.",
+    "Pero antes de descubrir tu último regalito, quiero recordarte tres cositas muy especiales.",
+    "**¿Me acompañas una última vez? 💖🥹**"
+  ],
+  "messages": [
+    {
+      "title": "💕 Nuestro camino",
+      "body": "Cada casita, cada sorpresita y cada pequeño detalle tuvieron el mismo propósito: sacarte una sonrisita y hacerte sentir lo mucho que te amo. 💝🥹"
+    },
+    {
+      "title": "💝 Mi mayor regalo",
+      "body": "De todas las cosas bonitas que me ha han sido concedidas, la más hermosas ha sido encontrarte y poder llamarte mi esposita. 🐣💕"
+    },
+    {
+      "title": "🏡 Nuestro futuro",
+      "body": "Y aunque hoy llegaste a la última casita, todavía nos esperan muchísimas Navidades, aventuras y recuerdos por construir juntitos, mi amorcita. 🥰✨"
+    }
+  ],
+  "letter": [
+    "**Para mi pollita preciosa 💝🐣✨**",
+    "Quiero agradecerte por haber recorrido este pequeño mundo que preparé solo para ti. 🥹💕",
+    "Quizás algunas sorpresitas fueron pequeñitas, otras te hicieron recordar, algunas te llevaron a buscar por toda nuestra casita y otras simplemente estuvieron ahí, justo delante tuyo sin que lo notaras, esperando para sacarte una sonrisita.",
+    "Pero todas, absolutamente todas, tenían algo en común: estaban hechas con muchísimo amor para ti. 💓",
+    "Porque desde que llegaste a mi vida, hasta los días más sencillos se han vuelto especiales. Me encanta compartir nuestro nidito contigo, nuestras pequeñas aventuras, nuestras risitas, nuestros sueños y todos esos momentos que solamente tú y yo entendemos. 🥰",
+    "Y si hay algo que deseo más que nada para las próximas Navidades, es poder seguir celebrándolas a tu lado, abrazándote, cuidándote, consintiéndote y encontrando mil maneras nuevas de mostrarte cuánto te amo.",
+    "**Gracias por ser mi esposita, mi compañerita, mi mejor amiga y mi hogar.** 💝🥹",
+    "No importa cuántas casitas construya ni cuántas sorpresitas prepare: mi parte favorita de todas siempre será compartirlas contigo.",
+    "**¡Feliz Nochebuena, mi pollinita! 🎄❤️🐣**",
+    "Te amo con todo mi corazón.",
+    "**Tu pollito, que te adora muchísimo. 💕**"
+  ],
+  "gift": [
+    "**¡Todavía falta una cosita, mi pollita! 🤭💝**",
+    "No podía terminar nuestro recorrido de casitas en la villa navideña sin dejarte un último regalito. 🥰🎄",
+    "Acércate a nuestro arbolito de Navidad y busca justo debajo de él.",
+    "**Allí encontrarás tu regalito. 🎁❤️**"
+  ],
+  "final": [
+    "**¡Feliz Navidad, mi esposita preciosa! 🎄💝🐣**",
+    "Gracias por acompañarme en esta aventura tan especial.",
+    "**Te amo muchísimo mi pollinita. Hoy, mañana y todas las Navidades que la vida nos permita compartir juntitos. 🐣💝🐥**"
+  ],
+  "labels": {
+    "start": "Continuemos juntos 💝",
+    "letter": "Una cartita para ti 💌",
+    "envelope": "Abrir mi cartita 💌",
+    "continue": "Continuar",
+    "found": "¡Lo encontré! 💝",
+    "next": "Continuar",
+    "back": "Volver"
+  }
+}

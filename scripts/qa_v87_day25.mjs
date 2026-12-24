@@ -32,7 +32,7 @@ ok(!text('public/mistera-day25.js').includes('innerHTML')&&!text('public/mistera
 ok(!text('public/mistera-day25.js').includes('behind')&&!text('public/mistera-day25.js').includes('detrás'),'No hidden-location disclosure');
 ok(!text('public/mistera-day25.css').includes('tree-target')&&!/\b__misteraFireworks\b|startFinalCelebration\s*\(/.test(text('public/mistera-day25.js')),'No tree or fireworks changes');
 ok(!text('public/index.html').includes('video-day25.mp4'),'No premature video loading');
-ok(text('public/index.html').includes('mistera-day25.css?v=88')&&text('public/index.html').includes('mistera-day25.js?v=91'),'Versioned Day25 module');
+ok(text('public/index.html').includes('mistera-day25.css?v=88')&&text('public/index.html').includes('mistera-day25.js?v=96'),'Versioned Day25 module');
 
 // Simple DOM adapter for executing the ACTUAL source code, not duplicating state logic.
 function node(tag){
@@ -112,7 +112,9 @@ for(let n=0;n<4;n++){
  eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Approved final only after finding');
  ok(c.receipt('d25-found')?.found===true&&c.receipt('d25-discovery')?.found===true,'Day25 completed only on found');
  c.reenter();ok(c.videoStage(),'Completed TEST gift still reopens at video');
- c.tap(A.labels.gift);eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Completion remains accessible after video');
+ c.tap(A.labels.gift);eq(c.paragraphs(),A.search.map(x=>x.replaceAll('**','')),'Found gift reopens search after video');
+ eq(c.hints(),A.hints.slice(0,n),'Revealed hints persist after the gift is found');
+ c.tap(A.labels.found);eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Final remains accessible from preserved search');
  ok(c.others(),'Other-day progress never changed');
 }
 // V88: pre-existing test/legacy hint receipts cannot expose any hint at first entry.
@@ -142,6 +144,29 @@ for(let n=0;n<4;n++){
  ok(c.others(),'Other day progress remains unchanged when handling old hint records');
 }
 
+// V96: found status is a completion receipt, NOT a reason to erase search.
+// Already discovered gifts must show the exact text, preserved hints and
+// idempotent found action without changing their original completion timestamp.
+{
+ const original={found:true,at:1728000000000};
+ const c=harness({ready:true,progress:{'7':{'d07-found':true},'25':{
+  'd25-video-entered':true,'d25-video-watched':{ended:true},
+  'd25-search-entered':true,'d25-found':original,'d25-discovery':original,
+  'd25-hint-v88-1':{at:1},'d25-hint-v88-2':{at:2}
+ }}});
+ c.mount();ok(c.videoStage(),'Completed gift video remains the first screen');
+ c.tap(A.labels.gift);
+ eq(c.paragraphs(),A.search.map(x=>x.replaceAll('**','')),'Completed gift still has approved search card');
+ eq(c.hints(),A.hints.slice(0,2),'Exactly two previously seen hints remain');
+ c.tap(A.labels.hint);eq(c.hints(),A.hints,'Third hint remains accessible after completion');
+ ok(!findBtn(c.host,A.labels.hint),'No fourth hint after completion');
+ c.tap(A.labels.found);
+ eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Completed gift can re-open approved final');
+ eq(c.receipt('d25-found'),original,'Found receipt is idempotent and not overwritten');
+ ok(c.others(),'Previously published gift receipts remain intact');
+ c.reenter();ok(c.videoStage(),'Video replays first after a second visit');
+ c.tap(A.labels.gift);eq(c.hints(),A.hints,'All disclosed hints remain on subsequent visits');
+}
 // TEST browser requests video via the marked private preview, not a public/static URL.
 {
  const c=harness({qa:true,ready:true});c.mount();c.tap(A.labels.start);
@@ -176,7 +201,9 @@ for(const enabled of [true,false]){
  c.tap(A.labels.found);ok(c.receipt('d25-discovery')?.found===true,'Physical completion recorded');
  c.reenter();ok(!!c.video(),'Completed recipient gift reopens at real video');
  ok(c.receipt('d25-found')?.found===true,'Existing completed gift receipt preserved');
- c.tap(A.labels.gift);eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Completed gift remains finished after video');
+ c.tap(A.labels.gift);eq(c.paragraphs(),A.search.map(x=>x.replaceAll('**','')),'Completed gift retains search after video');
+ ok(!!findBtn(c.host,A.labels.hint),'Previously found gift still offers hints');
+ c.tap(A.labels.found);eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Final remains accessible through found button');
 }
 
 // V89 regression: every already-opened Day25 session starts at VIDEO, not
@@ -194,8 +221,12 @@ for(const stage of ['video','search','found']) {
  else {
    ok(!!findBtn(c.host,A.labels.gift),'Previously watched video offers optional continuation');
    c.tap(A.labels.gift);
-   if(stage==='search')eq(c.paragraphs(),A.search.map(x=>x.replaceAll('**','')),'Search resumes only after video');
-   else eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Previously completed finale follows video');
+   eq(c.paragraphs(),A.search.map(x=>x.replaceAll('**','')),`Search follows video on ${stage} reentry`);
+   if(stage==='found'){
+     ok(!!findBtn(c.host,A.labels.hint),'Hints remain available after completed reentry');
+     c.tap(A.labels.found);
+     eq(c.paragraphs(),A.final.map(x=>x.replaceAll('**','')),'Previously completed gift still shows its final letter');
+   }
    c.reenter();ok(!!c.video()&&c.videoStage(),'Video remains first on multiple reopenings');
  }
 }
@@ -346,7 +377,7 @@ for(const mode of ['--verify-prd-build','--verify-public-test-build','--verify-p
  ok(catalog.days[24].publicationStatus==='PUBLICADO'&&catalog.days[24].specialExperience==='true-finale-day25-v86',
    'Approved Day25 included in authorized recipient build');
  eq(catalog.days[24].day25,{...A,video:{ready:true,src:'/api/private/day25-video',mimeType:'video/mp4'}},'Published Day25 exact approved content and private video');
- ok(html.includes('mistera-day25.js?v=91')&&html.includes('mistera-day25.css?v=88'),'Day25 module and CSS referenced');
+ ok(html.includes('mistera-day25.js?v=96')&&html.includes('mistera-day25.css?v=88'),'Day25 module and CSS referenced');
  ok(fs.existsSync(path.join(ROOT,p+'mistera-day25.js'))&&fs.existsSync(path.join(ROOT,p+'mistera-day25.css')),
    'Day25 JS/CSS included in final approved build');
  if(isPrivate)ok(html.includes('mistera-test-drafts'),'TEST preview remains PIN-only');

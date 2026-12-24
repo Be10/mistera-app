@@ -522,10 +522,10 @@ if(!privateTest && !approved.has(25)){
     fs.rmSync(path.join(target,f),{force:true});
   }
   const cssTag='  <link rel="stylesheet" href="mistera-day25.css?v=88" />\n';
-  const jsTag='  <script src="mistera-day25.js?v=91" defer></script>\n';
-  if(!html.includes(cssTag)||!html.includes(jsTag)||(html.match(/&amp;day25=91/g)||[]).length!==4)
+  const jsTag='  <script src="mistera-day25.js?v=96" defer></script>\n';
+  if(!html.includes(cssTag)||!html.includes(jsTag)||(html.match(/&amp;day25=96/g)||[]).length!==4)
     fail('V86: missing private Day25 HTML markers');
-  html=html.replace(cssTag,'').replace(jsTag,'').replaceAll('&amp;day25=91','');
+  html=html.replace(cssTag,'').replace(jsTag,'').replaceAll('&amp;day25=96','');
   // A protected TEST-only date simulator must not change the already approved
   // PRD/public markup until Day25 is explicitly published.
   const earlyPreview='          <option value="2026-12-24T23:29:00-05:00">Simular 24 diciembre 23:29 (antes del desbloqueo)</option>\n'+

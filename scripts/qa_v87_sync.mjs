@@ -14,6 +14,70 @@ const stable=x=>JSON.stringify(x,(key,val)=>val&&typeof val==='object'&&!Array.i
 const M=json('scripts/qa_v86_baseline.json');
 let checks=0;
 function ok(cond,msg){assert.ok(cond,`V87 STOP: ${msg}`);checks++}
+// V92 CI compatibility: V87 originally asserted a D25 *draft*, no PRD R2
+// and historical PRD without the finale. Those assumptions are obsolete once
+// Day25 is explicitly published in V91. Preserve the old V87 gate unchanged
+// for V87 drafts, but validate the V91 recipient release using its approved
+// baseline and frozen component hashes. NEVER silence a failed integrity check.
+// Text files are compared after CRLF->LF in memory: Git Bash/OneDrive on
+// Windows may check out CRLF; actual content differences still fail closed.
+const approvedFinale=json('public/content/sorpresas-2026.json').days[24]?.publicationStatus==='PUBLICADO';
+if(approvedFinale){
+  const manifest=json('scripts/qa_v91_manifest.json').files;
+  for(const [file,expected] of Object.entries(M.preservedFiles)){
+    if(Object.hasOwn(manifest,file)) continue; // superseded by exact V91 manifest
+    const original=read(file);
+    const canonical=original.toString('utf8').replace(/\r\n/g,'\n');
+    ok(sha(canonical)===expected,`V91 immutable source changed: ${file}`);
+  }
+  const C=json('public/content/sorpresas-2026.json');
+  const JS=JSON.parse(str('public/data/sorpresas-2026.js').split(' = ')[1].replace(/;\s*$/,''));
+  ok(JSON.stringify(C)===JSON.stringify(JS),'V91 JSON/JS seed differs');
+  ok(C.days.length===25&&C.days.every((d,i)=>d.day===i+1&&d.publicationStatus==='PUBLICADO'),
+    'V91 must publish exactly Days01-25');
+  for(const d of C.days.slice(0,24))ok(sha(stable(d))===M.dayHashes[d.day],`V91 Day${d.day} altered`);
+  const d=C.days[24],A=json('scripts/qa_v86_approved_day25.json');
+  ok(d.unlockAt==='2026-12-24T23:30:00-05:00','V91 Day25 unlock must be Peru 23:30');
+  ok(d.specialExperience==='true-finale-day25-v86','V91 approved Day25 component');
+  for(const [key,value] of Object.entries(A))ok(JSON.stringify(d.day25?.[key])===JSON.stringify(value),
+    `V91 approved Day25 changed: ${key}`);
+  ok(JSON.stringify(d.day25.video)===JSON.stringify({ready:true,src:'/api/private/day25-video',mimeType:'video/mp4'}),
+    'V91 video must use authenticated Worker route');
+  const P=json('wrangler.prd.jsonc'),T=json('wrangler.test.jsonc');
+  ok(P.name==='mistera-prd'&&P.vars?.MISTERA_AUTH_REQUIRED==='1'&&
+    P.assets?.run_worker_first===true&&P.d1_databases?.[0]?.database_id==='ec5b19c8-4b50-4c5a-b9ed-e878d9338473',
+    'V91 PRD PIN, Worker-first and existing D1');
+  ok(P.r2_buckets?.length===1&&P.r2_buckets[0].binding==='MISTERA_PRIVATE_MEDIA'&&
+    P.r2_buckets[0].bucket_name==='mistera-prd-private-media'&&
+    !Object.hasOwn(P.vars||{},'MISTERA_TEST_VIDEO_PREVIEW'),'V91 private PRD R2, no QA bypass');
+  ok(T.name==='mistera-staging'&&T.d1_databases?.[0]?.database_id==='4dc0b767-144a-4499-ad12-a79ec3d7c468'&&
+    T.r2_buckets?.[0]?.bucket_name==='mistera-test-private-media','V91 isolated TEST D1/R2');
+  const history=json('scripts/published-history.json').days;
+  ok([24,25].some(n=>JSON.stringify(history)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),
+    'V91 cumulative history must be 01-24 or 01-25');
+  const tree=str('public/app.js');
+  ok(tree.includes('getSeed?.(25)?.unlockAt')&&tree.includes("dialog.querySelector('.m25-root .m25-final')")&&
+    tree.includes('if(finaleCompleted)startFinalCelebration();')&&tree.includes('play({duration:60000})'),
+    'V91 private date, completed close and 60s fireworks');
+  ok(str('worker/day25-video.js').includes('2026-12-24T23:30:00-05:00')&&
+    str('worker/day25-video.js').includes('COUNT(DISTINCT day)')&&
+    str('worker/index.js').includes("if(url.pathname==='/api/private/day25-video')"),
+    'V91 server video date, 24-house and authenticated route');
+  if(process.argv.includes('--verify-prd-build')){
+    const out='.deploy/prd/';
+    const release=json(out+'content/sorpresas-2026.json');
+    ok(release.days.length===25&&release.days.every(x=>x.publicationStatus==='PUBLICADO'),
+      'V91 PRD build must include all 25 days');
+    ok(fs.existsSync(path.join(ROOT,out,'mistera-day25.js'))&&
+      fs.existsSync(path.join(ROOT,out,'mistera-day25.css')),
+      'V91 PRD Day25 modules missing');
+    ok(!fs.existsSync(path.join(ROOT,out,'editor'))&&
+      !fs.existsSync(path.join(ROOT,out,'assets/sorpresas/dia-25')),
+      'V91 PRD must contain neither editor nor personal static video');
+  }
+  console.log(`PASS V91 compatibility: ${checks} checks; frozen Days01-24, PRD private video, 23:30 Peru, finale close.`);
+  process.exit(0);
+}
 for(const [f,h] of Object.entries(M.preservedFiles))if(!['wrangler.test.jsonc','wrangler.prd.jsonc','scripts/published-history.json'].includes(f))ok(sha(read(f))===h,'Immutable original was modified: '+f);
 const C=json('public/content/sorpresas-2026.json');
 const JS=JSON.parse(str('public/data/sorpresas-2026.js').split(' = ')[1].replace(/;\s*$/,''));

@@ -1,2 +1,12 @@
 # Keep Git hooks executable on Windows/Git Bash (Unix shebang and line endings).
 .githooks/* text eol=lf
+
+# MISTERA V92: deterministic source bytes across OneDrive, Git Bash and Windows.
+# The PRD builder matches exact multiline JS source. Keep checked-out text as LF.
+*.js text eol=lf
+*.mjs text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.html text eol=lf
+*.css text eol=lf

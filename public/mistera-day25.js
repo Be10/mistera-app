@@ -147,7 +147,9 @@
     const next=btn(ctx.data.labels.gift,()=>{
       if(!live(ctx)||!mayContinue(ctx))return;
       save(ctx,'d25-search-entered');
-      render(ctx);
+      // V96: redisplay the approved search and saved hints on EVERY visit,
+      // even when d25-found was recorded. Only the found button opens the finale.
+      search(ctx);
     });
     next.hidden=!mayContinue(ctx);
     paper.append(next);

@@ -42,7 +42,7 @@ const approved={
 check(catalog.days.length===25,'25 exact calendar entries');
 check(catalog.days.every((d,i)=>d.day===i+1),'days ordered 01-25');
 check(catalog.days.slice(0,17).every(d=>d.publicationStatus==='PUBLICADO'),'01-17 remain published');
-check(catalog.days.slice(24).every(d=>d.publicationStatus==='BORRADOR'),'24-25 remain drafts');
+check(catalog.days[24].publicationStatus==='PUBLICADO','Day25 separately published V91');
 check(d17.publicationStatus==='PUBLICADO','Day17 explicitly published');
 check(d17.unlockAt==='2026-12-17T00:00:00-05:00','Peru midnight unlock remains 17 December');
 check(d17.specialExperience==='secret-day17-v78','Day17 exact experience ID');
@@ -56,7 +56,7 @@ check((read('public/index.html').match(/day17=79/g)||[]).length===4,'Cache inval
 check(!read('public/mistera-day17.js').includes('innerHTML')&&!read('public/mistera-day17.js').includes('<img'),'Day17 does not add unsafe HTML or gift images');
 check(read('public/mistera-day17.js').includes('m16-root m17-root'),'Day17 shares existing card visual classes without edits');
 const history=data('scripts/published-history.json').days;
-check(JSON.stringify(history)===JSON.stringify(Array.from({length:24},(_,i)=>i+1)),'History includes approved Days01-23');
+check([24,25].some(n=>JSON.stringify(history)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History cumulative 01-24/25');
 
 function makeNode(tag){
  return {tagName:tag.toUpperCase(),className:'',id:'',children:[],textContent:'',hidden:false,disabled:false,
@@ -177,7 +177,7 @@ if(process.argv.some(x=>x.startsWith('--verify-'))){
  const c=data(prefix+'content/sorpresas-2026.json');
  check(c.days.length===25,'Recipient catalog still has 25 entries');
  check(c.days.slice(0,17).every(x=>x.publicationStatus==='PUBLICADO'),'Recipient days 01-17 published');
- check(c.days.slice(24).every(x=>x.publicationStatus==='BORRADOR'),'Future days 24-25 remain private');
+ check(c.days[24].publicationStatus==='PUBLICADO','V91 approved Day25 present');
  check(c.days[16].specialExperience==='secret-day17-v78','Published Day17 marker retained');
  equals(c.days[16].day17,approved,'Published Day17 approved texts retained exactly');
  check(fs.existsSync(path.join(rootDir,prefix+'mistera-day17.js')),'Recipient bundle includes Day17 module');
@@ -192,7 +192,7 @@ if(process.argv.some(x=>x.startsWith('--verify-'))){
  if(!privateTest){
    check(!html.includes('mistera-test-drafts')&&!html.includes('surprise-drafts.js'),'No editor or private TEST in recipient package');
    check(!fs.existsSync(path.join(rootDir,prefix+'editor')),'Editor absent from recipient package');
-   check(c.days.slice(24).every(x=>!x.specialExperience&&x.blocks.length===0),'No future private text released');
+   check(c.days[24].specialExperience==='true-finale-day25-v86','Only approved Day25 finale is published');
    for(let i=25;i<=25;i++)check(!fs.existsSync(path.join(rootDir,prefix+`assets/sorpresas/dia-${String(i).padStart(2,'0')}`)),`Future gift ${i} assets not included`);
  }
  if(stage==='prd'){
@@ -215,7 +215,7 @@ const frozenDayHash={"1": "45d40116413b08706538d9e1bb14d18de08abfc5c93038ce65dc8
 for(const day of catalog.days){
  // Days19-23 intentionally receive new TEST-only editorial content in V82.
  // All shipped Days01-18 and Day25 remain pinned; V84 Day24 stays TEST-only.
- if(day.day===17||day.day===18||(day.day>=19&&day.day<=24))continue;
+ if(day.day===17||day.day===18||(day.day>=19&&day.day<=25))continue;
  const hash=crypto.createHash('sha256').update(JSON.stringify(day)).digest('hex');
  // JSON.stringify in Node preserves the same property order; hashes are computed from that order.
  check(hash===frozenDayHash[String(day.day)],`Unchanged editorial Day ${day.day}`);

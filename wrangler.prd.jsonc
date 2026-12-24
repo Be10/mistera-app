@@ -26,5 +26,11 @@
       "MISTERA_SESSION_KEY",
       "MISTERA_PROGRESS_KEY"
     ]
-  }
+  },
+  "r2_buckets": [
+    {
+      "binding": "MISTERA_PRIVATE_MEDIA",
+      "bucket_name": "mistera-prd-private-media"
+    }
+  ]
 }

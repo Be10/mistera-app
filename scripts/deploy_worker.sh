@@ -23,7 +23,21 @@ if [[ "$ENVIRONMENT" == test ]]; then
   fi
   npx --yes wrangler@4.168.0 deploy --config wrangler.test.jsonc
 else
+  # V91 publication protocol: main must be synchronized BEFORE the remote PRD write.
+  if ! command -v git >/dev/null || [[ "$(git branch --show-current)" != main ]]; then
+    echo 'STOP: PRD V91 solo desde main, despues del PR test -> main.' >&2; exit 2
+  fi
+  git fetch origin main
+  if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+    echo 'STOP: main local y GitHub origin/main no son identicos.' >&2; exit 2
+  fi
+  if [[ -n "$(git diff --name-only)" || -n "$(git diff --cached --name-only)" ]]; then
+    echo 'STOP: hay cambios rastreados pendientes; PRD requiere codigo publicado en GitHub.' >&2; exit 2
+  fi
   bash scripts/ci_build_prd.sh
+  # V91: fail closed before deploying a Day25 page that cannot stream the exact video.
+  node scripts/qa_v91_prd_day25.mjs --verify-prd-build
+  bash scripts/verify_day25_prd_media.sh
   echo 'ATENCION: se desplegara en PRD con su D1 exclusiva, sin modificar progreso.'
   read -r -p 'Escribe PUBLICAR-PRD para continuar: ' ACK
   [[ "$ACK" == 'PUBLICAR-PRD' ]] || { echo 'Cancelado';exit 2; }

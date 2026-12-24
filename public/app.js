@@ -14,7 +14,7 @@ const keys = {
   chimneys: 'mistera-escena-v5-chimneys',
   smoke: 'mistera-escena-v6-smoke-visibility',
   snow: 'mistera-escena-v9-snow-density',
-  celebration: 'mistera-escena-v11-celebrated',
+  celebration: 'mistera-escena-v90-finale-closed'+(MISTERA_TEST_MODE?'-test':''),
   vouchers: 'mistera-escena-v12-vouchers-demo'+(MISTERA_TEST_MODE?'-test':'')
 };
 let opened = new Set(), finalOpened = false, selectedDay = null, dialogKind = 'house', toastTimer;
@@ -49,7 +49,8 @@ try {
 } catch (e) { opened = new Set(); finalOpened = false; }
 const giftNow = () => window.__misteraDemoNow ?? Date.now();
 const giftAt = day => {
-  const configured=window.MisteraSurprises?.get(day)?.unlockAt;
+  // V90: Day25 uses the shipped canonical unlock time even with stale local drafts.
+  const configured=day===25?window.MisteraSurprises?.getSeed?.(25)?.unlockAt:window.MisteraSurprises?.get(day)?.unlockAt;
   const actual=Date.parse(configured||'');
   return Number.isFinite(actual)?actual:Date.parse(`2026-12-${String(day).padStart(2,'0')}T00:00:00-05:00`);
 };
@@ -459,9 +460,22 @@ function showSurpriseDialog(){
 function closeSurpriseDialog(){
   const dialog=$('surprise-dialog');if(!dialog.open||dialog.dataset.closing==='yes')return;
   dialog.dataset.closing='yes';
-  // Play in the same user gesture, before the fast close transition.
+  // V90: only a completed Day25 *final-card* close may launch the celebration.
+  // Closing the welcome, video or search (including accidental Escape/backdrop)
+  // must never launch fireworks or mark the finale as celebrated.
+  const finaleCompleted=dialogKind==='final' && !!dialog.querySelector('.m25-root .m25-final') &&
+    !!window.MisteraSurprises?.getProgress?.(25)?.['d25-found'];
+  // Unlock audio inside the actual closing gesture; show fireworks AFTER close.
+  if(finaleCompleted){
+    window.__misteraAudio?.ensureEffectsActive?.();
+    window.__misteraFireworks?.unlockAudio();
+  }
   window.__misteraAudio?.playInteractionSound?.(dialogKind==='final'?'tree':'close');
-  const finish=()=>{if(dialog.open)dialog.close();dialog.dataset.closing='no';};
+  const finish=()=>{
+    if(dialog.open)dialog.close();
+    dialog.dataset.closing='no';
+    if(finaleCompleted)startFinalCelebration();
+  };
   if(getMotionEnabled()&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&dialog.animate){
     dialog.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(16px) scale(.97)'}],
       {duration:145,easing:'cubic-bezier(.4,0,1,1)'}).finished.then(finish,finish);
@@ -575,7 +589,7 @@ function updateDays() {
 function render() {
   const active=activeDay();
   $('next-label').textContent=finalOpened?'El regalo final ya se descubrió y el árbol está iluminado.':
-    unlockedTree()?(treeIsAvailable()?'¡La sorpresa final del árbol está disponible!':'Las 24 casas fueron descubiertas. El árbol ya anuncia el regalo del 25 de diciembre, pero aún está bloqueado.'):
+    unlockedTree()?(treeIsAvailable()?'¡La sorpresa final del árbol está disponible!':'Las 24 casas fueron descubiertas. El árbol se desbloqueará el 24 de diciembre a las 11:30 p. m. (hora de Perú).'):
     active?`Casa ${active} disponible para descubrir.`:'Todavía no hay una sorpresa disponible. Elige una casa para consultar la cuenta regresiva.';
   $('open-next').textContent=unlockedTree()?(finalOpened?'Volver a ver el regalo final':'Abrir sorpresa del árbol'):`Abrir casa ${active??nextUnopenedDay()}`;
   $('open-next').onclick=()=>unlockedTree()?openFinal():openHouse(active??nextUnopenedDay());
@@ -695,9 +709,20 @@ function openHouse(day){
 }
 function openFinal(){
   if(!unlockedTree())return;
-  if(!treeIsAvailable()&&!finalOpened){openDockBecauseLocked();return;}
+  // V90: the 23:30 gate also applies to returns from earlier TEST sessions.
+  if(!treeIsAvailable()){openDockBecauseLocked();return;}
   const finale=window.MisteraSurprises?.get(25);
-  if(!MISTERA_TEST_MODE&&!finalOpened&&finale?.publicationStatus!=='PUBLICADO'){
+  // V86: only PIN-protected TEST may preview unpublished Day25; the existing
+  // tree date/completion gate, celebration and animations remain unchanged.
+  const privateDay25= document.documentElement.classList.contains('mistera-test-drafts') &&
+    window.MisteraSurprises?.getSeed?.(25)?.publicationStatus==='BORRADOR' &&
+    window.MisteraSurprises?.getSeed?.(25)?.specialExperience==='true-finale-day25-v86' &&
+    typeof window.MisteraDay25?.mount==='function';
+  // Ready for a later explicitly approved publication, even on devices with stale drafts.
+  const publishedDay25=window.MisteraSurprises?.getSeed?.(25)?.publicationStatus==='PUBLICADO' &&
+    window.MisteraSurprises?.getSeed?.(25)?.specialExperience==='true-finale-day25-v86' &&
+    typeof window.MisteraDay25?.mount==='function';
+  if(!MISTERA_TEST_MODE&&!privateDay25&&!publishedDay25&&!finalOpened&&finale?.publicationStatus!=='PUBLICADO'){
     notify('La última sorpresa aún espera su momento. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('tree');
@@ -710,24 +735,19 @@ function openFinal(){
   closeSettings();closeAdventDock();
   window.MisteraExperience?.show(25);
   showSurpriseDialog();
-  if(firstVisit){window.__misteraAudio?.ensureEffectsActive?.();window.__misteraFireworks?.unlockAudio();startFinalCelebration();}
 }
-// The finale belongs to the FIRST actual reveal of day 25, not to midnight.
-// Wait for the lit tree artwork to finish loading and its fade-in to complete.
+// V90: the final celebration starts ONLY after the completed Day25 dialog
+// has closed, not when the tree is opened. One successful show per finale.
 function startFinalCelebration() {
   if(finalCelebrationQueued || safeGet(keys.celebration)==='yes')return;
   finalCelebrationQueued=true;
-  const lit=$('tree-on');
-  const launch=()=>{
+  setTimeout(()=>{
     if(!finalCelebrationQueued)return;
     finalCelebrationQueued=false;
     if(!finalOpened || !getMotionEnabled())return;
     const ok=window.__misteraFireworks?.play({duration:60000});
     if(ok)store(keys.celebration,'yes');
-  };
-  const begin=()=>setTimeout(launch,1150); // match the shorter tree crossfade
-  if(lit.complete && lit.naturalWidth)begin();
-  else lit.addEventListener('load',begin,{once:true});
+  },180); // modal is gone before the first rocket
 }
 function positionSky() {
   const stage=$('stage').getBoundingClientRect();
@@ -922,7 +942,7 @@ function initializeControls() {
   $('toggle-motion').addEventListener('change',e=>{root.classList.toggle('no-motion',!e.target.checked);syncCanvas();syncTreeImage();syncReadyStarMotion(true);});
   $('demo-date-mode').addEventListener('change',e=>{
     const value=e.target.value;
-    window.__misteraDemoNow=value==='real'?null:Date.parse(value+'T00:15:00-05:00');
+    window.__misteraDemoNow=value==='real'?null:Date.parse(value.includes('T')?value:value+'T00:15:00-05:00');
     render();
     notify(value==='real'?'Hora real de Perú restaurada.':'Fecha de prueba activa (no modifica el reloj real).');
   });

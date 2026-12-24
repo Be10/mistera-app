@@ -27,8 +27,8 @@ const copy={
 const day=catalog.days[17];
 equal(catalog,seed,'Source JSON and JS seed are byte-equivalent after parse');
 equal(catalog.days.map(d=>d.day),Array.from({length:25},(_,i)=>i+1),'25 calendar days in order');
-equal(catalog.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),Array.from({length:24},(_,i)=>i+1),'Days01-23 approved for PRD');
-ok(catalog.days.slice(24).every(d=>d.publicationStatus==='BORRADOR'),'Day24-25 remain unpublished');
+equal(catalog.days.filter(d=>d.publicationStatus==='PUBLICADO').map(d=>d.day),Array.from({length:25},(_,i)=>i+1),'All 25 days approved for PRD');
+ok(catalog.days[24].publicationStatus==='PUBLICADO','V91 Day25 published by express approval');
 ok(day.date==='2026-12-18'&&day.unlockAt==='2026-12-18T00:00:00-05:00','Day18 Peru unlock date');
 ok(day.specialExperience==='secret-day18-v80'&&day.blocks.length===1&&day.blocks[0].id==='d18-discovery','Day18 exclusive isolated integration');
 for(const x of [day,day.blocks[0]])ok(!('item' in x)&&!('image' in x),'Gift identity/images omitted');
@@ -46,7 +46,7 @@ const frozen={"1":"45d40116413b08706538d9e1bb14d18de08abfc5c93038ce65dc81cc27d10
 for(let i=1;i<=17;i++)ok(hash(JSON.stringify(catalog.days[i-1]))===frozen[String(i)],`Frozen Day ${i} source editorial record`);
 const modules={"mistera-day03.css":"9b8e55ef45d9e393577f50b94ae8aa647fc0b2a655678904cec5c5513c62d0eb","mistera-day03.js":"5549ae638bb2becddfeea244020a95da97c5ff64d42b67120c94ba3d6664f999","mistera-day04.css":"129a441d07aa032abdc326f08b0932ab183615c18088939ec83146cd15781086","mistera-day04.js":"39abe73404b761af0734434bedc7e8c9fd6bc40950fd51f2b4773d3619cb7cab","mistera-day05.css":"89031632009245d3a40994cbe04078182efef4bca6118fda34632ec6bfc30b81","mistera-day05.js":"d9fd6f1e1afbd511cbdeef9751d255a2a0de4869649d4c87058ef86ae4a5bc41","mistera-day06.css":"a252cd78d4e3c7b3313a4eaf3128cdafc2ddec32c2fcca222ea475d002b14123","mistera-day06.js":"38bfa5253c10e0fbd5ee8d290dcdc19f126d792ef918ce34e141bb073449ae2d","mistera-day07.css":"e5001a005fee3baabf1430e6965d64929f23269112d135f63f551836bc11dd1e","mistera-day07.js":"ac1ef83bd7d0fcf886de5ef3ed31b23a2e434cf5c922bbf438b3daa16fa125d9","mistera-day08.css":"7f9e930eb526ce0c3fb0675fb8ed55b0080dc8a975661da4d5cb4c7af6dc4d31","mistera-day08.js":"1efb36e150b4f629b55e0a2d985a5151aa71db0f8cf90d1aa8859e0668277066","mistera-day09.css":"a0ccee2f0316101a4aed2f05dce10127ae16cbf9d5ac9aeec1fe63ef9ed14295","mistera-day09.js":"e64ec4680777114c1a755626295c3587bba40403a0985849f8893129e4ba75e9","mistera-day10.css":"09270f09bf5b32abc6d5228ee3a57db16df4ec322fb36bfb2db5b96525a4b41e","mistera-day10.js":"8bfe4912d788f4fef11817f5c340628b120dfbd9303d00aae62a48cc3f40de6b","mistera-day11.css":"94c81a788031556ba4f2a5625bbd76c45c2e0c630fbbac0261622c54b0297847","mistera-day11.js":"b48d17916d577dfaab382256fba64661f7584b786dd9cf85ee8856d6dae8b08f","mistera-day12.css":"96627d5c63cfb30d53925ced6c05a99c357472f8bb6bb46a9616f68a86322198","mistera-day12.js":"b12e83d5d612b1e2b0cad57b1877a3980ca3102fa1e199cc1fd96cb3f6c71676","mistera-day13.css":"561bc4f5941221c177bc5e94fb1479f8f384c5eb9ea73aa93e2851bc2f689647","mistera-day13.js":"fccff2c73dbdc2cbdb49de943df91b3caa051a5b572b50a0184e2a7ea6071a3a","mistera-day14.css":"ff840c97ff4c18e15e23b9ab0caf1cb77d0db6e1b6c84f06a2b137dd31532b64","mistera-day14.js":"e05b7a0f83169050ed6100a2c190be6d802b31195017a7d40e45935d02a6b59c","mistera-day15.css":"3510285d2e2b6dd3c7c424b4e049b77ef1a6f67fb53afcafe022a6a961a85bfa","mistera-day15.js":"8cc522d6c8366985455902a12e3f69f4df8742e236565ef04e31f091ad499d5e","mistera-day16.css":"df8d49c323b420cf150885f705d937f26eaa4fc27b8bfbde964dfe31e58fef2c","mistera-day16.js":"7c3a5d691b4b66bf16342a2b797954fe3584fa7c595ab7bd6564e61e752b2877","mistera-day17.js":"93f27358e2d6813369339d48e7ad99e16f6c3da41e2100b575dd67e9d7d4c7d5"};
 for(const [file,sha] of Object.entries(modules))ok(hash(fs.readFileSync(path.join(ROOT,'public',file)))===sha,'Unmodified approved module '+file);
-ok(JSON.stringify(data('scripts/published-history.json').days)===JSON.stringify(Array.from({length:24},(_,i)=>i+1)),'History is Days01-23 after approved promotion');
+ok([24,25].some(n=>JSON.stringify(data('scripts/published-history.json').days)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History cumulative 01-24 or 01-25');
 // Minimal DOM and real app->router integration without browser modification.
 function node(tag){return {tagName:tag.toUpperCase(),className:'',id:'',children:[],textContent:'',hidden:false,disabled:false,
   type:'',style:{},dataset:{},isConnected:true,attrs:{},listeners:{},
@@ -158,7 +158,7 @@ if(args.includes('--verify-public-test-build')||args.includes('--verify-prd-buil
  const stage=args.includes('--verify-prd-build')?'prd':'test',p=`.deploy/${stage}/`;
  const c=data(p+'content/sorpresas-2026.json');
  ok(c.days.slice(0,18).every(d=>d.publicationStatus==='PUBLICADO'),'All Days01-18 shipped as PUBLICADO');
- ok(c.days.slice(24).every(d=>d.publicationStatus==='BORRADOR'&&d.specialExperience===null&&!d.blocks.length),'Future 24-25 remain sanitized');
+ ok(c.days[24].publicationStatus==='PUBLICADO'&&c.days[24].specialExperience==='true-finale-day25-v86','V91 Day25 approved without changing Day18');
  equal(c.days[17].day18,copy,'PRD Day18 exact published texts');
  ok(c.days[17].unlockAt==='2026-12-18T00:00:00-05:00','Day18 still date-locked in Peru time');
  ok(!('item' in c.days[17])&&!('image' in c.days[17].blocks[0]),'No gift identity or image in PRD Day18');

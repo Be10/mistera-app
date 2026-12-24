@@ -437,6 +437,82 @@ if(!privateTest && !promotedCards){
   if(/simple-gift-days19-23-v82|updatedV82/.test(store))fail('V82: store leak');
   write(storePath,store);
 }
+// V84: Day24 remains private until a separate, explicit production approval.
+// Shipping this draft in either PRD or non-PIN TEST is a privacy violation.
+if(!privateTest && !approved.has(24)){
+  for(const f of ['mistera-day24.js','mistera-day24.css']){
+    if(!exists(path.join(target,f)))fail('V84: missing private module or stylesheet');
+    fs.rmSync(path.join(target,f),{force:true});
+  }
+  const jsTag='  <script src="mistera-day24.js?v=85" defer></script>\n';
+  const cssTag='  <link rel="stylesheet" href="mistera-day24.css?v=85" />\n';
+  if(!html.includes(jsTag)||!html.includes(cssTag)||(html.match(/&amp;day24=85/g)||[]).length!==4)
+    fail('V84: source HTML markers changed, cannot sanitize Day24');
+  html=html.replace(jsTag,'').replace(cssTag,'').replaceAll('&amp;day24=85','');
+  const appPath=path.join(target,'app.js');
+  let app=read(appPath);
+  const houseRule=`  // V84: Day24 is ONLY a PIN-protected TEST draft, never a published day.
+  // Route exclusively to the bundled seed, bypassing stale cloud/editor copies.
+  const privateDay24=privateDrafts && day===24 &&
+    window.MisteraSurprises?.getSeed?.(24)?.publicationStatus==='BORRADOR' &&
+    window.MisteraSurprises?.getSeed?.(24)?.specialExperience==='night-before-christmas-day24-v84' &&
+    typeof window.MisteraDay24?.mount==='function';
+`;
+  const publishedRule=`  const publishedDay24=day===24 &&
+    window.MisteraSurprises?.getSeed?.(24)?.publicationStatus==='PUBLICADO' &&
+    window.MisteraSurprises?.getSeed?.(24)?.specialExperience==='night-before-christmas-day24-v84' &&
+    typeof window.MisteraDay24?.mount==='function';
+`;
+  if(!app.includes(houseRule)||!app.includes(publishedRule)||
+     !app.includes(' && !publishedDay19to23 && !privateDay24 && !publishedDay24 && !(privateDrafts && MISTERA_TEST_MODE)'))
+    fail('V85: cannot safely remove Day24 from public house gate');
+  app=app.replace(houseRule,'').replace(publishedRule,'')
+    .replace(' && !publishedDay19to23 && !privateDay24 && !publishedDay24 && !(privateDrafts && MISTERA_TEST_MODE)',
+             ' && !publishedDay19to23 && !(privateDrafts && MISTERA_TEST_MODE)');
+  if(/MisteraDay24|night-before-christmas-day24-v84|privateDay24|publishedDay24/.test(app))fail('V85: public app leaks Day24');
+  write(appPath,app);
+  const routePath=path.join(target,'surprises-experience.js');
+  let router=read(routePath);
+  const routeRule=`    // V84: Day24 only in PIN-protected TEST; immutable seed defeats stale drafts.
+    const privateDay24Test=day===24 &&
+      document.documentElement.classList.contains('mistera-test-drafts') &&
+      S.getSeed?.(24)?.publicationStatus==='BORRADOR' &&
+      S.getSeed?.(24)?.specialExperience==='night-before-christmas-day24-v84' &&
+      typeof window.MisteraDay24?.mount==='function';
+`;
+  const mountRule=`    // V84: one isolated eight-state experience, no older-day modifications.
+    if(day===24 && d.specialExperience==='night-before-christmas-day24-v84' &&
+        window.MisteraDay24 && (current.preview || privateDay24Test || publishedDay24)){
+      host.append(wrap);
+      window.MisteraDay24.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});
+      return;
+    }
+`;
+  const publishedRoute=`    const publishedDay24=day===24 &&
+      S.getSeed?.(24)?.publicationStatus==='PUBLICADO' &&
+      S.getSeed?.(24)?.specialExperience==='night-before-christmas-day24-v84' &&
+      typeof window.MisteraDay24?.mount==='function';
+`;
+  const dRule='    const d=(privateDay24Test || publishedDay24) ? S.getSeed(24) : ';
+  const guardRule=' && !publishedDay19to23 && !privateDay24Test && !publishedDay24){';
+  if(!router.includes(routeRule)||!router.includes(publishedRoute)||!router.includes(mountRule)||!router.includes(dRule)||!router.includes(guardRule)||
+     !router.includes('window.MisteraDay24?.stop?.();'))
+    fail('V84: cannot safely sanitize public router');
+  router=router.replace(routeRule,'').replace(publishedRoute,'').replace(mountRule,'').replace(dRule,'    const d=')
+    .replace(guardRule,' && !publishedDay19to23){')
+    .replace('window.MisteraDay24?.stop?.();','');
+  if(/MisteraDay24|night-before-christmas-day24-v84|privateDay24Test|publishedDay24/.test(router))
+    fail('V84: public router leaks Day24');
+  write(routePath,router);
+  const storePath=path.join(target,'surprises-store.js');
+  let store=read(storePath);
+  const ms=store.indexOf('  // V85: migrate only Day24');
+  const me=store.indexOf('  let progress=getJSON(PROGRESS_KEY)||{};',ms);
+  if(ms<0||me<ms)fail('V84: cannot safely sanitize Day24 store');
+  store=store.slice(0,ms)+store.slice(me);
+  if(/night-before-christmas-day24-v84|day24/.test(store))fail('V84: public store leaks Day24');
+  write(storePath,store);
+}
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.
   html = html.replace('<html lang="es">', '<html lang="es" class="mistera-test mistera-test-drafts">');

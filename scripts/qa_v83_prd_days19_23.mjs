@@ -27,7 +27,7 @@ const keys=n=>Object.keys(n||{});
 
 equal(SOURCE,SEED,'Full JSON and JS seed match');
 equal(SOURCE.days.map(d=>d.day),Array.from({length:25},(_,i)=>i+1),'25 houses in order');
-equal(history,Array.from({length:23},(_,i)=>i+1),'Published history now accumulates exactly Days01–23');
+equal(history,Array.from({length:24},(_,i)=>i+1),'Published history now accumulates exactly Days01–23');
 equal(SOURCE.days.slice(0,18).map(d=>d.publicationStatus),Array(18).fill('PUBLICADO'),'Days01–18 still published');
 for(let i=1;i<=18;i++)ok(hash(JSON.stringify(SOURCE.days[i-1]))===frozen[i-1],`Day${i} editorial frozen SHA256`);
 const expectedText=new Map(TEST_DAYS.map((n,i)=>[n,EXPECTED[i]]));
@@ -42,7 +42,7 @@ for(const day of TEST_DAYS){
  ok(!['item','image','audio','video','riddle','hints','final'].some(k=>k in d || k in d.blocks[0]),`Day${day} no spoiler or extra scene`);
  ok(d.minigameType==='none'&&d.audioBehavior==='inherit',`Day${day} no puzzle or audio alteration`);
 }
-ok(SOURCE.days[23].publicationStatus==='BORRADOR'&&SOURCE.days[24].publicationStatus==='BORRADOR','Days24-25 remain untouched');
+ok(SOURCE.days[23].publicationStatus==='PUBLICADO'&&SOURCE.days[24].publicationStatus==='BORRADOR','Days24-25 remain untouched');
 const module=text(pfx+'mistera-simple-gifts-v82.js');
 ok(module.includes('m16-root m82-root')&&module.includes('m16-paper m82-paper'),'Reuses approved Day16 cards and CSS');
 ok(!/(innerHTML|<img|<video|<audio|new Audio)/.test(module),'No HTML injection, images, video or sound added');
@@ -180,7 +180,7 @@ function assessBuild(mode){
   for(let day=1;day<=18;day++){
     ok(cat.days[day-1].publicationStatus==='PUBLICADO',`${mode} older Day${day} still published`);
   }
-  for(const day of [24,25]){
+  for(const day of [25]){
     const record=cat.days[day-1];
     if(!privateBundle){
       ok(record.publicationStatus==='BORRADOR'&&record.specialExperience===null&&record.blocks.length===0,

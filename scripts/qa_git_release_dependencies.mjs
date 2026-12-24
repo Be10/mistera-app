@@ -69,14 +69,19 @@ for(const ci of ['scripts/ci_build_test.sh','scripts/ci_build_prd.sh']){
   const content=fromGit(ci)?.toString('utf8')||'';
   for(const m of content.matchAll(/\bnode\s+(scripts\/[\w./-]+\.mjs)\b/g)) addDependency(m[1]);
 }
-addDependency('scripts/qa_v91_sync.mjs');
-addDependency('scripts/qa_v91_manifest.json');
-const manifestBytes=fromGit('scripts/qa_v91_manifest.json');
+// The validated release advances from V91 to V96 without rewriting historical
+// V91 baselines. Prefer the exact V96 manifest when versioned in Git. This
+// verifies ONLY the Git HEAD/index being published; local OneDrive extras do
+// not count as release artifacts.
+const manifestFile=indexed.has('scripts/qa_v96_manifest.json')
+  ? 'scripts/qa_v96_manifest.json' : 'scripts/qa_v91_manifest.json';
+addDependency(manifestFile);
+const manifestBytes=fromGit(manifestFile);
 let manifest=null;
 if(manifestBytes){
   manifest=JSON.parse(manifestBytes.toString('utf8'));
   assert.ok(manifest.files&&typeof manifest.files==='object'&&!Array.isArray(manifest.files),
-    'Manifiesto V91 Git invalido: no contiene archivos');
+    `Manifiesto ${manifestFile} Git invalido: no contiene archivos`);
   for(const name of Object.keys(manifest.files))addDependency(name);
 }
 // Detecta referencias estaticas a fixtures de QA en todas las pruebas CI,
@@ -119,7 +124,7 @@ for(const [file,expected] of Object.entries(frozenQA)){
 }
 if(manifest){
   for(const [file,expected] of Object.entries(manifest.files)){
-    assert.equal(sha(canonical(fromGit(file))),expected,`V91: SHA diferente en ${label}: ${file}`);
+    assert.equal(sha(canonical(fromGit(file))),expected,`Manifiesto ${manifestFile}: SHA diferente en ${label}: ${file}`);
   }
 }
 console.log(`PASS Git CI: ${required.size} dependencias y hashes verificados desde ${label}; no se uso contenido extra de OneDrive.`);

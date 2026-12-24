@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Every deployment must preserve the server-side PIN barrier.
-node scripts/qa_v91_sync.mjs
+node scripts/qa_v96_sync.mjs
 node scripts/qa_v87_sync.mjs
 node scripts/qa_v87_day25.mjs
 node scripts/qa_test_auth_v41.mjs

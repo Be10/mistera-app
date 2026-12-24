@@ -242,6 +242,18 @@
     }
   }
   if(updatedV83)putJSON(CONFIG_KEY,content);
+  // V85: migrate only Day24's approved editorial record from an old TEST/browser copy.
+  // Never write a completion receipt or modify any other calendar day or D1.
+  if(seed.days[23]?.specialExperience==='night-before-christmas-day24-v84' &&
+     (seed.days[23]?.publicationStatus==='PUBLICADO' ||
+       (document.documentElement.classList.contains('mistera-test-drafts') &&
+        seed.days[23]?.publicationStatus==='BORRADOR')) &&
+     (content.days[23]?.specialExperience!==seed.days[23].specialExperience ||
+      content.days[23]?.publicationStatus!==seed.days[23].publicationStatus ||
+      JSON.stringify(content.days[23]?.day24)!==JSON.stringify(seed.days[23].day24))){
+    content.days[23]=clone(seed.days[23]);
+    putJSON(CONFIG_KEY,content);
+  }
   let progress=getJSON(PROGRESS_KEY)||{};
   if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
   const api={

@@ -668,7 +668,17 @@ function openHouse(day){
     window.MisteraSurprises?.getSeed?.(day)?.publicationStatus==='PUBLICADO' &&
     window.MisteraSurprises?.getSeed?.(day)?.specialExperience==='simple-gift-days19-23-v82' &&
     typeof window.MisteraSimpleGiftsV82?.mount==='function';
-  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !privateDay17 && !publishedDay17 && !privateDay18 && !publishedDay18 && !privateDay19to23 && !publishedDay19to23 && !(privateDrafts && MISTERA_TEST_MODE)){
+  // V84: Day24 is ONLY a PIN-protected TEST draft, never a published day.
+  // Route exclusively to the bundled seed, bypassing stale cloud/editor copies.
+  const privateDay24=privateDrafts && day===24 &&
+    window.MisteraSurprises?.getSeed?.(24)?.publicationStatus==='BORRADOR' &&
+    window.MisteraSurprises?.getSeed?.(24)?.specialExperience==='night-before-christmas-day24-v84' &&
+    typeof window.MisteraDay24?.mount==='function';
+  const publishedDay24=day===24 &&
+    window.MisteraSurprises?.getSeed?.(24)?.publicationStatus==='PUBLICADO' &&
+    window.MisteraSurprises?.getSeed?.(24)?.specialExperience==='night-before-christmas-day24-v84' &&
+    typeof window.MisteraDay24?.mount==='function';
+  if(record?.publicationStatus!=='PUBLICADO' && !privateDay03 && !privateDay04 && !privateDay05 && !privateDay06 && !privateDay07 && !privateDay08 && !privateDay09 && !privateDay10 && !privateDay11 && !privateDay12 && !privateDay13 && !privateDay14 && !privateDay15 && !privateDay16 && !publishedDay16 && !privateDay17 && !publishedDay17 && !privateDay18 && !publishedDay18 && !privateDay19to23 && !publishedDay19to23 && !privateDay24 && !publishedDay24 && !(privateDrafts && MISTERA_TEST_MODE)){
     notify('Esta casita aún guarda un pequeño secreto. ✨');return;
   }
   window.__misteraAudio?.playInteractionSound('open');

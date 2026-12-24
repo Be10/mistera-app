@@ -1,0 +1,63 @@
+/* MISTERA V84 — Day24 ONLY. Day15 paper/envelope and Day16 card remain unchanged. */
+#surprise-dialog:has(.m24-root){
+  max-width:min(535px,calc(100vw - 16px));
+  max-height:calc(100dvh - 16px);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scrollbar-gutter:stable;
+}
+#surprise-dialog:has(.m24-root) .dialog-inner{padding:39px 14px 22px;}
+#surprise-dialog:has(.m24-root) #surprise-draft-content{
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  margin:0!important;padding:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m24-root) .mx-experience{
+  margin:0!important;padding:0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+#surprise-dialog .m24-root{width:100%;max-width:445px;min-width:0;margin:0 auto;padding:3px 0 11px;}
+#surprise-dialog .m24-paper{gap:17px;overflow:visible;max-width:100%;
+  background:linear-gradient(147deg,#fffaf0 0%,#f4e6d3 60%,#e8d4b8 100%);
+  border-color:#e6c393;}
+#surprise-dialog .m24-paragraph{color:#563e32!important;white-space:normal!important;line-height:1.68!important;}
+#surprise-dialog .m24-paragraph strong,#surprise-dialog .m24-letter-paragraph strong{font-weight:700;}
+#surprise-dialog .m24-message-title{font-size:clamp(18px,4.9vw,21px)!important;color:#69442d!important;}
+#surprise-dialog .m24-navigation{display:flex;align-items:stretch;justify-content:center;
+  width:100%;gap:9px;margin-top:7px;flex-wrap:wrap;}
+#surprise-dialog .m24-navigation .m24-action{flex:1 1 140px;width:auto;min-width:0;max-width:315px;}
+#surprise-dialog .m24-action{min-height:46px;touch-action:manipulation;}
+#surprise-dialog .m24-action[hidden]{display:none!important;}
+#surprise-dialog .m24-action:focus-visible,#surprise-dialog .m24-envelope-touch:focus-visible{
+  outline:3px solid #bf925a;outline-offset:3px;}
+#surprise-dialog .m24-letter-stage{padding:11px clamp(8px,3vw,13px) 21px;}
+#surprise-dialog .m24-letter-sheet{padding:clamp(22px,5.2vw,34px) clamp(15px,5vw,29px);gap:18px;
+  background:radial-gradient(circle at 16% 6%,#fffefa,transparent 68%),#fff6e8;}
+#surprise-dialog .m24-letter-paragraph{color:#5a4030!important;
+  font:clamp(14px,3.75vw,16.5px)/1.76 Georgia,'Times New Roman',serif!important;
+  overflow-wrap:anywhere!important;white-space:normal!important;}
+#surprise-dialog .m24-letter-sheet > .m24-action{margin-top:7px;}
+#surprise-dialog .m24-envelope-stage{min-height:315px;justify-content:center;}
+#surprise-dialog .m24-envelope-touch{
+  width:min(270px,100%);max-width:100%;margin:0;padding:6px 0;
+  border:0;background:transparent;cursor:pointer;border-radius:14px;touch-action:manipulation;
+}
+#surprise-dialog .m24-envelope{margin:12px auto 8px;pointer-events:none;}
+#surprise-dialog .m24-envelope .m15-envelope-back{background:#eddfc6;border-color:#cfae7e;}
+#surprise-dialog .m24-envelope .m15-envelope-front{background:linear-gradient(145deg,#fff2dd,#e6cdab);}
+#surprise-dialog .m24-envelope .m15-envelope-flap{background:linear-gradient(145deg,#fff4df,#e9cfae);}
+#surprise-dialog .m24-envelope .m15-envelope-seal{background:#fff6e6;color:#9a4d68;}
+#surprise-dialog .m24-envelope .m15-envelope-sheet{background:#fffaed;}
+#surprise-dialog .m24-final{background:linear-gradient(145deg,#fff9e9,#f3dfc2);}
+@media(max-width:360px){
+  #surprise-dialog:has(.m24-root) .dialog-inner{padding-left:9px;padding-right:9px;}
+  #surprise-dialog .m24-paper{padding:19px 11px;gap:14px;}
+  #surprise-dialog .m24-letter-stage{padding:10px 7px 18px;}
+  #surprise-dialog .m24-navigation{gap:7px;}
+  #surprise-dialog .m24-navigation .m24-action{padding:10px 9px;font-size:12px;}
+}
+@media(prefers-reduced-motion:reduce){
+  #surprise-dialog .m24-paper,#surprise-dialog .m24-envelope,
+  #surprise-dialog .m24-envelope .m15-envelope-flap,
+  #surprise-dialog .m24-envelope .m15-envelope-sheet{animation:none!important;transition:none!important;}
+}
+.no-motion #surprise-dialog .m24-paper,.no-motion #surprise-dialog .m24-envelope,
+.no-motion #surprise-dialog .m24-envelope .m15-envelope-flap,
+.no-motion #surprise-dialog .m24-envelope .m15-envelope-sheet{animation:none!important;transition:none!important;}

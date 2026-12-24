@@ -10,7 +10,12 @@ import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const rawHash=f=>sha(fs.readFileSync(path.join(ROOT,f)));
+// Freeze approved text by canonical LF, regardless of Windows CRLF checkout.
+// Binary illustrations remain byte-exact; only text JS/CSS is normalized.
+const rawHash=f=>{
+  const bytes=fs.readFileSync(path.join(ROOT,f));
+  return sha(/\.(?:js|css)$/.test(f)?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes);
+};
 const assertJSON=(a,b,m)=>{assert.equal(JSON.stringify(a),JSON.stringify(b),m);checks++;};
 let checks=0;
 const ok=(x,m)=>{assert.ok(x,m);checks++;};

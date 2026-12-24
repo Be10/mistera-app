@@ -13,7 +13,9 @@ if (!['MISTERA_ACCESS_CODE','MISTERA_SESSION_KEY','MISTERA_PROGRESS_KEY'].every(
 if (db?.binding !== 'MISTERA_DB' || db?.database_name !== 'mistera-prd') throw new Error('PRD: D1 incorrecta.');
 if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(db.database_id || '') || db.database_id !== 'ec5b19c8-4b50-4c5a-b9ed-e878d9338473' || db.database_id === '4dc0b767-144a-4499-ad12-a79ec3d7c468') throw new Error('PRD: falta configurar UUID real de D1 exclusiva.');
 JS
-node scripts/qa_v85_sync.mjs
+node scripts/qa_v91_sync.mjs
+node scripts/qa_v87_sync.mjs
+node scripts/qa_v87_day25.mjs
 node scripts/build_worker_release.mjs prd
 # V74 validates original Days01-14, exact Day15 V72 and sanitized PRD output.
 node scripts/qa_v49_interactions.mjs
@@ -24,6 +26,9 @@ node scripts/qa_v79_prd_day17.mjs --verify-prd-build
 node scripts/qa_v81_prd_day18.mjs --verify-prd-build
 node scripts/qa_v83_prd_days19_23.mjs --verify-prd-build
 node scripts/qa_v85_prd_day24.mjs --verify-prd-build
+node scripts/qa_v87_day25.mjs --verify-prd-build
+node scripts/qa_v87_sync.mjs --verify-prd-build
+node scripts/qa_v91_prd_day25.mjs --verify-prd-build
 node --input-type=module <<'JS'
 import fs from 'node:fs';
 const p = '.deploy/prd';

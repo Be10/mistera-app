@@ -50,7 +50,8 @@ function publishedDay(day) {
 }
 function hiddenDay(day) {
   return {
-    day: day.day, date: day.date || '', unlockAt: day.unlockAt || '',
+    day: day.day, date: day.date || '',
+    unlockAt: day.day===25 ? '2026-12-25T00:00:00-05:00' : (day.unlockAt || ''),
     publicationStatus: 'BORRADOR', blocks: [], title: '', description: '',
     specialExperience: null, mediaPending: [],
   };
@@ -512,6 +513,78 @@ if(!privateTest && !approved.has(24)){
   store=store.slice(0,ms)+store.slice(me);
   if(/night-before-christmas-day24-v84|day24/.test(store))fail('V84: public store leaks Day24');
   write(storePath,store);
+}
+// V86: unpublished Day25 can ONLY be served from a PIN-protected TEST draft.
+// Remove all Day25 source, cache markers and editor gates from public/PRD.
+if(!privateTest && !approved.has(25)){
+  for(const f of ['mistera-day25.js','mistera-day25.css']){
+    if(!exists(path.join(target,f)))fail('V86: missing private Day25 module or stylesheet');
+    fs.rmSync(path.join(target,f),{force:true});
+  }
+  const cssTag='  <link rel="stylesheet" href="mistera-day25.css?v=88" />\n';
+  const jsTag='  <script src="mistera-day25.js?v=91" defer></script>\n';
+  if(!html.includes(cssTag)||!html.includes(jsTag)||(html.match(/&amp;day25=91/g)||[]).length!==4)
+    fail('V86: missing private Day25 HTML markers');
+  html=html.replace(cssTag,'').replace(jsTag,'').replaceAll('&amp;day25=91','');
+  // A protected TEST-only date simulator must not change the already approved
+  // PRD/public markup until Day25 is explicitly published.
+  const earlyPreview='          <option value="2026-12-24T23:29:00-05:00">Simular 24 diciembre 23:29 (antes del desbloqueo)</option>\n'+
+    '          <option value="2026-12-24T23:30:00-05:00">Simular 24 diciembre 23:30 (desbloqueo Día 25)</option>\n';
+  if(!html.includes(earlyPreview))fail('V90: cannot redact private time simulator');
+  html=html.replace(earlyPreview,'');
+  const earlyHelp='El árbol se desbloquea desde el 24/12 a las 23:30 (hora de Perú)';
+  if(!html.includes(earlyHelp))fail('V90: cannot redact private time hint');
+  html=html.replace(earlyHelp,'El árbol solo desde el 25');
+  const appPath=path.join(target,'app.js');
+  let app=read(appPath);
+  const start=app.indexOf('  // V86: only PIN-protected TEST may preview unpublished Day25;');
+  const end=app.indexOf("  if(!MISTERA_TEST_MODE&&!privateDay25&&!publishedDay25&&!finalOpened&&finale?.publicationStatus!=='PUBLICADO'){",start);
+  if(start<0||end<0)fail('V86: cannot remove Day25 preview gate in public app');
+  app=app.slice(0,start)+app.slice(end).replace("  if(!MISTERA_TEST_MODE&&!privateDay25&&!publishedDay25&&!finalOpened&&finale?.publicationStatus!=='PUBLICADO'){",
+                                               "  if(!MISTERA_TEST_MODE&&!finalOpened&&finale?.publicationStatus!=='PUBLICADO'){");
+  if(/privateDay25|publishedDay25|true-finale-day25-v86|MisteraDay25/.test(app))fail('V86: Day25 leaked into public app');
+  // V90: reverse *only* unpublished Day25 behavior in public builds. PRD
+  // remains byte-for-byte V85/V89 until the owner's explicit publication.
+  const oldClose = "function closeSurpriseDialog(){\n  const dialog=$('surprise-dialog');if(!dialog.open||dialog.dataset.closing==='yes')return;\n  dialog.dataset.closing='yes';\n  // Play in the same user gesture, before the fast close transition.\n  window.__misteraAudio?.playInteractionSound?.(dialogKind==='final'?'tree':'close');\n  const finish=()=>{if(dialog.open)dialog.close();dialog.dataset.closing='no';};\n  if(getMotionEnabled()&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&dialog.animate){\n    dialog.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(16px) scale(.97)'}],\n      {duration:145,easing:'cubic-bezier(.4,0,1,1)'}).finished.then(finish,finish);\n  }else finish();\n}\n";
+  const newClose = "function closeSurpriseDialog(){\n  const dialog=$('surprise-dialog');if(!dialog.open||dialog.dataset.closing==='yes')return;\n  dialog.dataset.closing='yes';\n  // V90: only a completed Day25 *final-card* close may launch the celebration.\n  // Closing the welcome, video or search (including accidental Escape/backdrop)\n  // must never launch fireworks or mark the finale as celebrated.\n  const finaleCompleted=dialogKind==='final' && !!dialog.querySelector('.m25-root .m25-final') &&\n    !!window.MisteraSurprises?.getProgress?.(25)?.['d25-found'];\n  // Unlock audio inside the actual closing gesture; show fireworks AFTER close.\n  if(finaleCompleted){\n    window.__misteraAudio?.ensureEffectsActive?.();\n    window.__misteraFireworks?.unlockAudio();\n  }\n  window.__misteraAudio?.playInteractionSound?.(dialogKind==='final'?'tree':'close');\n  const finish=()=>{\n    if(dialog.open)dialog.close();\n    dialog.dataset.closing='no';\n    if(finaleCompleted)startFinalCelebration();\n  };\n  if(getMotionEnabled()&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&dialog.animate){\n    dialog.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(16px) scale(.97)'}],\n      {duration:145,easing:'cubic-bezier(.4,0,1,1)'}).finished.then(finish,finish);\n  }else finish();\n}\n";
+  const oldCelebration = "// The finale belongs to the FIRST actual reveal of day 25, not to midnight.\n// Wait for the lit tree artwork to finish loading and its fade-in to complete.\nfunction startFinalCelebration() {\n  if(finalCelebrationQueued || safeGet(keys.celebration)==='yes')return;\n  finalCelebrationQueued=true;\n  const lit=$('tree-on');\n  const launch=()=>{\n    if(!finalCelebrationQueued)return;\n    finalCelebrationQueued=false;\n    if(!finalOpened || !getMotionEnabled())return;\n    const ok=window.__misteraFireworks?.play({duration:60000});\n    if(ok)store(keys.celebration,'yes');\n  };\n  const begin=()=>setTimeout(launch,1150); // match the shorter tree crossfade\n  if(lit.complete && lit.naturalWidth)begin();\n  else lit.addEventListener('load',begin,{once:true});\n}\n";
+  const newCelebration = "// V90: the final celebration starts ONLY after the completed Day25 dialog\n// has closed, not when the tree is opened. One successful show per finale.\nfunction startFinalCelebration() {\n  if(finalCelebrationQueued || safeGet(keys.celebration)==='yes')return;\n  finalCelebrationQueued=true;\n  setTimeout(()=>{\n    if(!finalCelebrationQueued)return;\n    finalCelebrationQueued=false;\n    if(!finalOpened || !getMotionEnabled())return;\n    const ok=window.__misteraFireworks?.play({duration:60000});\n    if(ok)store(keys.celebration,'yes');\n  },180); // modal is gone before the first rocket\n}\n";
+  const reverse = (from,to,label)=>{
+    if(!app.includes(from) || app.split(from).length!==2)fail('V90: cannot safely redact '+label);
+    app=app.replace(from,to);
+  };
+  reverse("  // V90: the 23:30 gate also applies to returns from earlier TEST sessions.\n  if(!treeIsAvailable()){openDockBecauseLocked();return;}",
+          "  if(!treeIsAvailable()&&!finalOpened){openDockBecauseLocked();return;}",
+          'private date gate');
+  reverse(newClose,oldClose,'private close hook');
+  reverse("  showSurpriseDialog();\n}\n// V90: the final celebration",
+          "  showSurpriseDialog();\n  if(firstVisit){window.__misteraAudio?.ensureEffectsActive?.();window.__misteraFireworks?.unlockAudio();startFinalCelebration();}\n}\n// V90: the final celebration",
+          'private open event');
+  reverse(newCelebration,oldCelebration,'private fireworks timing');
+  reverse("  celebration: 'mistera-escena-v90-finale-closed'+(MISTERA_TEST_MODE?'-test':''),",
+          "  celebration: 'mistera-escena-v11-celebrated',",'private one-time receipt');
+  reverse("  // V90: Day25 uses the shipped canonical unlock time even with stale local drafts.\n  const configured=day===25?window.MisteraSurprises?.getSeed?.(25)?.unlockAt:window.MisteraSurprises?.get(day)?.unlockAt;",
+          "  const configured=window.MisteraSurprises?.get(day)?.unlockAt;",'private date');
+  reverse("'Las 24 casas fueron descubiertas. El árbol se desbloqueará el 24 de diciembre a las 11:30 p. m. (hora de Perú).'",
+          "'Las 24 casas fueron descubiertas. El árbol ya anuncia el regalo del 25 de diciembre, pero aún está bloqueado.'",'private countdown');
+  reverse("window.__misteraDemoNow=value==='real'?null:Date.parse(value.includes('T')?value:value+'T00:15:00-05:00');",
+          "window.__misteraDemoNow=value==='real'?null:Date.parse(value+'T00:15:00-05:00');",'private QA time simulation');
+  if(/V90|mistera-escena-v90-finale-closed/.test(app))fail('V90: private Day25 hooks leaked into public app');
+  write(appPath,app);
+  const routePath=path.join(target,'surprises-experience.js');
+  let router=read(routePath);
+  const begin=router.indexOf('    // V86: Day25 is private TEST only');
+  const after=router.indexOf('    const d=(privateDay25Test || publishedDay25) ? S.getSeed(25) : ',begin);
+  if(begin<0||after<0)fail('V86: cannot strip private Day25 router gate');
+  router=router.slice(0,begin)+router.slice(after)
+    .replace('    const d=(privateDay25Test || publishedDay25) ? S.getSeed(25) : ','    const d=')
+    .replace(' && !publishedDay24 && !privateDay25Test && !publishedDay25){',' && !publishedDay24){');
+  const mount=`    if(day===25 && d.specialExperience==='true-finale-day25-v86' &&\n        window.MisteraDay25 && (current.preview || privateDay25Test || publishedDay25)){\n      host.append(wrap);\n      window.MisteraDay25.mount(day,wrap,d,{preview:current.preview,previewProgress:current.previewProgress});\n      return;\n    }\n`;
+  if(!router.includes(mount)||!router.includes('window.MisteraDay25?.stop?.();'))
+    fail('V86: private mount or stop changed');
+  router=router.replace(mount,'').replace('window.MisteraDay25?.stop?.();','');
+  if(/privateDay25|publishedDay25|true-finale-day25-v86|MisteraDay25/.test(router))fail('V86: Day25 leaked into public router');
+  write(routePath,router);
 }
 if (privateTest) {
   // Unsanitized TEST allowed only after the PIN gate is explicitly verified.

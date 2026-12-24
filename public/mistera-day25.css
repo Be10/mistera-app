@@ -1,0 +1,64 @@
+/* MISTERA V86 — isolated Day25-only presentation. No global or tree rules. */
+#surprise-dialog:has(.m25-root){
+  max-width:min(520px,calc(100vw - 16px));max-height:calc(100dvh - 16px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+#surprise-dialog:has(.m25-root) .dialog-inner{padding:39px 13px 22px;}
+#surprise-dialog:has(.m25-root) #surprise-draft-content{
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  margin:0!important;padding:0!important;border:0!important;background:none!important;
+}
+#surprise-dialog:has(.m25-root) .mx-experience{
+  margin:0!important;padding:0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+#surprise-dialog .m25-root{max-width:438px;width:100%;min-width:0;margin:0 auto;padding:4px 0 10px;}
+#surprise-dialog .m25-paper{
+  width:100%;max-width:100%;gap:17px;
+  background:linear-gradient(145deg,#fffaf0 0%,#f3e6d2 60%,#ead7bc 100%);
+  border-color:#e0bb87;
+}
+#surprise-dialog .m25-paragraph{
+  color:#593e30!important;font:clamp(15px,3.85vw,17px)/1.68 Georgia,'Times New Roman',serif!important;
+  white-space:pre-line!important;overflow-wrap:anywhere;text-align:center;margin:0!important;
+}
+#surprise-dialog .m25-paragraph strong{font-weight:700;}
+#surprise-dialog .m25-action{
+  width:min(100%,315px);min-height:46px;max-width:100%;touch-action:manipulation;
+  white-space:normal;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;
+}
+#surprise-dialog .m25-action[hidden]{display:none!important;}
+#surprise-dialog .m25-video .m25-action:not([hidden]){animation:m16-appear .4s ease-out both;}
+#surprise-dialog .m25-action:focus-visible{outline:3px solid #b68951;outline-offset:3px;}
+#surprise-dialog .m25-video{
+  background:linear-gradient(145deg,#fff8ed,#edddc5);padding:20px clamp(11px,3vw,18px);
+}
+#surprise-dialog .m25-video-container{
+  display:flex;align-items:center;justify-content:center;max-width:100%;width:100%;
+  background:#121522;border-radius:13px;overflow:hidden;min-height:170px;
+}
+#surprise-dialog .m25-video-player{
+  display:block;width:100%;height:auto;max-height:min(69dvh,640px);min-height:0;
+  object-fit:contain;background:#090d17;
+}
+#surprise-dialog .m25-video-pending{
+  display:flex;align-items:center;justify-content:center;min-height:240px;
+  padding:24px;text-align:center;color:#e9e0d8;
+  font:clamp(13px,3.6vw,15px)/1.6 Georgia,'Times New Roman',serif;
+}
+#surprise-dialog .m25-qa-only{font-size:12px;opacity:.83;}
+#surprise-dialog .m25-hints{width:100%;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;}
+#surprise-dialog .m25-hints[hidden]{display:none!important;}
+#surprise-dialog .m25-hint{white-space:pre-line;text-align:center;}
+#surprise-dialog .m25-actions{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;}
+#surprise-dialog .m25-found{min-height:48px;}
+#surprise-dialog .m25-final{gap:17px;padding-top:29px;padding-bottom:29px;}
+@media(max-width:360px){
+  #surprise-dialog:has(.m25-root) .dialog-inner{padding-left:9px;padding-right:9px;}
+  #surprise-dialog .m25-paper{padding:20px 12px;gap:13px;}
+  #surprise-dialog .m25-video{padding:12px 9px;}
+  #surprise-dialog .m25-video-pending{min-height:195px;}
+}
+@media(prefers-reduced-motion:reduce){
+  #surprise-dialog .m25-paper,#surprise-dialog .m25-hint,#surprise-dialog .m25-video .m25-action{animation:none!important;}
+}

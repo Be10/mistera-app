@@ -24,15 +24,16 @@ const seed=JSON.parse(read('public/data/sorpresas-2026.js').split(' = ')[1].repl
 const d=src.days[14];
 assertJSON(src,seed,'Catalog JSON and JS are equivalent');
 eq(src.days.map(d=>d.day),Array.from({length:25},(_,i)=>i+1),'Day order');
-eq(src.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:24},(_,i)=>i+1),'Exactly Days01-23 published');
-ok(src.days.slice(24).every(x=>x.publicationStatus==='BORRADOR'),'Days24-25 remain unpublished');
+eq(src.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:25},(_,i)=>i+1),'All 25 approved days published');
+ok(src.days[24].publicationStatus==='PUBLICADO','V91 Day25 now published');
 const history=JSON.parse(read('scripts/published-history.json')).days;
-ok(JSON.stringify(history)===JSON.stringify(Array.from({length:24},(_,i)=>i+1)),'History contains Days01-23');
+ok([24,25].some(n=>JSON.stringify(history)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'Publication history cumulative 01-24/25');
 // Historical V77 snapshot pins old days and Day25. Day24 is a TEST-only V84 draft; Day18 is now officially
 // published (V81) and Days19-23 are the intentional V82 drafts: V81/V82 QA freeze all 01-18.
-for(const [i,h] of Object.entries(BASELINE))if(Number(i)!==16 && Number(i)!==17 && !(Number(i)>=18&&Number(i)<=24))ok(sha(JSON.stringify(src.days[Number(i)-1]))===h,'Unchanged Day '+i);
+for(const [i,h] of Object.entries(BASELINE))if(Number(i)!==16 && Number(i)!==17 && !(Number(i)>=18&&Number(i)<=25))ok(sha(JSON.stringify(src.days[Number(i)-1]))===h,'Unchanged Day '+i);
 for(const [f,h] of Object.entries(MODULES))ok(rawHash(f)===h,'Approved day JS/CSS untouched: '+f);
-ok(rawHash('wrangler.prd.jsonc')==='35b9bfc10b7728cc9737ad3d82b3e40416b41f2c2c3e3fcab34c4f5cc08a5d62','PRD D1 config and protected assets unchanged');
+const prdCfg=JSON.parse(read('wrangler.prd.jsonc'));
+ok(prdCfg.name==='mistera-prd'&&prdCfg.d1_databases?.[0]?.database_id==='ec5b19c8-4b50-4c5a-b9ed-e878d9338473'&&prdCfg.vars?.MISTERA_AUTH_REQUIRED==='1'&&prdCfg.assets?.run_worker_first===true&&prdCfg.r2_buckets?.[0]?.bucket_name==='mistera-prd-private-media','PRD D1/PIN unchanged and isolated private media added');
 ok(read('scripts/ci_build_prd.sh').includes('node scripts/qa_v77_prd_day16.mjs --verify-prd-build'),'PRD CI requires V77 release QA');
 ok(read('scripts/ci_build_test.sh').includes('node scripts/qa_v77_prd_day16.mjs'),'TEST CI requires V77 release QA');
 const TODAY={intro:EXACT.intro,scenes:EXACT.scenes,transition:EXACT.transition,letter:EXACT.letter,final:EXACT.final,labels:EXACT.labels};
@@ -219,9 +220,9 @@ if(process.argv.includes('--verify-private-test-build')){
 if(process.argv.includes('--verify-public-test-build')||process.argv.includes('--verify-prd-build')){
  const p=process.argv.includes('--verify-prd-build')?'.deploy/prd':'.deploy/test';
  const data=JSON.parse(read(p+'/content/sorpresas-2026.json'));
- eq(data.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:24},(_,i)=>i+1),'Recipient bundle contains exactly Days01-23');
- for(let i=24;i<25;i++){
-  const x=data.days[i];ok(x.publicationStatus==='BORRADOR'&&!x.specialExperience&&!x.day15&&!x.day16&&!x.blocks.length,`Day${i+1} redacted`);
+ eq(data.days.filter(x=>x.publicationStatus==='PUBLICADO').map(x=>x.day),Array.from({length:25},(_,i)=>i+1),'Recipient bundle includes approved Days01-25');
+ {
+  const x=data.days[24];ok(x.publicationStatus==='PUBLICADO'&&x.specialExperience==='true-finale-day25-v86',`Day25 approved`);
  }
  const seed=JSON.parse(read(p+'/data/sorpresas-2026.js').split(' = ')[1].replace(/;\s*$/,''));
  assertJSON(data,seed,'Recipient JSON+JS identical');
@@ -262,7 +263,7 @@ ok(d16.specialExperience==='secret-day16-v74'&&d16.publicationStatus==='PUBLICAD
 ok(d16.unlockAt==='2026-12-16T00:00:00-05:00'&&d16.audioBehavior==='inherit','D16 unlock and global audio preserved');
 ok(d16.blocks.length===1&&d16.blocks[0].id==='d16-discovery','D16 single logical block');
 ok(d16.mediaPending.length===0,'D16 no pictures or new media required');
-ok(src.days.slice(24).every(d=>d.publicationStatus==='BORRADOR'),'Later gifts unchanged and private');
+ok(src.days[24].publicationStatus==='PUBLICADO','V91 Day25 approved for release');
 const day16Html=read('public/index.html');
 ok(day16Html.includes('mistera-day16.css?v=77')&&day16Html.includes('mistera-day16.js?v=77'),'D16 HTML references release V77');
 ok((day16Html.match(/day16=77/g)||[]).length===4,'D16 V77 cache keys on data, store, router and app correct');

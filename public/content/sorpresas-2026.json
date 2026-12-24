@@ -1289,52 +1289,64 @@
     {
       "day": 25,
       "date": "2026-12-25",
-      "unlockAt": "2026-12-25T00:00:00-05:00",
-      "title": "Una última sorpresa para mi pollita 🎁",
-      "description": "Posible collar de plata u oro de TODOMODA, preferiblemente con gema azul marino; regalo no comprado ni aprobado.",
-      "planningStatus": "TENTATIVO",
-      "publicationStatus": "BORRADOR",
+      "unlockAt": "2026-12-24T23:30:00-05:00",
+      "title": "",
+      "description": "Gran final de Navidad con video personal privado, busqueda y carta final.",
+      "planningStatus": "DEFINIDO",
+      "publicationStatus": "PUBLICADO",
       "availabilityStatus": "PROGRAMADO",
       "experienceType": "GRAN_FINAL",
       "minigameType": "none",
       "animation": "soft-reveal",
       "transition": "fade",
       "audioBehavior": "inherit",
-      "editorNotes": "",
-      "mediaPending": [
-        "collar por confirmar",
-        "fotografía del regalo real"
-      ],
+      "editorNotes": "V91: Dia25 aprobado expresamente para PRD el 24/12/2026; video R2 privado exclusivo y celebracion al cerrar la carta final.",
+      "mediaPending": [],
       "blocks": [
         {
-          "type": "intro",
-          "title": "Nuestro último regalo de Navidad",
-          "body": "Una última sorpresa preparada con muchísimo amor.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "id": "d25-01"
-        },
-        {
+          "id": "d25-discovery",
           "type": "physical",
-          "title": "Un detalle para siempre",
-          "body": "Regalo tentativo, pendiente de decisión y compra. La presentación puede cambiar por completo.",
-          "image": "",
-          "audio": "",
-          "video": "",
-          "requires": "",
-          "transition": "fade",
-          "effect": "soft",
-          "audioBehavior": "inherit",
-          "item": "Posible collar TODOMODA de plata u oro con gema azul marino",
-          "mediaLabel": "Regalo definitivo por confirmar",
-          "id": "d25-02"
+          "requires": ""
         }
-      ]
+      ],
+      "specialExperience": "true-finale-day25-v86",
+      "day25": {
+        "welcome": [
+          "**Mi pequeña pollita 💝🐣😊**",
+          "¿Pensaste que nuestra aventura navideña había terminado? 🤭🎄",
+          "Todavía queda algo muy especial para ti, pero antes de descubrirlo, quiero decirte unas palabritas desde mi corazón. 💝",
+          "**¿Me regalas unos minutitos? 🥹**"
+        ],
+        "video": {
+          "ready": true,
+          "src": "/api/private/day25-video",
+          "mimeType": "video/mp4"
+        },
+        "search": [
+          "**¡Ahora sí, mi pollita! 🤭💝**",
+          "Tengo una última sorpresita para ti, está escondida en nuestra salita. ❤️🤭",
+          "¿Te animas a encontrar este último secretito de tu pollito? 💕"
+        ],
+        "hints": [
+          "«En los alrededores de nuestro arbolito de Navidad, se esconde un secreto. 🎄💞»",
+          "«Hay un lugarcito muy decorado que guarda más de un secretito. 🧸✨»",
+          "«Presta atención a nuestro nacimiento de ternurines. 💝🤭»"
+        ],
+        "final": [
+          "**¡Ahora sí mi pollinita! 🥹💝🐣**",
+          "Esta sí era la última sorpresita que había guardado para ti. 🎄😊",
+          "Quería terminar esta pequeña aventura regalándote una sonrisita más, pero sobre todo recordándote lo inmensamente feliz que me hace compartir mi vida contigo. ❤️",
+          "Gracias por ser tú. 🥹💕",
+          "**Y aunque nuestra aventura navideña haya llegado a su final, mis ganas de amarte, cuidarte y hacerte feliz no terminarán nunca.**",
+          "**¡Te amo muchísimo, mi esposita hermosa! Siempre juntitos, mi pollita. 🐣💝🐥**"
+        ],
+        "labels": {
+          "start": "Claro que sí 💓",
+          "gift": "Ver mi regalo 💝",
+          "hint": "Una pistita 💡",
+          "found": "¡Lo encontré! 💝"
+        }
+      }
     }
   ]
 }

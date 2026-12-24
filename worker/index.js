@@ -3,6 +3,7 @@ import { onRequestPost as saveProgress } from '../functions/api/progress.js';
 import { onRequestGet as getStatus } from '../functions/api/status.js';
 import { authenticated,authRoute,authConfigured,authIsEnabled,prdProgressHash } from './private-access.js';
 import { lockedShell } from './splash.js';
+import {serveDay25Video} from './day25-video.js';
 const json=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export default {
   async fetch(request,env,ctx){
@@ -20,6 +21,10 @@ export default {
       // PRD uses one protected identity across authorized devices, never a browser-local pairing token.
       return saveProgress({request,env,ctx,progressUserHash:mustAuth?await prdProgressHash(env):null});
     }
+    // V86: no video is available until a separately approved private R2 asset
+    // exists. This branch is behind the existing session cookie authentication.
+    if(url.pathname==='/api/private/day25-video')
+      return serveDay25Video({request,env,progressUserHash:mustAuth?await prdProgressHash(env):null});
     if(url.pathname.startsWith('/api/'))return json(404,{error:'Ruta no encontrada'});
     const response=await env.ASSETS.fetch(request);
     if(!mustAuth||!response.ok)return response;

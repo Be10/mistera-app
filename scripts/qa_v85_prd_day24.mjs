@@ -23,8 +23,8 @@ function same(actual,expected,desc){assert.deepEqual(actual,expected,desc);check
 const clone=a=>JSON.parse(JSON.stringify(a));
 const D=SOURCE.days[23];
 same(SOURCE,SOURCE_JS,'Source JS and JSON match exactly');
-same(HIST,Array.from({length:24},(_,i)=>i+1),'History is cumulative 01–24');
-for(let i=0;i<25;i++)if(i!==23){
+ok([24,25].some(n=>JSON.stringify(HIST)===JSON.stringify(Array.from({length:n},(_,i)=>i+1))),'History is cumulative 01–24 or 01–25 after actual PRD');
+for(let i=0;i<25;i++)if(i!==23&&i!==24){
   // Canonical recursive sorted hashing of protected previous records.
   const canonical=v=>JSON.stringify(v,(k,value)=>value&&typeof value==='object'&&!Array.isArray(value)
     ? Object.keys(value).sort().reduce((o,key)=>(o[key]=value[key],o),{}) : value);
@@ -37,7 +37,7 @@ ok(D.blocks.length===1&&D.blocks[0].id==='d24-discovery'&&D.blocks[0].type==='ph
 same(D.day24,APPROVED,'All Day24 text, punctuation, typography markers and emoji exact');
 ok(D.audioBehavior==='inherit'&&D.minigameType==='none','No new audio or minigames');
 ok(!Object.keys(D.day24).some(k=>/image|video|audio|day25|nextGift/i.test(k)),'No gift identity or Day25 disclosure');
-ok(SOURCE.days[24].publicationStatus==='BORRADOR','Day25 stays private');
+ok(SOURCE.days[24].publicationStatus==='PUBLICADO','Day25 separately approved for PRD in V91');
 const html=text('public/index.html');
 ok(html.includes('mistera-day24.css?v=85')&&html.includes('mistera-day24.js?v=85'),'Day24 CSS/JS versioned for PRD');
 ok((html.match(/day24=85/g)||[]).length===4,'Four V85 Day24 cache keys');
@@ -181,7 +181,7 @@ function assess(p,mode){
   const html=text(p+'index.html');
   const privateBundle=mode==='private';
   const mod='mistera-day24.js',css='mistera-day24.css';
-  same(cat.days.map(x=>x.publicationStatus),Array(24).fill('PUBLICADO').concat(['BORRADOR']),`${mode}: exactly 01-24 published`);
+  same(cat.days.map(x=>x.publicationStatus),Array(25).fill('PUBLICADO'),`${mode}: exactly 01-24 published`);
   for(let i=0;i<23;i++){
     const before=SOURCE.days[i],after=cat.days[i];
     ok(after.day===before.day&&after.publicationStatus==='PUBLICADO',`${mode}: prior Day${i+1} published`);
@@ -207,11 +207,11 @@ function assess(p,mode){
     same(c25,SOURCE.days[24],`${mode}: Day25 original private source`);
     ok(html.includes('mistera-test-drafts'),`${mode}: private TEST explicitly marked`);
   }else{
-    ok(c25.publicationStatus==='BORRADOR' && c25.specialExperience===null && c25.blocks.length===0,`${mode}: Day25 sanitized`);
-    ok(!fs.existsSync(path.join(ROOT,p+'assets/sorpresas/dia-25')),`${mode}: no Day25 assets`);
+    ok(c25.publicationStatus==='PUBLICADO' && c25.specialExperience==='true-finale-day25-v86',`${mode}: Day25 approved`);
+    ok(!fs.existsSync(path.join(ROOT,p+'assets/sorpresas/dia-25')),`${mode}: no public Day25 video assets`);
     ok(!html.includes('mistera-test-drafts')&&!html.includes('surprise-drafts.js'),`${mode}: no preview/editor`);
     for(const name of ['content/sorpresas-2026.json','data/sorpresas-2026.js']){
-      ok(!/Un detalle para siempre|Posible collar|collar por confirmar/i.test(text(p+name)),`${mode}: no Day25 editorial content`);
+      ok(!/Un detalle para siempre|Posible collar|collar por confirmar/i.test(text(p+name)),`${mode}: no unapproved editorial content`);
     }
   }
   if(mode==='prd'){
